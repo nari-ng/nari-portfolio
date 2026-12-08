@@ -62,6 +62,15 @@
             transform: translateY(6px);
         }
 
+        /* Hide native horizontal scrollbar on credentials carousel while keeping scroll functional */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
         /* Custom Scrollbar */
         ::-webkit-scrollbar {
             width: 7px;
@@ -190,10 +199,10 @@
                         <div class="flex -space-x-2 shrink-0">
                             <span class="w-8 h-8 rounded-full bg-zinc-800 text-white text-[10px] font-mono font-bold flex items-center justify-center ring-2 ring-[#09090B]">MBA</span>
                             <span class="w-8 h-8 rounded-full bg-emerald-600 text-white text-[10px] font-mono font-bold flex items-center justify-center ring-2 ring-[#09090B]">PSPO</span>
-                            <span class="w-8 h-8 rounded-full bg-zinc-700 text-white text-[10px] font-mono font-bold flex items-center justify-center ring-2 ring-[#09090B]">NAB</span>
+                            <span class="w-8 h-8 rounded-full bg-zinc-700 text-white text-[10px] font-mono font-bold flex items-center justify-center ring-2 ring-[#09090B]">AWS</span>
                         </div>
                         <p class="text-xs sm:text-sm font-medium text-zinc-400">
-                            MBA · PSPO I · 11+ yrs SDLC & Banking Domain · Available Q1/2027
+                            MBA · PSPO I · AWS Certified · CQIB · Available Q1/2027
                         </p>
                     </div>
                 </div>
@@ -326,19 +335,19 @@
                     <i class="fa-solid fa-certificate text-emerald-400"></i> Scrum.org PSPO® I
                 </span>
                 <span class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-zinc-900 border border-zinc-800 font-mono text-xs font-semibold text-zinc-200">
+                    <i class="fa-brands fa-aws text-emerald-400"></i> AWS Certified Cloud Practitioner
+                </span>
+                <span class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-zinc-900 border border-zinc-800 font-mono text-xs font-semibold text-zinc-200">
+                    <i class="fa-solid fa-landmark text-emerald-400"></i> FINSIA CQIB
+                </span>
+                <span class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-zinc-900 border border-zinc-800 font-mono text-xs font-semibold text-zinc-200">
                     <i class="fa-solid fa-award text-emerald-400"></i> IIBA BABOK® v3
                 </span>
                 <span class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-zinc-900 border border-zinc-800 font-mono text-xs font-semibold text-zinc-200">
                     <i class="fa-solid fa-diagram-project text-emerald-400"></i> BPMN 2.0 Modeling
                 </span>
                 <span class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-zinc-900 border border-zinc-800 font-mono text-xs font-semibold text-zinc-200">
-                    <i class="fa-brands fa-jira text-emerald-400"></i> Jira & Confluence
-                </span>
-                <span class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-zinc-900 border border-zinc-800 font-mono text-xs font-semibold text-zinc-200">
                     <i class="fa-solid fa-database text-emerald-400"></i> SQL & REST APIs
-                </span>
-                <span class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-zinc-900 border border-zinc-800 font-mono text-xs font-semibold text-zinc-200">
-                    <i class="fa-solid fa-code-branch text-emerald-400"></i> Gherkin BDD (Given-When-Then)
                 </span>
 
                 <!-- Set 2 (Seamless Loop Duplicate) -->
@@ -352,19 +361,19 @@
                     <i class="fa-solid fa-certificate text-emerald-400"></i> Scrum.org PSPO® I
                 </span>
                 <span class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-zinc-900 border border-zinc-800 font-mono text-xs font-semibold text-zinc-200">
+                    <i class="fa-brands fa-aws text-emerald-400"></i> AWS Certified Cloud Practitioner
+                </span>
+                <span class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-zinc-900 border border-zinc-800 font-mono text-xs font-semibold text-zinc-200">
+                    <i class="fa-solid fa-landmark text-emerald-400"></i> FINSIA CQIB
+                </span>
+                <span class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-zinc-900 border border-zinc-800 font-mono text-xs font-semibold text-zinc-200">
                     <i class="fa-solid fa-award text-emerald-400"></i> IIBA BABOK® v3
                 </span>
                 <span class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-zinc-900 border border-zinc-800 font-mono text-xs font-semibold text-zinc-200">
                     <i class="fa-solid fa-diagram-project text-emerald-400"></i> BPMN 2.0 Modeling
                 </span>
                 <span class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-zinc-900 border border-zinc-800 font-mono text-xs font-semibold text-zinc-200">
-                    <i class="fa-brands fa-jira text-emerald-400"></i> Jira & Confluence
-                </span>
-                <span class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-zinc-900 border border-zinc-800 font-mono text-xs font-semibold text-zinc-200">
                     <i class="fa-solid fa-database text-emerald-400"></i> SQL & REST APIs
-                </span>
-                <span class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-zinc-900 border border-zinc-800 font-mono text-xs font-semibold text-zinc-200">
-                    <i class="fa-solid fa-code-branch text-emerald-400"></i> Gherkin BDD (Given-When-Then)
                 </span>
             </div>
         </div>
@@ -385,7 +394,7 @@
                 </div>
                 <div class="lg:col-span-5">
                     <p class="text-sm sm:text-base text-zinc-400 leading-relaxed">
-                        Since 2015, I have worked deep inside enterprise SDLC and banking platforms at National Australia Bank (NAB). Completing my MBA and PSPO I certification bridges commercial value directly with airtight technical specifications.
+                        Since 2015, I have worked deep inside enterprise SDLC and banking platforms at National Australia Bank (NAB). Completing my MBA, PSPO I, AWS Cloud Practitioner, and FINSIA CQIB credentials bridges commercial banking value directly with airtight technical specifications.
                     </p>
                 </div>
             </div>
@@ -446,7 +455,7 @@
                             Process Modeling & Data Analysis
                         </h3>
                         <p class="text-sm text-zinc-400 mb-5 leading-relaxed">
-                            Visualizing operational bottlenecks and validating data structures across APIs and databases.
+                            Visualizing operational bottlenecks and validating data structures across cloud APIs and databases.
                         </p>
                         <ul class="space-y-2.5 text-sm text-zinc-300">
                             <li class="flex items-start gap-2.5">
@@ -463,14 +472,14 @@
                             </li>
                             <li class="flex items-start gap-2.5">
                                 <i class="fa-solid fa-check text-emerald-400 mt-1 text-xs"></i>
-                                <span>Inspecting & mapping REST API payloads (JSON / Swagger)</span>
+                                <span>Inspecting REST API payloads & AWS cloud architecture fundamentals</span>
                             </li>
                         </ul>
                     </div>
                     <div class="mt-6 pt-4 border-t border-zinc-800 flex flex-wrap gap-1.5">
                         <span class="px-2.5 py-1 rounded-md bg-zinc-800 font-mono text-[11px] text-zinc-300">BPMN 2.0</span>
-                        <span class="px-2.5 py-1 rounded-md bg-zinc-800 font-mono text-[11px] text-zinc-300">SQL</span>
-                        <span class="px-2.5 py-1 rounded-md bg-zinc-800 font-mono text-[11px] text-zinc-300">REST API</span>
+                        <span class="px-2.5 py-1 rounded-md bg-zinc-800 font-mono text-[11px] text-zinc-300">SQL & API</span>
+                        <span class="px-2.5 py-1 rounded-md bg-zinc-800 font-mono text-[11px] text-zinc-300">AWS Cloud</span>
                     </div>
                 </div>
 
@@ -487,7 +496,7 @@
                             Quality-First BA Mindset
                         </h3>
                         <p class="text-sm text-zinc-400 mb-5 leading-relaxed">
-                            Leveraging 11+ years of SET leadership to close edge-case gaps before development starts.
+                            Leveraging 11+ years of SET leadership and banking domain certification to close gaps early.
                         </p>
                         <ul class="space-y-2.5 text-sm text-zinc-300">
                             <li class="flex items-start gap-2.5">
@@ -504,14 +513,14 @@
                             </li>
                             <li class="flex items-start gap-2.5">
                                 <i class="fa-solid fa-check text-emerald-400 mt-1 text-xs"></i>
-                                <span>Fluency in banking compliance, audit trails & security controls</span>
+                                <span>Banking operations, risk & compliance fluency (FINSIA CQIB)</span>
                             </li>
                         </ul>
                     </div>
                     <div class="mt-6 pt-4 border-t border-zinc-800 flex flex-wrap gap-1.5">
                         <span class="px-2.5 py-1 rounded-md bg-zinc-800 font-mono text-[11px] text-zinc-300">Edge-Cases</span>
                         <span class="px-2.5 py-1 rounded-md bg-zinc-800 font-mono text-[11px] text-zinc-300">UAT Strategy</span>
-                        <span class="px-2.5 py-1 rounded-md bg-zinc-800 font-mono text-[11px] text-zinc-300">Three Amigos</span>
+                        <span class="px-2.5 py-1 rounded-md bg-zinc-800 font-mono text-[11px] text-zinc-300">FINSIA CQIB</span>
                     </div>
                 </div>
             </div>
@@ -540,21 +549,35 @@
         </div>
     </section>
 
-    <!-- Education, Certifications & Milestones (Synced 100% with LinkedIn) -->
+    <!-- Education, Certifications & Milestones (Single-Row Horizontal Carousel) -->
     <section id="credentials" class="py-16 md:py-24 bg-[#09090B] border-b border-zinc-800/80">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="max-w-3xl mb-12 space-y-3">
-                <span class="font-mono text-xs font-semibold uppercase tracking-widest text-emerald-400">
-                    03 · Education, Certifications & Milestones
-                </span>
-                <h2 class="font-heading text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white">
-                    Education & Professional Credentials
-                </h2>
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10">
+                <div class="space-y-3">
+                    <span class="font-mono text-xs font-semibold uppercase tracking-widest text-emerald-400">
+                        03 · Education, Certifications & Milestones
+                    </span>
+                    <h2 class="font-heading text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white">
+                        Education & Professional Credentials
+                    </h2>
+                </div>
+
+                <!-- Left / Right Navigation Controls -->
+                <div class="flex items-center gap-3 self-start sm:self-end shrink-0">
+                    <button type="button" onclick="scrollCredentials(-1)" aria-label="Scroll credentials left" class="w-10 h-10 rounded-xl bg-zinc-900 hover:bg-emerald-500 text-zinc-200 hover:text-zinc-950 border border-zinc-700 hover:border-emerald-500 flex items-center justify-center transition-all cursor-pointer">
+                        <i class="fa-solid fa-chevron-left text-sm"></i>
+                    </button>
+                    <button type="button" onclick="scrollCredentials(1)" aria-label="Scroll credentials right" class="w-10 h-10 rounded-xl bg-zinc-900 hover:bg-emerald-500 text-zinc-200 hover:text-zinc-950 border border-zinc-700 hover:border-emerald-500 flex items-center justify-center transition-all cursor-pointer">
+                        <i class="fa-solid fa-chevron-right text-sm"></i>
+                    </button>
+                </div>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Single-Row Horizontal Scroll Track -->
+            <div id="credentials-track" class="flex flex-nowrap gap-6 overflow-x-auto snap-x snap-mandatory scroll-smooth no-scrollbar pb-2">
+                
                 <!-- Card 1: MBA - International Business School of Scandinavia -->
-                <div class="rounded-2xl bg-zinc-900 text-white border border-emerald-500/40 p-6 flex flex-col justify-between shadow-sm">
+                <div class="snap-start shrink-0 w-[85%] sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)] rounded-2xl bg-zinc-900 text-white border border-emerald-500/40 p-6 flex flex-col justify-between shadow-sm">
                     <div>
                         <div class="flex items-center justify-between mb-4">
                             <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-emerald-500 text-zinc-950 font-bold">MBA</span>
@@ -573,28 +596,80 @@
                     </div>
                 </div>
 
-                <!-- Card 2: PSPO I Certification -->
-                <div class="rounded-2xl bg-zinc-900/80 border border-zinc-800 p-6 flex flex-col justify-between shadow-xs">
+                <!-- Card 2: PSPO I Certification with Credly Hyperlink -->
+                <div class="snap-start shrink-0 w-[85%] sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)] rounded-2xl bg-zinc-900/80 border border-zinc-800 hover:border-emerald-500/50 transition-colors p-6 flex flex-col justify-between shadow-xs">
                     <div>
                         <div class="flex items-center justify-between mb-4">
                             <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-emerald-950/80 text-emerald-400 border border-emerald-800 font-semibold">PSPO® I</span>
                             <i class="fa-solid fa-award text-emerald-400 text-lg"></i>
                         </div>
                         <h3 class="font-heading font-bold text-base sm:text-lg text-white leading-snug">
-                            Professional Scrum Product Owner™ I
+                            <a href="https://www.credly.com/badges/d63b6253-9c1c-4798-9644-8b7a41fa277f" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-400 transition-colors">
+                                Professional Scrum Product Owner™ I
+                            </a>
                         </h3>
                         <p class="font-mono text-xs text-emerald-400 mt-1">Scrum.org · Certified</p>
                         <p class="text-xs sm:text-sm text-zinc-400 mt-3 leading-relaxed">
                             Scrum.org certified in Agile product management, maximizing business value, Product Backlog ownership, and stakeholder alignment.
                         </p>
                     </div>
-                    <div class="mt-5 pt-3 border-t border-zinc-800 font-mono text-[11px] text-zinc-500">
-                        Status: Certified (Verified)
+                    <div class="mt-5 pt-3 border-t border-zinc-800 flex items-center justify-between gap-2">
+                        <span class="font-mono text-[11px] text-zinc-500">Credly Verified</span>
+                        <a href="https://www.credly.com/badges/d63b6253-9c1c-4798-9644-8b7a41fa277f" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-mono text-[11px] font-bold transition-colors">
+                            <span>Show Credential</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i>
+                        </a>
                     </div>
                 </div>
 
-                <!-- Card 3: IIBA ECBA Candidate (BABOK v3) -->
-                <div class="rounded-2xl bg-zinc-900/80 border border-zinc-800 p-6 flex flex-col justify-between shadow-xs">
+                <!-- Card 3: AWS Certified Cloud Practitioner with Credly Hyperlink -->
+                <div class="snap-start shrink-0 w-[85%] sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)] rounded-2xl bg-zinc-900/80 border border-zinc-800 hover:border-emerald-500/50 transition-colors p-6 flex flex-col justify-between shadow-xs">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-emerald-950/80 text-emerald-400 border border-emerald-800 font-semibold">AWS CCP</span>
+                            <i class="fa-brands fa-aws text-emerald-400 text-xl"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-base sm:text-lg text-white leading-snug">
+                            <a href="https://www.credly.com/badges/c68e3f42-d928-46ce-9881-3a4ef349aa91" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-400 transition-colors">
+                                AWS Certified Cloud Practitioner
+                            </a>
+                        </h3>
+                        <p class="font-mono text-xs text-emerald-400 mt-1">Amazon Web Services (AWS)</p>
+                        <p class="text-xs sm:text-sm text-zinc-400 mt-3 leading-relaxed">
+                            Validated understanding of AWS cloud architecture, security & compliance controls, cloud economics, and modern enterprise deployment models.
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-3 border-t border-zinc-800 flex items-center justify-between gap-2">
+                        <span class="font-mono text-[11px] text-zinc-500">Apr 2025 – Apr 2028</span>
+                        <a href="https://www.credly.com/badges/c68e3f42-d928-46ce-9881-3a4ef349aa91" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-mono text-[11px] font-bold transition-colors">
+                            <span>Show Credential</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Card 4: Career Qualified in Banking (CQIB) - FINSIA -->
+                <div class="snap-start shrink-0 w-[85%] sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)] rounded-2xl bg-zinc-900/80 border border-zinc-800 p-6 flex flex-col justify-between shadow-xs">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-emerald-950/80 text-emerald-400 border border-emerald-800 font-semibold">CQIB</span>
+                            <i class="fa-solid fa-building-columns text-emerald-400 text-lg"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-base sm:text-lg text-white leading-snug">
+                            Career Qualified in Banking (CQIB)
+                        </h3>
+                        <p class="font-mono text-xs text-emerald-400 mt-1">FINSIA (Financial Services Institute of Australasia)</p>
+                        <p class="text-xs sm:text-sm text-zinc-400 mt-3 leading-relaxed">
+                            Professional banking industry qualification covering retail & commercial banking operations, financial risk management, ethics, and regulatory compliance.
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-3 border-t border-zinc-800 font-mono text-[11px] text-zinc-500">
+                        Issued: Jun 2023 · Banking Domain
+                    </div>
+                </div>
+
+                <!-- Card 5: IIBA ECBA Candidate (BABOK v3) -->
+                <div class="snap-start shrink-0 w-[85%] sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)] rounded-2xl bg-zinc-900/80 border border-zinc-800 p-6 flex flex-col justify-between shadow-xs">
                     <div>
                         <div class="flex items-center justify-between mb-4">
                             <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-amber-950/60 text-amber-400 border border-amber-800 font-semibold">In Progress</span>
@@ -613,8 +688,8 @@
                     </div>
                 </div>
 
-                <!-- Card 4: Bachelor's Degree & IBMI Executive Certificates -->
-                <div class="rounded-2xl bg-zinc-900/80 border border-zinc-800 p-6 flex flex-col justify-between shadow-xs">
+                <!-- Card 6: Bachelor's Degree & IBMI Executive Certificates -->
+                <div class="snap-start shrink-0 w-[85%] sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)] rounded-2xl bg-zinc-900/80 border border-zinc-800 p-6 flex flex-col justify-between shadow-xs">
                     <div>
                         <div class="flex items-center justify-between mb-4">
                             <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-zinc-800 text-zinc-200 font-semibold">B.Sc. & IBMI</span>
@@ -632,6 +707,7 @@
                         Engineering + Management Foundation
                     </div>
                 </div>
+
             </div>
         </div>
     </section>
@@ -771,7 +847,7 @@
             hub: {
                 title: "Huong (Nari) Nguyen · MBA · PSPO I · Business & Engineering Bridge",
                 tag: "Core Bridge",
-                desc: "Combines MBA business acumen and PSPO I certification with 11+ years of engineering experience at NAB to translate business goals into unambiguous specifications."
+                desc: "Combines MBA business acumen, PSPO I, AWS Cloud, and FINSIA CQIB credentials with 11+ years of engineering experience at NAB to translate business goals into unambiguous specifications."
             },
             babok: {
                 title: "BABOK® v3 & Certified PSPO® I",
@@ -789,9 +865,9 @@
                 desc: "Maps cross-functional workflows to pinpoint manual bottlenecks and design streamlined digital processes that elevate customer journeys."
             },
             api: {
-                title: "API Payload & SQL Data Mapping",
+                title: "API Payload, SQL & Cloud Mapping",
                 tag: "Technical BA",
-                desc: "Inspects REST API contracts and validates database constraints via SQL to guarantee data integrity between front-end channels and Core Banking."
+                desc: "Inspects REST API contracts, validates database constraints via SQL, and aligns with AWS cloud fundamentals to guarantee data integrity."
             },
             edgecase: {
                 title: "Edge-Case Discovery (11+ Years SET Advantage)",
@@ -971,6 +1047,15 @@
                     </div>
                 </article>
             `).join('');
+        }
+
+        // Scroll Horizontal Credentials Track Left/Right
+        function scrollCredentials(direction) {
+            const track = document.getElementById('credentials-track');
+            if (!track) return;
+            const firstCard = track.firstElementChild;
+            const step = firstCard ? firstCard.getBoundingClientRect().width + 24 : 360;
+            track.scrollBy({ left: direction * step, behavior: 'smooth' });
         }
 
         // Open Interactive BA Artifacts Modal
