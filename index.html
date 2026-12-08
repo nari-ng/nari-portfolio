@@ -1,61 +1,36 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" class="dark scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Huong (Nari) Nguyen · MBA · PSPO I · Business Analyst Portfolio</title>
 
-    <!-- Prevent theme flash & apply saved theme immediately -->
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
     <script>
-        if (localStorage.getItem('nari-portfolio-theme') === 'dark') {
-            document.documentElement.classList.add('dark');
-        }
-    </script>
-
-    <!-- Configure Tailwind BEFORE loading CDN so darkMode: 'class' always binds -->
-    <script>
-        window.tailwind = {
-            config: {
-                darkMode: 'class',
-                theme: {
-                    extend: {
-                        fontFamily: {
-                            sans: ['Inter', 'sans-serif'],
-                            heading: ['Plus Jakarta Sans', 'sans-serif'],
-                            mono: ['JetBrains Mono', 'monospace'],
-                        },
-                        colors: {
-                            ink: {
-                                950: '#09090B',
-                                900: '#111827',
-                                800: '#1F2937',
-                                700: '#374151',
-                                500: '#6B7280',
-                                400: '#9CA3AF',
-                            },
-                            emerald: {
-                                500: '#10B981',
-                                600: '#059669',
-                                700: '#047857',
-                            }
-                        },
-                        animation: {
-                            'marquee': 'marquee 32s linear infinite',
-                            'pulse-slow': 'pulse 3.5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-                        },
-                        keyframes: {
-                            marquee: {
-                                '0%': { transform: 'translateX(0%)' },
-                                '100%': { transform: 'translateX(-50%)' },
-                            }
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Plus Jakarta Sans', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    animation: {
+                        'marquee': 'marquee 32s linear infinite',
+                        'pulse-slow': 'pulse 3.5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        marquee: {
+                            '0%': { transform: 'translateX(0%)' },
+                            '100%': { transform: 'translateX(-50%)' },
                         }
                     }
                 }
             }
         };
     </script>
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
 
     <!-- Google Fonts: Plus Jakarta Sans, Inter & JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -65,14 +40,9 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
     <style>
-        /* Editorial Surface & Subtle Grid Pattern */
+        /* Editorial Dark Surface & Subtle Grid Pattern */
         .bg-editorial-grid {
             background-size: 36px 36px;
-            background-image: 
-                linear-gradient(to right, rgba(15, 23, 42, 0.045) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(15, 23, 42, 0.045) 1px, transparent 1px);
-        }
-        .dark .bg-editorial-grid {
             background-image: 
                 linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
                 linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
@@ -98,14 +68,14 @@
             height: 7px;
         }
         ::-webkit-scrollbar-track {
-            background: transparent;
+            background: #09090B;
         }
         ::-webkit-scrollbar-thumb {
-            background: rgba(100, 116, 139, 0.35);
+            background: rgba(113, 113, 122, 0.45);
             border-radius: 9999px;
         }
         ::-webkit-scrollbar-thumb:hover {
-            background: rgba(100, 116, 139, 0.6);
+            background: rgba(16, 185, 129, 0.6);
         }
 
         @media print {
@@ -114,51 +84,44 @@
         }
     </style>
 </head>
-<body class="bg-[#FAFAFA] dark:bg-[#09090B] text-ink-900 dark:text-zinc-100 font-sans antialiased transition-colors duration-300 selection:bg-emerald-600 selection:text-white">
+<body class="bg-[#09090B] text-zinc-100 font-sans antialiased selection:bg-emerald-500 selection:text-zinc-950">
 
     <!-- Sticky Glassmorphic Header -->
-    <header class="sticky top-0 z-40 bg-white/85 dark:bg-[#09090B]/85 backdrop-blur-md border-b border-zinc-200/80 dark:border-zinc-800/80 transition-colors no-print">
+    <header class="sticky top-0 z-40 bg-[#09090B]/90 backdrop-blur-md border-b border-zinc-800/80 no-print">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-16 md:h-[72px]">
                 <!-- Brand Monogram & Title -->
                 <a href="#" class="flex items-center gap-3 group">
-                    <div class="w-9 h-9 rounded-xl bg-ink-950 dark:bg-white text-white dark:text-ink-950 flex items-center justify-center font-heading font-extrabold text-sm tracking-tight shadow-sm group-hover:bg-emerald-600 dark:group-hover:bg-emerald-500 dark:group-hover:text-white transition-colors">
+                    <div class="w-9 h-9 rounded-xl bg-emerald-500 text-zinc-950 flex items-center justify-center font-heading font-extrabold text-sm tracking-tight shadow-sm group-hover:bg-emerald-400 transition-colors">
                         HN
                     </div>
                     <div class="flex flex-col">
-                        <span class="font-heading font-bold text-sm sm:text-base tracking-tight text-ink-950 dark:text-white leading-none">
-                            Huong (Nari) Nguyen <span class="text-zinc-400 dark:text-zinc-500 font-medium">· Portfolio</span>
+                        <span class="font-heading font-bold text-sm sm:text-base tracking-tight text-white leading-none">
+                            Huong (Nari) Nguyen <span class="text-zinc-500 font-medium">· Portfolio</span>
                         </span>
-                        <span class="font-mono text-[11px] text-emerald-700 dark:text-emerald-400 mt-1">
+                        <span class="font-mono text-[11px] text-emerald-400 mt-1">
                             MBA · PSPO I · Business Analyst
                         </span>
                     </div>
                 </a>
 
                 <!-- Desktop Section Links -->
-                <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-zinc-600 dark:text-zinc-400">
-                    <a href="#about" class="hover:text-ink-950 dark:hover:text-white transition-colors">About</a>
-                    <a href="#skills" class="hover:text-ink-950 dark:hover:text-white transition-colors">Skills</a>
-                    <a href="#projects" class="hover:text-ink-950 dark:hover:text-white transition-colors">Projects</a>
-                    <a href="#credentials" class="hover:text-ink-950 dark:hover:text-white transition-colors">Education & Certs</a>
+                <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-zinc-400">
+                    <a href="#about" class="hover:text-white transition-colors">About</a>
+                    <a href="#skills" class="hover:text-white transition-colors">Skills</a>
+                    <a href="#projects" class="hover:text-white transition-colors">Projects</a>
+                    <a href="#credentials" class="hover:text-white transition-colors">Education & Certs</a>
                 </nav>
 
-                <!-- Right Controls: Dark/Light Switch & Primary CTA -->
-                <div class="flex items-center gap-2 sm:gap-2.5">
-                    <!-- Dark / Light Mode Toggle -->
-                    <button id="theme-toggle" type="button" onclick="toggleTheme()" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-100/70 dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 hover:border-zinc-300 dark:hover:border-zinc-700 text-xs font-medium transition-all cursor-pointer" aria-label="Toggle Dark Mode">
-                        <i id="theme-icon" class="fa-solid fa-moon text-zinc-600 dark:text-amber-400"></i>
-                        <span id="theme-label" class="hidden md:inline">Dark Mode</span>
-                    </button>
-
-                    <!-- Primary Header CTA -->
-                    <a href="#contact" class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-ink-950 hover:bg-emerald-600 dark:bg-white dark:hover:bg-emerald-500 text-white dark:text-ink-950 dark:hover:text-white text-xs sm:text-sm font-semibold transition-all shadow-sm">
+                <!-- Right Controls: Primary CTA Only (Dark Mode locked as default) -->
+                <div class="flex items-center gap-2.5">
+                    <a href="#contact" class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 text-xs sm:text-sm font-bold transition-all shadow-sm">
                         <span>Hire Me</span>
                         <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
                     </a>
 
                     <!-- Mobile Menu Button -->
-                    <button type="button" onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-xl border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-900" aria-label="Open Navigation">
+                    <button type="button" onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-xl border border-zinc-800 text-zinc-300 hover:bg-zinc-900" aria-label="Open Navigation">
                         <i class="fa-solid fa-bars text-base"></i>
                     </button>
                 </div>
@@ -166,70 +129,70 @@
         </div>
 
         <!-- Mobile Drawer -->
-        <div id="mobile-menu" class="hidden lg:hidden bg-white dark:bg-[#09090B] border-b border-zinc-200 dark:border-zinc-800 px-4 pt-2 pb-5 space-y-1.5 shadow-xl">
-            <a href="#about" onclick="toggleMobileMenu()" class="block px-3.5 py-2.5 rounded-xl text-sm font-medium text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-900">About</a>
-            <a href="#skills" onclick="toggleMobileMenu()" class="block px-3.5 py-2.5 rounded-xl text-sm font-medium text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-900">Skills</a>
-            <a href="#projects" onclick="toggleMobileMenu()" class="block px-3.5 py-2.5 rounded-xl text-sm font-medium text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-900">Projects</a>
-            <a href="#credentials" onclick="toggleMobileMenu()" class="block px-3.5 py-2.5 rounded-xl text-sm font-medium text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-900">Education & Certs</a>
+        <div id="mobile-menu" class="hidden lg:hidden bg-[#09090B] border-b border-zinc-800 px-4 pt-2 pb-5 space-y-1.5 shadow-xl">
+            <a href="#about" onclick="toggleMobileMenu()" class="block px-3.5 py-2.5 rounded-xl text-sm font-medium text-zinc-300 hover:bg-zinc-900">About</a>
+            <a href="#skills" onclick="toggleMobileMenu()" class="block px-3.5 py-2.5 rounded-xl text-sm font-medium text-zinc-300 hover:bg-zinc-900">Skills</a>
+            <a href="#projects" onclick="toggleMobileMenu()" class="block px-3.5 py-2.5 rounded-xl text-sm font-medium text-zinc-300 hover:bg-zinc-900">Projects</a>
+            <a href="#credentials" onclick="toggleMobileMenu()" class="block px-3.5 py-2.5 rounded-xl text-sm font-medium text-zinc-300 hover:bg-zinc-900">Education & Certs</a>
             <div class="pt-2">
-                <a href="#contact" onclick="toggleMobileMenu()" class="block w-full text-center py-2.5 rounded-xl bg-ink-950 dark:bg-white text-white dark:text-ink-950 text-sm font-semibold">Hire Me</a>
+                <a href="#contact" onclick="toggleMobileMenu()" class="block w-full text-center py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 text-sm font-bold">Hire Me</a>
             </div>
         </div>
     </header>
 
     <!-- Hero Section -->
-    <section class="relative overflow-hidden bg-editorial-grid border-b border-zinc-200/80 dark:border-zinc-800/80 pt-10 pb-16 md:pt-16 md:pb-24">
+    <section class="relative overflow-hidden bg-editorial-grid border-b border-zinc-800/80 pt-10 pb-16 md:pt-16 md:pb-24">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
                 
                 <!-- Left Column: Editorial Headline, Rotating Focus Keyword & Proof -->
                 <div class="lg:col-span-6 space-y-6">
                     <!-- Eyebrow Badge -->
-                    <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-xs">
+                    <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-zinc-900 border border-zinc-800 shadow-xs">
                         <span class="relative flex h-2 w-2">
-                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75"></span>
-                            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-600"></span>
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
                         </span>
-                        <span class="font-mono text-xs font-medium text-zinc-700 dark:text-zinc-300">
+                        <span class="font-mono text-xs font-medium text-zinc-300">
                             Huong (Nari) Nguyen · MBA · PSPO I · Ex-SET to BA
                         </span>
                     </div>
 
                     <!-- Bold Editorial Headline with Rotating Focus Keyword -->
                     <div class="space-y-2">
-                        <h1 class="font-heading text-3xl sm:text-4xl lg:text-[44px] font-extrabold tracking-tight text-ink-950 dark:text-white leading-[1.15]">
+                        <h1 class="font-heading text-3xl sm:text-4xl lg:text-[44px] font-extrabold tracking-tight text-white leading-[1.15]">
                             <span>Delivering precision digital products via</span>
-                            <span class="block mt-1.5 text-emerald-700 dark:text-emerald-400">
-                                <span id="rotating-keyword" class="keyword-fade inline-block">Business Analysis</span><span class="animate-pulse font-mono font-normal text-zinc-400">_</span>
+                            <span class="block mt-1.5 text-emerald-400">
+                                <span id="rotating-keyword" class="keyword-fade inline-block">Business Analysis</span><span class="animate-pulse font-mono font-normal text-zinc-500">_</span>
                             </span>
                         </h1>
                     </div>
 
                     <!-- Value Proposition -->
-                    <p class="text-zinc-600 dark:text-zinc-400 text-base sm:text-lg leading-relaxed max-w-xl">
+                    <p class="text-zinc-400 text-base sm:text-lg leading-relaxed max-w-xl">
                         Combining an MBA degree, PSPO I certification, and 11+ years as a Senior Software Engineer in Test (formerly at National Australia Bank - NAB). I help squads eliminate requirement ambiguity and prevent edge-case defects before a single line of code is written.
                     </p>
 
                     <!-- Primary & Secondary CTAs -->
                     <div class="flex flex-wrap items-center gap-3.5 pt-1 no-print">
-                        <a href="#projects" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-ink-950 hover:bg-emerald-600 dark:bg-white dark:hover:bg-emerald-500 text-white dark:text-ink-950 dark:hover:text-white font-semibold text-sm sm:text-base shadow-sm transition-all">
+                        <a href="#projects" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-sm sm:text-base shadow-sm transition-all">
                             <span>Explore 3 Case Studies</span>
                             <span>→</span>
                         </a>
-                        <button type="button" onclick="openArtifactModal('loan-ekyc')" class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-white dark:bg-zinc-900 hover:bg-zinc-50 dark:hover:bg-zinc-800 text-ink-900 dark:text-zinc-100 border border-zinc-300 dark:border-zinc-700 font-semibold text-sm sm:text-base transition-all cursor-pointer">
-                            <i class="fa-regular fa-file-lines text-emerald-600 dark:text-emerald-400"></i>
+                        <button type="button" onclick="openArtifactModal('loan-ekyc')" class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-100 border border-zinc-700 font-semibold text-sm sm:text-base transition-all cursor-pointer">
+                            <i class="fa-regular fa-file-lines text-emerald-400"></i>
                             <span>Sample BA Artifacts</span>
                         </button>
                     </div>
 
                     <!-- Social Proof Micro-Row with Stacked Badges -->
-                    <div class="pt-4 border-t border-zinc-200/80 dark:border-zinc-800/80 flex items-center gap-3.5">
+                    <div class="pt-4 border-t border-zinc-800/80 flex items-center gap-3.5">
                         <div class="flex -space-x-2 shrink-0">
-                            <span class="w-8 h-8 rounded-full bg-ink-950 dark:bg-zinc-800 text-white text-[10px] font-mono font-bold flex items-center justify-center ring-2 ring-white dark:ring-[#09090B]">MBA</span>
-                            <span class="w-8 h-8 rounded-full bg-emerald-700 text-white text-[10px] font-mono font-bold flex items-center justify-center ring-2 ring-white dark:ring-[#09090B]">PSPO</span>
-                            <span class="w-8 h-8 rounded-full bg-zinc-700 text-white text-[10px] font-mono font-bold flex items-center justify-center ring-2 ring-white dark:ring-[#09090B]">NAB</span>
+                            <span class="w-8 h-8 rounded-full bg-zinc-800 text-white text-[10px] font-mono font-bold flex items-center justify-center ring-2 ring-[#09090B]">MBA</span>
+                            <span class="w-8 h-8 rounded-full bg-emerald-600 text-white text-[10px] font-mono font-bold flex items-center justify-center ring-2 ring-[#09090B]">PSPO</span>
+                            <span class="w-8 h-8 rounded-full bg-zinc-700 text-white text-[10px] font-mono font-bold flex items-center justify-center ring-2 ring-[#09090B]">NAB</span>
                         </div>
-                        <p class="text-xs sm:text-sm font-medium text-zinc-600 dark:text-zinc-400">
+                        <p class="text-xs sm:text-sm font-medium text-zinc-400">
                             MBA · PSPO I · 11+ yrs SDLC & Banking Domain · Available Q1/2027
                         </p>
                     </div>
@@ -237,498 +200,70 @@
 
                 <!-- Right Column: Interactive BA & Quality Ecosystem Node Network -->
                 <div class="lg:col-span-6">
-                    <div class="rounded-2xl bg-white dark:bg-zinc-900/90 border border-zinc-200 dark:border-zinc-800 shadow-lg overflow-hidden">
+                    <div class="rounded-2xl bg-zinc-900/90 border border-zinc-800 shadow-lg overflow-hidden">
                         <!-- Top Window Chrome Bar -->
-                        <div class="px-4 py-3 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50/80 dark:bg-zinc-950/60 flex items-center justify-between">
+                        <div class="px-4 py-3 border-b border-zinc-800 bg-zinc-950/60 flex items-center justify-between">
                             <div class="flex items-center gap-2">
-                                <span class="w-2.5 h-2.5 rounded-full bg-zinc-300 dark:bg-zinc-700"></span>
-                                <span class="w-2.5 h-2.5 rounded-full bg-zinc-300 dark:bg-zinc-700"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-zinc-700"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-zinc-700"></span>
                                 <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
-                                <span class="ml-2 font-mono text-[11px] font-semibold text-zinc-600 dark:text-zinc-400">
+                                <span class="ml-2 font-mono text-[11px] font-semibold text-zinc-400">
                                     BA & Quality Ecosystem · Interactive Map
                                 </span>
                             </div>
-                            <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800/60">
+                            <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-emerald-950/70 text-emerald-400 border border-emerald-800/60">
                                 Hover / Tap any node
                             </span>
                         </div>
 
                         <!-- Interactive SVG Network Graph -->
-                        <div class="relative p-4 sm:p-6 bg-gradient-to-b from-zinc-50/50 to-white dark:from-zinc-900 dark:to-zinc-950">
+                        <div class="relative p-4 sm:p-6 bg-gradient-to-b from-zinc-900 to-zinc-950">
                             <svg id="ecosystem-svg" viewBox="0 0 560 320" class="w-full h-auto select-none" role="img" aria-label="Interactive BA and Quality Ecosystem Network">
                                 <!-- Connection Lines -->
                                 <g id="network-edges" stroke-width="1.75" stroke-linecap="round">
-                                    <line id="edge-babok" x1="280" y1="160" x2="115" y2="68" class="stroke-zinc-300 dark:stroke-zinc-700 transition-colors duration-200" />
-                                    <line id="edge-stories" x1="280" y1="160" x2="445" y2="68" class="stroke-zinc-300 dark:stroke-zinc-700 transition-colors duration-200" />
-                                    <line id="edge-bpmn" x1="280" y1="160" x2="88" y2="175" class="stroke-zinc-300 dark:stroke-zinc-700 transition-colors duration-200" />
-                                    <line id="edge-api" x1="280" y1="160" x2="472" y2="175" class="stroke-zinc-300 dark:stroke-zinc-700 transition-colors duration-200" />
-                                    <line id="edge-edgecase" x1="280" y1="160" x2="145" y2="268" class="stroke-zinc-300 dark:stroke-zinc-700 transition-colors duration-200" />
-                                    <line id="edge-rtm" x1="280" y1="160" x2="415" y2="268" class="stroke-zinc-300 dark:stroke-zinc-700 transition-colors duration-200" />
+                                    <line id="edge-babok" x1="280" y1="160" x2="115" y2="68" stroke="#3F3F46" />
+                                    <line id="edge-stories" x1="280" y1="160" x2="445" y2="68" stroke="#3F3F46" />
+                                    <line id="edge-bpmn" x1="280" y1="160" x2="88" y2="175" stroke="#3F3F46" />
+                                    <line id="edge-api" x1="280" y1="160" x2="472" y2="175" stroke="#3F3F46" />
+                                    <line id="edge-edgecase" x1="280" y1="160" x2="145" y2="268" stroke="#3F3F46" />
+                                    <line id="edge-rtm" x1="280" y1="160" x2="415" y2="268" stroke="#3F3F46" />
                                     <!-- Subtle Cross-Links -->
-                                    <line x1="115" y1="68" x2="88" y2="175" stroke-dasharray="4 4" class="stroke-zinc-200 dark:stroke-zinc-800" />
-                                    <line x1="445" y1="68" x2="472" y2="175" stroke-dasharray="4 4" class="stroke-zinc-200 dark:stroke-zinc-800" />
-                                    <line x1="145" y1="268" x2="415" y2="268" stroke-dasharray="4 4" class="stroke-zinc-200 dark:stroke-zinc-800" />
+                                    <line x1="115" y1="68" x2="88" y2="175" stroke-dasharray="4 4" stroke="#27272A" />
+                                    <line x1="445" y1="68" x2="472" y2="175" stroke-dasharray="4 4" stroke="#27272A" />
+                                    <line x1="145" y1="268" x2="415" y2="268" stroke-dasharray="4 4" stroke="#27272A" />
                                 </g>
 
                                 <!-- Central Core Node: Huong (Nari) Nguyen -->
                                 <g class="cursor-pointer" onclick="selectNetworkNode('hub')" onmouseenter="selectNetworkNode('hub')">
-                                    <circle cx="280" cy="160" r="46" class="fill-emerald-500/10 dark:fill-emerald-400/10 animate-pulse-slow" />
-                                    <circle cx="280" cy="160" r="35" class="fill-ink-950 dark:fill-white stroke-emerald-500" stroke-width="2.5" />
-                                    <text x="280" y="156" text-anchor="middle" class="fill-white dark:fill-ink-950 font-heading font-bold text-[12px]">Nari BA</text>
-                                    <text x="280" y="171" text-anchor="middle" class="fill-emerald-400 dark:fill-emerald-700 font-mono text-[9px] font-semibold">MBA · PSPO I</text>
+                                    <circle cx="280" cy="160" r="46" fill="rgba(16, 185, 129, 0.12)" class="animate-pulse-slow" />
+                                    <circle cx="280" cy="160" r="35" fill="#18181B" stroke="#10B981" stroke-width="2.5" />
+                                    <text x="280" y="156" text-anchor="middle" fill="#FFFFFF" class="font-heading font-bold text-[12px]">Nari BA</text>
+                                    <text x="280" y="171" text-anchor="middle" fill="#34D399" class="font-mono text-[9px] font-semibold">MBA · PSPO I</text>
                                 </g>
 
                                 <!-- Node 1: BABOK v3 & PSPO I -->
-                                <g id="node-babok" class="cursor-pointer group" onclick="selectNetworkNode('babok')" onmouseenter="selectNetworkNode('babok')">
-                                    <rect x="45" y="46" width="140" height="42" rx="12" class="node-box fill-white dark:fill-zinc-900 stroke-zinc-300 dark:stroke-zinc-700 transition-all" stroke-width="1.5" />
-                                    <circle cx="65" cy="67" r="5" class="fill-emerald-600" />
-                                    <text x="78" y="71" class="fill-ink-900 dark:fill-zinc-100 font-mono text-[11px] font-semibold">BABOK v3 & PSPO</text>
+                                <g id="node-babok" class="cursor-pointer" onclick="selectNetworkNode('babok')" onmouseenter="selectNetworkNode('babok')">
+                                    <rect x="45" y="46" width="140" height="42" rx="12" fill="#18181B" stroke="#3F3F46" class="node-box" stroke-width="1.5" />
+                                    <circle cx="65" cy="67" r="5" fill="#10B981" />
+                                    <text x="78" y="71" fill="#F4F4F5" class="font-mono text-[11px] font-semibold">BABOK v3 & PSPO</text>
                                 </g>
 
                                 <!-- Node 2: User Stories & Gherkin -->
-                                <g id="node-stories" class="cursor-pointer group" onclick="selectNetworkNode('stories')" onmouseenter="selectNetworkNode('stories')">
-                                    <rect x="370" y="46" width="150" height="42" rx="12" class="node-box fill-white dark:fill-zinc-900 stroke-zinc-300 dark:stroke-zinc-700 transition-all" stroke-width="1.5" />
-                                    <circle cx="390" cy="67" r="5" class="fill-emerald-600" />
-                                    <text x="403" y="71" class="fill-ink-900 dark:fill-zinc-100 font-mono text-[11px] font-semibold">User Stories & BDD</text>
+                                <g id="node-stories" class="cursor-pointer" onclick="selectNetworkNode('stories')" onmouseenter="selectNetworkNode('stories')">
+                                    <rect x="370" y="46" width="150" height="42" rx="12" fill="#18181B" stroke="#3F3F46" class="node-box" stroke-width="1.5" />
+                                    <circle cx="390" cy="67" r="5" fill="#10B981" />
+                                    <text x="403" y="71" fill="#F4F4F5" class="font-mono text-[11px] font-semibold">User Stories & BDD</text>
                                 </g>
 
                                 <!-- Node 3: BPMN 2.0 -->
-                                <g id="node-bpmn" class="cursor-pointer group" onclick="selectNetworkNode('bpmn')" onmouseenter="selectNetworkNode('bpmn')">
-                                    <rect x="18" y="154" width="136" height="42" rx="12" class="node-box fill-white dark:fill-zinc-900 stroke-zinc-300 dark:stroke-zinc-700 transition-all" stroke-width="1.5" />
-                                    <circle cx="38" cy="175" r="5" class="fill-emerald-600" />
-                                    <text x="51" y="179" class="fill-ink-900 dark:fill-zinc-100 font-mono text-[11px] font-semibold">BPMN 2.0 Flows</text>
+                                <g id="node-bpmn" class="cursor-pointer" onclick="selectNetworkNode('bpmn')" onmouseenter="selectNetworkNode('bpmn')">
+                                    <rect x="18" y="154" width="136" height="42" rx="12" fill="#18181B" stroke="#3F3F46" class="node-box" stroke-width="1.5" />
+                                    <circle cx="38" cy="175" r="5" fill="#10B981" />
+                                    <text x="51" y="179" fill="#F4F4F5" class="font-mono text-[11px] font-semibold">BPMN 2.0 Flows</text>
                                 </g>
 
                                 <!-- Node 4: API & Data Mapping -->
-                                <g id="node-api" class="cursor-pointer group" onclick="selectNetworkNode('api')" onmouseenter="selectNetworkNode('api')">
-                                    <rect x="400" y="154" width="144" height="42" rx="12" class="node-box fill-white dark:fill-zinc-900 stroke-zinc-300 dark:stroke-zinc-700 transition-all" stroke-width="1.5" />
-                                    <circle cx="420" cy="175" r="5" class="fill-emerald-600" />
-                                    <text x="433" y="179" class="fill-ink-900 dark:fill-zinc-100 font-mono text-[11px] font-semibold">API & SQL Mapping</text>
-                                </g>
-
-                                <!-- Node 5: Edge-Case Discovery -->
-                                <g id="node-edgecase" class="cursor-pointer group" onclick="selectNetworkNode('edgecase')" onmouseenter="selectNetworkNode('edgecase')">
-                                    <rect x="65" y="246" width="160" height="42" rx="12" class="node-box fill-white dark:fill-zinc-900 stroke-zinc-300 dark:stroke-zinc-700 transition-all" stroke-width="1.5" />
-                                    <circle cx="85" cy="267" r="5" class="fill-emerald-600" />
-                                    <text x="98" y="271" class="fill-ink-900 dark:fill-zinc-100 font-mono text-[11px] font-semibold">Edge-Case Discovery</text>
-                                </g>
-
-                                <!-- Node 6: UAT & RTM -->
-                                <g id="node-rtm" class="cursor-pointer group" onclick="selectNetworkNode('rtm')" onmouseenter="selectNetworkNode('rtm')">
-                                    <rect x="345" y="246" width="145" height="42" rx="12" class="node-box fill-white dark:fill-zinc-900 stroke-zinc-300 dark:stroke-zinc-700 transition-all" stroke-width="1.5" />
-                                    <circle cx="365" cy="267" r="5" class="fill-emerald-600" />
-                                    <text x="378" y="271" class="fill-ink-900 dark:fill-zinc-100 font-mono text-[11px] font-semibold">UAT & Traceability</text>
-                                </g>
-                            </svg>
-
-                            <!-- Live Node Preview Card -->
-                            <div id="network-preview-card" class="mt-3 p-4 rounded-xl bg-zinc-100/90 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 transition-all">
-                                <div class="flex items-center justify-between gap-2 mb-1">
-                                    <span id="preview-node-title" class="font-heading font-bold text-xs sm:text-sm text-ink-950 dark:text-white">
-                                        Edge-Case Discovery (11+ Years SET Advantage)
-                                    </span>
-                                    <span id="preview-node-tag" class="font-mono text-[10px] px-2 py-0.5 rounded bg-emerald-600 text-white font-semibold">
-                                        Shift-Left BA
-                                    </span>
-                                </div>
-                                <p id="preview-node-desc" class="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
-                                    Proactively uncovers boundary conditions (API timeouts, duplicate submissions, invalid states) during story authoring—cutting rework by up to 42%.
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- Domain & Ecosystem Marquee Ticker -->
-    <section class="py-6 bg-white dark:bg-zinc-950 border-b border-zinc-200/80 dark:border-zinc-800/80 overflow-hidden">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-3">
-            <p class="font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 text-center">
-                Domain & Standards · Practical Ecosystem
-            </p>
-        </div>
-        <div class="marquee-wrapper relative flex overflow-x-hidden">
-            <div class="animate-marquee flex whitespace-nowrap items-center gap-4 py-1">
-                <!-- Set 1 -->
-                <span class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 font-mono text-xs font-semibold text-ink-900 dark:text-zinc-200">
-                    <i class="fa-solid fa-building-columns text-emerald-600"></i> National Australia Bank (NAB)
-                </span>
-                <span class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 font-mono text-xs font-semibold text-ink-900 dark:text-zinc-200">
-                    <i class="fa-solid fa-graduation-cap text-emerald-600"></i> MBA · Business Management
-                </span>
-                <span class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 font-mono text-xs font-semibold text-ink-900 dark:text-zinc-200">
-                    <i class="fa-solid fa-certificate text-emerald-600"></i> Scrum.org PSPO® I
-                </span>
-                <span class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 font-mono text-xs font-semibold text-ink-900 dark:text-zinc-200">
-                    <i class="fa-solid fa-award text-emerald-600"></i> IIBA BABOK® v3
-                </span>
-                <span class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 font-mono text-xs font-semibold text-ink-900 dark:text-zinc-200">
-                    <i class="fa-solid fa-diagram-project text-emerald-600"></i> BPMN 2.0 Modeling
-                </span>
-                <span class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 font-mono text-xs font-semibold text-ink-900 dark:text-zinc-200">
-                    <i class="fa-brands fa-jira text-emerald-600"></i> Jira & Confluence
-                </span>
-                <span class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 font-mono text-xs font-semibold text-ink-900 dark:text-zinc-200">
-                    <i class="fa-solid fa-database text-emerald-600"></i> SQL & REST APIs
-                </span>
-                <span class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 font-mono text-xs font-semibold text-ink-900 dark:text-zinc-200">
-                    <i class="fa-solid fa-code-branch text-emerald-600"></i> Gherkin BDD (Given-When-Then)
-                </span>
-
-                <!-- Set 2 (Seamless Loop Duplicate) -->
-                <span class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 font-mono text-xs font-semibold text-ink-900 dark:text-zinc-200">
-                    <i class="fa-solid fa-building-columns text-emerald-600"></i> National Australia Bank (NAB)
-                </span>
-                <span class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 font-mono text-xs font-semibold text-ink-900 dark:text-zinc-200">
-                    <i class="fa-solid fa-graduation-cap text-emerald-600"></i> MBA · Business Management
-                </span>
-                <span class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 font-mono text-xs font-semibold text-ink-900 dark:text-zinc-200">
-                    <i class="fa-solid fa-certificate text-emerald-600"></i> Scrum.org PSPO® I
-                </span>
-                <span class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 font-mono text-xs font-semibold text-ink-900 dark:text-zinc-200">
-                    <i class="fa-solid fa-award text-emerald-600"></i> IIBA BABOK® v3
-                </span>
-                <span class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 font-mono text-xs font-semibold text-ink-900 dark:text-zinc-200">
-                    <i class="fa-solid fa-diagram-project text-emerald-600"></i> BPMN 2.0 Modeling
-                </span>
-                <span class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 font-mono text-xs font-semibold text-ink-900 dark:text-zinc-200">
-                    <i class="fa-brands fa-jira text-emerald-600"></i> Jira & Confluence
-                </span>
-                <span class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 font-mono text-xs font-semibold text-ink-900 dark:text-zinc-200">
-                    <i class="fa-solid fa-database text-emerald-600"></i> SQL & REST APIs
-                </span>
-                <span class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 font-mono text-xs font-semibold text-ink-900 dark:text-zinc-200">
-                    <i class="fa-solid fa-code-branch text-emerald-600"></i> Gherkin BDD (Given-When-Then)
-                </span>
-            </div>
-        </div>
-    </section>
-
-    <!-- About & 3 Core Skill Pillars -->
-    <section id="about" class="py-16 md:py-24 bg-[#FAFAFA] dark:bg-[#09090B] border-b border-zinc-200/80 dark:border-zinc-800/80">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <!-- Section Header + Editorial Bio Summary -->
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-14">
-                <div class="lg:col-span-7 space-y-3">
-                    <span class="font-mono text-xs font-semibold uppercase tracking-widest text-emerald-700 dark:text-emerald-400">
-                        01 · About & Core Capabilities
-                    </span>
-                    <h2 class="font-heading text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-ink-950 dark:text-white">
-                        MBA business acumen combined with 11+ years in Quality Engineering.
-                    </h2>
-                </div>
-                <div class="lg:col-span-5">
-                    <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed">
-                        Since 2015, I have worked deep inside enterprise SDLC and banking platforms at National Australia Bank (NAB). Completing my MBA and PSPO I certification bridges commercial value directly with airtight technical specifications.
-                    </p>
-                </div>
-            </div>
-
-            <!-- 3 Architectural Skill Pillar Cards -->
-            <div id="skills" class="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8">
-                <!-- Pillar 1: Elicitation & Product Value -->
-                <div class="group rounded-2xl bg-white dark:bg-zinc-900/80 border border-zinc-200 dark:border-zinc-800 p-7 hover:border-emerald-600 dark:hover:border-emerald-500 hover:-translate-y-1 transition-all shadow-xs hover:shadow-md flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center justify-between mb-6">
-                            <div class="w-11 h-11 rounded-xl bg-zinc-100 dark:bg-zinc-800 text-ink-950 dark:text-white group-hover:bg-emerald-600 group-hover:text-white flex items-center justify-center text-lg transition-colors">
-                                <i class="fa-solid fa-pen-ruler"></i>
-                            </div>
-                            <span class="font-mono text-xs text-zinc-400">PILLAR 01</span>
-                        </div>
-                        <h3 class="font-heading text-lg sm:text-xl font-bold text-ink-950 dark:text-white mb-3">
-                            Requirements Elicitation & Product Value
-                        </h3>
-                        <p class="text-sm text-zinc-600 dark:text-zinc-400 mb-5 leading-relaxed">
-                            Translating business goals into value-prioritized Product Backlogs and 100% verifiable specifications.
-                        </p>
-                        <ul class="space-y-2.5 text-sm text-zinc-700 dark:text-zinc-300">
-                            <li class="flex items-start gap-2.5">
-                                <i class="fa-solid fa-check text-emerald-600 dark:text-emerald-400 mt-1 text-xs"></i>
-                                <span>Authoring User Stories & Gherkin Acceptance Criteria (Given-When-Then)</span>
-                            </li>
-                            <li class="flex items-start gap-2.5">
-                                <i class="fa-solid fa-check text-emerald-600 dark:text-emerald-400 mt-1 text-xs"></i>
-                                <span>Prioritizing Product Backlogs for maximum business value (PSPO I)</span>
-                            </li>
-                            <li class="flex items-start gap-2.5">
-                                <i class="fa-solid fa-check text-emerald-600 dark:text-emerald-400 mt-1 text-xs"></i>
-                                <span>Maintaining Requirements Traceability Matrices (RTM) across releases</span>
-                            </li>
-                            <li class="flex items-start gap-2.5">
-                                <i class="fa-solid fa-check text-emerald-600 dark:text-emerald-400 mt-1 text-xs"></i>
-                                <span>Facilitating Stakeholder Workshops & Agile Sprint Refinement</span>
-                            </li>
-                        </ul>
-                    </div>
-                    <div class="mt-6 pt-4 border-t border-zinc-100 dark:border-zinc-800 flex flex-wrap gap-1.5">
-                        <span class="px-2.5 py-1 rounded-md bg-zinc-100 dark:bg-zinc-800 font-mono text-[11px] text-zinc-700 dark:text-zinc-300">PSPO I</span>
-                        <span class="px-2.5 py-1 rounded-md bg-zinc-100 dark:bg-zinc-800 font-mono text-[11px] text-zinc-700 dark:text-zinc-300">BABOK v3</span>
-                        <span class="px-2.5 py-1 rounded-md bg-zinc-100 dark:bg-zinc-800 font-mono text-[11px] text-zinc-700 dark:text-zinc-300">RTM</span>
-                    </div>
-                </div>
-
-                <!-- Pillar 2: Process Modeling & Data Analysis -->
-                <div class="group rounded-2xl bg-white dark:bg-zinc-900/80 border border-zinc-200 dark:border-zinc-800 p-7 hover:border-emerald-600 dark:hover:border-emerald-500 hover:-translate-y-1 transition-all shadow-xs hover:shadow-md flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center justify-between mb-6">
-                            <div class="w-11 h-11 rounded-xl bg-zinc-100 dark:bg-zinc-800 text-ink-950 dark:text-white group-hover:bg-emerald-600 group-hover:text-white flex items-center justify-center text-lg transition-colors">
-                                <i class="fa-solid fa-diagram-project"></i>
-                            </div>
-                            <span class="font-mono text-xs text-zinc-400">PILLAR 02</span>
-                        </div>
-                        <h3 class="font-heading text-lg sm:text-xl font-bold text-ink-950 dark:text-white mb-3">
-                            Process Modeling & Data Analysis
-                        </h3>
-                        <p class="text-sm text-zinc-600 dark:text-zinc-400 mb-5 leading-relaxed">
-                            Visualizing operational bottlenecks and validating data structures across APIs and databases.
-                        </p>
-                        <ul class="space-y-2.5 text-sm text-zinc-700 dark:text-zinc-300">
-                            <li class="flex items-start gap-2.5">
-                                <i class="fa-solid fa-check text-emerald-600 dark:text-emerald-400 mt-1 text-xs"></i>
-                                <span>Modeling BPMN 2.0 (As-Is & To-Be) workflows & Sequence Diagrams</span>
-                            </li>
-                            <li class="flex items-start gap-2.5">
-                                <i class="fa-solid fa-check text-emerald-600 dark:text-emerald-400 mt-1 text-xs"></i>
-                                <span>Conducting Gap Analysis to streamline manual operational steps</span>
-                            </li>
-                            <li class="flex items-start gap-2.5">
-                                <i class="fa-solid fa-check text-emerald-600 dark:text-emerald-400 mt-1 text-xs"></i>
-                                <span>Querying SQL databases to verify data rules & edge conditions</span>
-                            </li>
-                            <li class="flex items-start gap-2.5">
-                                <i class="fa-solid fa-check text-emerald-600 dark:text-emerald-400 mt-1 text-xs"></i>
-                                <span>Inspecting & mapping REST API payloads (JSON / Swagger)</span>
-                            </li>
-                        </ul>
-                    </div>
-                    <div class="mt-6 pt-4 border-t border-zinc-100 dark:border-zinc-800 flex flex-wrap gap-1.5">
-                        <span class="px-2.5 py-1 rounded-md bg-zinc-100 dark:bg-zinc-800 font-mono text-[11px] text-zinc-700 dark:text-zinc-300">BPMN 2.0</span>
-                        <span class="px-2.5 py-1 rounded-md bg-zinc-100 dark:bg-zinc-800 font-mono text-[11px] text-zinc-700 dark:text-zinc-300">SQL</span>
-                        <span class="px-2.5 py-1 rounded-md bg-zinc-100 dark:bg-zinc-800 font-mono text-[11px] text-zinc-700 dark:text-zinc-300">REST API</span>
-                    </div>
-                </div>
-
-                <!-- Pillar 3: Quality-First BA Mindset -->
-                <div class="group rounded-2xl bg-white dark:bg-zinc-900/80 border border-zinc-200 dark:border-zinc-800 p-7 hover:border-emerald-600 dark:hover:border-emerald-500 hover:-translate-y-1 transition-all shadow-xs hover:shadow-md flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center justify-between mb-6">
-                            <div class="w-11 h-11 rounded-xl bg-zinc-100 dark:bg-zinc-800 text-ink-950 dark:text-white group-hover:bg-emerald-600 group-hover:text-white flex items-center justify-center text-lg transition-colors">
-                                <i class="fa-solid fa-shield-halved"></i>
-                            </div>
-                            <span class="font-mono text-xs text-zinc-400">PILLAR 03</span>
-                        </div>
-                        <h3 class="font-heading text-lg sm:text-xl font-bold text-ink-950 dark:text-white mb-3">
-                            Quality-First BA Mindset
-                        </h3>
-                        <p class="text-sm text-zinc-600 dark:text-zinc-400 mb-5 leading-relaxed">
-                            Leveraging 11+ years of SET leadership to close edge-case gaps before development starts.
-                        </p>
-                        <ul class="space-y-2.5 text-sm text-zinc-700 dark:text-zinc-300">
-                            <li class="flex items-start gap-2.5">
-                                <i class="fa-solid fa-check text-emerald-600 dark:text-emerald-400 mt-1 text-xs"></i>
-                                <span>Early Edge-Case & Negative Flow prevention (Shift-Left Quality)</span>
-                            </li>
-                            <li class="flex items-start gap-2.5">
-                                <i class="fa-solid fa-check text-emerald-600 dark:text-emerald-400 mt-1 text-xs"></i>
-                                <span>Designing UAT strategies & business sign-off test scenarios</span>
-                            </li>
-                            <li class="flex items-start gap-2.5">
-                                <i class="fa-solid fa-check text-emerald-600 dark:text-emerald-400 mt-1 text-xs"></i>
-                                <span>Leading Three Amigos (BA – Dev – QA) alignment sessions</span>
-                            </li>
-                            <li class="flex items-start gap-2.5">
-                                <i class="fa-solid fa-check text-emerald-600 dark:text-emerald-400 mt-1 text-xs"></i>
-                                <span>Fluency in banking compliance, audit trails & security controls</span>
-                            </li>
-                        </ul>
-                    </div>
-                    <div class="mt-6 pt-4 border-t border-zinc-100 dark:border-zinc-800 flex flex-wrap gap-1.5">
-                        <span class="px-2.5 py-1 rounded-md bg-zinc-100 dark:bg-zinc-800 font-mono text-[11px] text-zinc-700 dark:text-zinc-300">Edge-Cases</span>
-                        <span class="px-2.5 py-1 rounded-md bg-zinc-100 dark:bg-zinc-800 font-mono text-[11px] text-zinc-700 dark:text-zinc-300">UAT Strategy</span>
-                        <span class="px-2.5 py-1 rounded-md bg-zinc-100 dark:bg-zinc-800 font-mono text-[11px] text-zinc-700 dark:text-zinc-300">Three Amigos</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- 3 Featured Case Studies -->
-    <section id="projects" class="py-16 md:py-24 bg-white dark:bg-zinc-950 border-b border-zinc-200/80 dark:border-zinc-800/80">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="max-w-3xl mb-12 space-y-3">
-                <span class="font-mono text-xs font-semibold uppercase tracking-widest text-emerald-700 dark:text-emerald-400">
-                    02 · Applied Portfolio
-                </span>
-                <h2 class="font-heading text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-ink-950 dark:text-white">
-                    3 Featured Case Studies
-                </h2>
-                <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed">
-                    Each case study is structured by Context — My Actions — Results & Metrics. Click "Inspect BA Artifacts" on any project to examine real User Stories, Given-When-Then AC, Mini RTM, and Edge-Case Matrices.
-                </p>
-            </div>
-
-            <!-- Dynamic 3-Column Project Grid -->
-            <div id="projects-grid" class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-                <!-- Populated by JavaScript -->
-            </div>
-        </div>
-    </section>
-
-    <!-- Education, Certifications & Milestones (Synced 100% with LinkedIn) -->
-    <section id="credentials" class="py-16 md:py-24 bg-[#FAFAFA] dark:bg-[#09090B] border-b border-zinc-200/80 dark:border-zinc-800/80">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="max-w-3xl mb-12 space-y-3">
-                <span class="font-mono text-xs font-semibold uppercase tracking-widest text-emerald-700 dark:text-emerald-400">
-                    03 · Education, Certifications & Milestones
-                </span>
-                <h2 class="font-heading text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-ink-950 dark:text-white">
-                    Education & Professional Credentials
-                </h2>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                <!-- Card 1: MBA - International Business School of Scandinavia -->
-                <div class="rounded-2xl bg-ink-950 dark:bg-zinc-900 text-white border border-zinc-800 p-6 flex flex-col justify-between shadow-sm">
-                    <div>
-                        <div class="flex items-center justify-between mb-4">
-                            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-emerald-600 text-white font-semibold">MBA</span>
-                            <i class="fa-solid fa-graduation-cap text-emerald-400 text-lg"></i>
-                        </div>
-                        <h3 class="font-heading font-bold text-base sm:text-lg leading-snug">
-                            Master of Business Administration (MBA)
-                        </h3>
-                        <p class="font-mono text-xs text-emerald-400 mt-1">International Business School of Scandinavia</p>
-                        <p class="text-xs sm:text-sm text-zinc-300 mt-3 leading-relaxed">
-                            Business Administration and Management, General. Strong foundation in corporate strategy, financial analysis, and operational decision-making.
-                        </p>
-                    </div>
-                    <div class="mt-5 pt-3 border-t border-zinc-800 font-mono text-[11px] text-zinc-400">
-                        Period: Jun 2025 – Jun 2026
-                    </div>
-                </div>
-
-                <!-- Card 2: PSPO I Certification -->
-                <div class="rounded-2xl bg-white dark:bg-zinc-900/80 border border-zinc-200 dark:border-zinc-800 p-6 flex flex-col justify-between shadow-xs">
-                    <div>
-                        <div class="flex items-center justify-between mb-4">
-                            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800 font-semibold">PSPO® I</span>
-                            <i class="fa-solid fa-award text-emerald-600 dark:text-emerald-400 text-lg"></i>
-                        </div>
-                        <h3 class="font-heading font-bold text-base sm:text-lg text-ink-950 dark:text-white leading-snug">
-                            Professional Scrum Product Owner™ I
-                        </h3>
-                        <p class="font-mono text-xs text-emerald-700 dark:text-emerald-400 mt-1">Scrum.org · Certified</p>
-                        <p class="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 mt-3 leading-relaxed">
-                            Scrum.org certified in Agile product management, maximizing business value, Product Backlog ownership, and stakeholder alignment.
-                        </p>
-                    </div>
-                    <div class="mt-5 pt-3 border-t border-zinc-100 dark:border-zinc-800 font-mono text-[11px] text-zinc-500">
-                        Status: Certified (Verified)
-                    </div>
-                </div>
-
-                <!-- Card 3: IIBA ECBA Candidate (BABOK v3) -->
-                <div class="rounded-2xl bg-white dark:bg-zinc-900/80 border border-zinc-200 dark:border-zinc-800 p-6 flex flex-col justify-between shadow-xs">
-                    <div>
-                        <div class="flex items-center justify-between mb-4">
-                            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-400 border border-amber-200 dark:border-amber-800 font-semibold">In Progress</span>
-                            <i class="fa-solid fa-book-open-reader text-emerald-600 dark:text-emerald-400 text-lg"></i>
-                        </div>
-                        <h3 class="font-heading font-bold text-base sm:text-lg text-ink-950 dark:text-white leading-snug">
-                            IIBA® ECBA™ Candidate (BABOK v3)
-                        </h3>
-                        <p class="font-mono text-xs text-emerald-700 dark:text-emerald-400 mt-1">International Institute of Business Analysis</p>
-                        <p class="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 mt-3 leading-relaxed">
-                            Formalizing business analysis practices across BABOK® Guide v3 knowledge areas: requirements elicitation, process modeling, RTM governance, and solution evaluation.
-                        </p>
-                    </div>
-                    <div class="mt-5 pt-3 border-t border-zinc-100 dark:border-zinc-800 font-mono text-[11px] text-zinc-500">
-                        Target Completion: Q1 2027
-                    </div>
-                </div>
-
-                <!-- Card 4: Bachelor's Degree & IBMI Executive Certificates -->
-                <div class="rounded-2xl bg-white dark:bg-zinc-900/80 border border-zinc-200 dark:border-zinc-800 p-6 flex flex-col justify-between shadow-xs">
-                    <div>
-                        <div class="flex items-center justify-between mb-4">
-                            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-zinc-100 dark:bg-zinc-800 text-ink-900 dark:text-zinc-200 font-semibold">B.Sc. & IBMI</span>
-                            <i class="fa-solid fa-university text-emerald-600 dark:text-emerald-400 text-lg"></i>
-                        </div>
-                        <h3 class="font-heading font-bold text-base sm:text-lg text-ink-950 dark:text-white leading-snug">
-                            B.Sc. VNUHCM & IBMI Management Certs
-                        </h3>
-                        <p class="font-mono text-xs text-emerald-700 dark:text-emerald-400 mt-1">VNUHCM - University of Science (2008–2012)</p>
-                        <p class="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 mt-3 leading-relaxed">
-                            Bachelor's degree in Electronics & Telecommunications (VNUHCM - University of Science), plus Mini MBA & Leadership and Team Development certificates from IBMI (2023–2024).
-                        </p>
-                    </div>
-                    <div class="mt-5 pt-3 border-t border-zinc-100 dark:border-zinc-800 font-mono text-[11px] text-zinc-500">
-                        Engineering + Management Foundation
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact" class="py-16 md:py-24 bg-white dark:bg-zinc-950">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="rounded-3xl bg-ink-950 dark:bg-zinc-900 border border-zinc-800 p-8 sm:p-12 text-white shadow-xl relative overflow-hidden">
-                <!-- Subtle Ambient Glow -->
-                <div class="absolute -top-24 -right-24 w-72 h-72 bg-emerald-500/15 rounded-full blur-3xl pointer-events-none"></div>
-
-                <div class="relative grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                    <!-- Left Editorial Pitch -->
-                    <div class="lg:col-span-7 space-y-5">
-                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 font-mono text-xs">
-                            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-                            <span>Open for Business Analyst roles starting Q1 2027</span>
-                        </div>
-
-                        <h2 class="font-heading text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight leading-tight">
-                            Ready to partner with your Product & Engineering squads.
-                        </h2>
-
-                        <p class="text-zinc-300 text-sm sm:text-base leading-relaxed">
-                            Looking for a Business Analyst with an MBA, PSPO I certification, deep banking domain fluency, and a shift-left mindset that prevents technical rework? Let’s connect.
-                        </p>
-
-                        <!-- Metadata Pills -->
-                        <div class="flex flex-wrap gap-3 pt-1 text-xs font-mono text-zinc-300">
-                            <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10">
-                                <i class="fa-solid fa-location-dot text-emerald-400"></i>
-                                <span>Ho Chi Minh City / Remote</span>
-                            </span>
-                            <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10">
-                                <i class="fa-solid fa-calendar-check text-emerald-400"></i>
-                                <span>Target Start: Q1 / 2027</span>
-                            </span>
-                        </div>
-                    </div>
-
-                    <!-- Right Conversion Action Card -->
-                    <div class="lg:col-span-5">
-                        <div class="rounded-2xl bg-white/5 border border-white/10 p-6 space-y-4 backdrop-blur-xs">
-                            <div class="flex items-center gap-3 pb-3 border-b border-white/10">
-                                <div class="w-11 h-11 rounded-xl bg-emerald-600 text-white font-heading font-bold flex items-center justify-center text-base">
-                                    HN
-                                </div>
-                                <div>
-                                    <div class="font-heading font-bold text-white text-base">Huong (Nari) Nguyen</div>
-                                    <div class="font-mono text-xs text-zinc-400">MBA · PSPO I · Business Analyst</div>
-                                </div>
-                            </div>
-
-                            <!-- Primary LinkedIn CTA -->
-                            <a href="https://www.linkedin.com/in/h%C6%B0%E1%BB%9Dng-nari-nguyen-02504771/" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 px-4 rounded-xl bg-white hover:bg-emerald-500 text-ink-950 hover:text-white font-semibold text-sm flex items-center justify-center gap-2.5 transition-all shadow-sm">
-                                <i class="fa-brands fa-linkedin text-base"></i>
-                                <span>Connect on LinkedIn</span>
-                            </a>
-
-                            <!-- Copy Email Interaction -->
-                            <button type="button" onclick="copyEmailAddress()" class="w-full py-3 px-4 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-mono text-xs sm:text-sm flex items-center justify-between gap-2 transition-all cursor-pointer">
-                                <span class="truncate">huongnguyen1258@gmail.com</span>
-                                <span class="inline-flex items-center gap
+                                <g id="node-api" class="cursor-pointer" onclick="selectNetworkNode('api')" onmouseenter="selectNetworkNode('api')">
+                                    <rect x="400" y="154" width="144" height="42" rx="12" fill="#18181B" stroke="#3F3F46" class="node-box" stroke-width="1.5" />
+                                    <circle cx="420" cy="175" r="5" fill="#10B981" />
+                                    <text x="433" y="179
