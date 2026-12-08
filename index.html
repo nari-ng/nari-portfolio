@@ -4,54 +4,65 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Huong (Nari) Nguyen · MBA · PSPO I · Business Analyst Portfolio</title>
-    <!-- Tailwind CSS -->
+
+    <!-- Prevent theme flash & apply saved theme immediately -->
+    <script>
+        if (localStorage.getItem('nari-portfolio-theme') === 'dark') {
+            document.documentElement.classList.add('dark');
+        }
+    </script>
+
+    <!-- Configure Tailwind BEFORE loading CDN so darkMode: 'class' always binds -->
+    <script>
+        window.tailwind = {
+            config: {
+                darkMode: 'class',
+                theme: {
+                    extend: {
+                        fontFamily: {
+                            sans: ['Inter', 'sans-serif'],
+                            heading: ['Plus Jakarta Sans', 'sans-serif'],
+                            mono: ['JetBrains Mono', 'monospace'],
+                        },
+                        colors: {
+                            ink: {
+                                950: '#09090B',
+                                900: '#111827',
+                                800: '#1F2937',
+                                700: '#374151',
+                                500: '#6B7280',
+                                400: '#9CA3AF',
+                            },
+                            emerald: {
+                                500: '#10B981',
+                                600: '#059669',
+                                700: '#047857',
+                            }
+                        },
+                        animation: {
+                            'marquee': 'marquee 32s linear infinite',
+                            'pulse-slow': 'pulse 3.5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        },
+                        keyframes: {
+                            marquee: {
+                                '0%': { transform: 'translateX(0%)' },
+                                '100%': { transform: 'translateX(-50%)' },
+                            }
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+    <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
+
     <!-- Google Fonts: Plus Jakarta Sans, Inter & JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        heading: ['Plus Jakarta Sans', 'sans-serif'],
-                        mono: ['JetBrains Mono', 'monospace'],
-                    },
-                    colors: {
-                        ink: {
-                            950: '#09090B',
-                            900: '#111827',
-                            800: '#1F2937',
-                            700: '#374151',
-                            500: '#6B7280',
-                            400: '#9CA3AF',
-                        },
-                        emerald: {
-                            500: '#10B981',
-                            600: '#059669',
-                            700: '#047857',
-                        }
-                    },
-                    animation: {
-                        'marquee': 'marquee 32s linear infinite',
-                        'pulse-slow': 'pulse 3.5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-                    },
-                    keyframes: {
-                        marquee: {
-                            '0%': { transform: 'translateX(0%)' },
-                            '100%': { transform: 'translateX(-50%)' },
-                        }
-                    }
-                }
-            }
-        }
-    </script>
 
     <style>
         /* Editorial Surface & Subtle Grid Pattern */
@@ -135,7 +146,7 @@
                 <!-- Right Controls: Dark/Light Switch & Primary CTA -->
                 <div class="flex items-center gap-2 sm:gap-2.5">
                     <!-- Dark / Light Mode Toggle -->
-                    <button id="theme-toggle" onclick="toggleTheme()" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-100/70 dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 hover:border-zinc-300 dark:hover:border-zinc-700 text-xs font-medium transition-all" aria-label="Toggle Dark Mode">
+                    <button id="theme-toggle" type="button" onclick="toggleTheme()" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-100/70 dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 hover:border-zinc-300 dark:hover:border-zinc-700 text-xs font-medium transition-all cursor-pointer" aria-label="Toggle Dark Mode">
                         <i id="theme-icon" class="fa-solid fa-moon text-zinc-600 dark:text-amber-400"></i>
                         <span id="theme-label" class="hidden md:inline">Dark Mode</span>
                     </button>
@@ -147,7 +158,7 @@
                     </a>
 
                     <!-- Mobile Menu Button -->
-                    <button onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-xl border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-900" aria-label="Open Navigation">
+                    <button type="button" onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-xl border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-900" aria-label="Open Navigation">
                         <i class="fa-solid fa-bars text-base"></i>
                     </button>
                 </div>
@@ -205,7 +216,7 @@
                             <span>Explore 3 Case Studies</span>
                             <span>→</span>
                         </a>
-                        <button onclick="openArtifactModal('loan-ekyc')" class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-white dark:bg-zinc-900 hover:bg-zinc-50 dark:hover:bg-zinc-800 text-ink-900 dark:text-zinc-100 border border-zinc-300 dark:border-zinc-700 font-semibold text-sm sm:text-base transition-all">
+                        <button type="button" onclick="openArtifactModal('loan-ekyc')" class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-white dark:bg-zinc-900 hover:bg-zinc-50 dark:hover:bg-zinc-800 text-ink-900 dark:text-zinc-100 border border-zinc-300 dark:border-zinc-700 font-semibold text-sm sm:text-base transition-all cursor-pointer">
                             <i class="fa-regular fa-file-lines text-emerald-600 dark:text-emerald-400"></i>
                             <span>Sample BA Artifacts</span>
                         </button>
@@ -570,4 +581,154 @@
     <section id="credentials" class="py-16 md:py-24 bg-[#FAFAFA] dark:bg-[#09090B] border-b border-zinc-200/80 dark:border-zinc-800/80">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="max-w-3xl mb-12 space-y-3">
-                <span class="font-mono
+                <span class="font-mono text-xs font-semibold uppercase tracking-widest text-emerald-700 dark:text-emerald-400">
+                    03 · Education, Certifications & Milestones
+                </span>
+                <h2 class="font-heading text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-ink-950 dark:text-white">
+                    Education & Professional Credentials
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Card 1: MBA - International Business School of Scandinavia -->
+                <div class="rounded-2xl bg-ink-950 dark:bg-zinc-900 text-white border border-zinc-800 p-6 flex flex-col justify-between shadow-sm">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-emerald-600 text-white font-semibold">MBA</span>
+                            <i class="fa-solid fa-graduation-cap text-emerald-400 text-lg"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-base sm:text-lg leading-snug">
+                            Master of Business Administration (MBA)
+                        </h3>
+                        <p class="font-mono text-xs text-emerald-400 mt-1">International Business School of Scandinavia</p>
+                        <p class="text-xs sm:text-sm text-zinc-300 mt-3 leading-relaxed">
+                            Business Administration and Management, General. Strong foundation in corporate strategy, financial analysis, and operational decision-making.
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-3 border-t border-zinc-800 font-mono text-[11px] text-zinc-400">
+                        Period: Jun 2025 – Jun 2026
+                    </div>
+                </div>
+
+                <!-- Card 2: PSPO I Certification -->
+                <div class="rounded-2xl bg-white dark:bg-zinc-900/80 border border-zinc-200 dark:border-zinc-800 p-6 flex flex-col justify-between shadow-xs">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800 font-semibold">PSPO® I</span>
+                            <i class="fa-solid fa-award text-emerald-600 dark:text-emerald-400 text-lg"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-base sm:text-lg text-ink-950 dark:text-white leading-snug">
+                            Professional Scrum Product Owner™ I
+                        </h3>
+                        <p class="font-mono text-xs text-emerald-700 dark:text-emerald-400 mt-1">Scrum.org · Certified</p>
+                        <p class="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 mt-3 leading-relaxed">
+                            Scrum.org certified in Agile product management, maximizing business value, Product Backlog ownership, and stakeholder alignment.
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-3 border-t border-zinc-100 dark:border-zinc-800 font-mono text-[11px] text-zinc-500">
+                        Status: Certified (Verified)
+                    </div>
+                </div>
+
+                <!-- Card 3: IIBA ECBA Candidate (BABOK v3) -->
+                <div class="rounded-2xl bg-white dark:bg-zinc-900/80 border border-zinc-200 dark:border-zinc-800 p-6 flex flex-col justify-between shadow-xs">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-400 border border-amber-200 dark:border-amber-800 font-semibold">In Progress</span>
+                            <i class="fa-solid fa-book-open-reader text-emerald-600 dark:text-emerald-400 text-lg"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-base sm:text-lg text-ink-950 dark:text-white leading-snug">
+                            IIBA® ECBA™ Candidate (BABOK v3)
+                        </h3>
+                        <p class="font-mono text-xs text-emerald-700 dark:text-emerald-400 mt-1">International Institute of Business Analysis</p>
+                        <p class="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 mt-3 leading-relaxed">
+                            Formalizing business analysis practices across BABOK® Guide v3 knowledge areas: requirements elicitation, process modeling, RTM governance, and solution evaluation.
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-3 border-t border-zinc-100 dark:border-zinc-800 font-mono text-[11px] text-zinc-500">
+                        Target Completion: Q1 2027
+                    </div>
+                </div>
+
+                <!-- Card 4: Bachelor's Degree & IBMI Executive Certificates -->
+                <div class="rounded-2xl bg-white dark:bg-zinc-900/80 border border-zinc-200 dark:border-zinc-800 p-6 flex flex-col justify-between shadow-xs">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-zinc-100 dark:bg-zinc-800 text-ink-900 dark:text-zinc-200 font-semibold">B.Sc. & IBMI</span>
+                            <i class="fa-solid fa-university text-emerald-600 dark:text-emerald-400 text-lg"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-base sm:text-lg text-ink-950 dark:text-white leading-snug">
+                            B.Sc. VNUHCM & IBMI Management Certs
+                        </h3>
+                        <p class="font-mono text-xs text-emerald-700 dark:text-emerald-400 mt-1">VNUHCM - University of Science (2008–2012)</p>
+                        <p class="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 mt-3 leading-relaxed">
+                            Bachelor's degree in Electronics & Telecommunications (VNUHCM - University of Science), plus Mini MBA & Leadership and Team Development certificates from IBMI (2023–2024).
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-3 border-t border-zinc-100 dark:border-zinc-800 font-mono text-[11px] text-zinc-500">
+                        Engineering + Management Foundation
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 md:py-24 bg-white dark:bg-zinc-950">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="rounded-3xl bg-ink-950 dark:bg-zinc-900 border border-zinc-800 p-8 sm:p-12 text-white shadow-xl relative overflow-hidden">
+                <!-- Subtle Ambient Glow -->
+                <div class="absolute -top-24 -right-24 w-72 h-72 bg-emerald-500/15 rounded-full blur-3xl pointer-events-none"></div>
+
+                <div class="relative grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <!-- Left Editorial Pitch -->
+                    <div class="lg:col-span-7 space-y-5">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 font-mono text-xs">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                            <span>Open for Business Analyst roles starting Q1 2027</span>
+                        </div>
+
+                        <h2 class="font-heading text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight leading-tight">
+                            Ready to partner with your Product & Engineering squads.
+                        </h2>
+
+                        <p class="text-zinc-300 text-sm sm:text-base leading-relaxed">
+                            Looking for a Business Analyst with an MBA, PSPO I certification, deep banking domain fluency, and a shift-left mindset that prevents technical rework? Let’s connect.
+                        </p>
+
+                        <!-- Metadata Pills -->
+                        <div class="flex flex-wrap gap-3 pt-1 text-xs font-mono text-zinc-300">
+                            <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10">
+                                <i class="fa-solid fa-location-dot text-emerald-400"></i>
+                                <span>Ho Chi Minh City / Remote</span>
+                            </span>
+                            <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10">
+                                <i class="fa-solid fa-calendar-check text-emerald-400"></i>
+                                <span>Target Start: Q1 / 2027</span>
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Right Conversion Action Card -->
+                    <div class="lg:col-span-5">
+                        <div class="rounded-2xl bg-white/5 border border-white/10 p-6 space-y-4 backdrop-blur-xs">
+                            <div class="flex items-center gap-3 pb-3 border-b border-white/10">
+                                <div class="w-11 h-11 rounded-xl bg-emerald-600 text-white font-heading font-bold flex items-center justify-center text-base">
+                                    HN
+                                </div>
+                                <div>
+                                    <div class="font-heading font-bold text-white text-base">Huong (Nari) Nguyen</div>
+                                    <div class="font-mono text-xs text-zinc-400">MBA · PSPO I · Business Analyst</div>
+                                </div>
+                            </div>
+
+                            <!-- Primary LinkedIn CTA -->
+                            <a href="https://www.linkedin.com/in/h%C6%B0%E1%BB%9Dng-nari-nguyen-02504771/" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 px-4 rounded-xl bg-white hover:bg-emerald-500 text-ink-950 hover:text-white font-semibold text-sm flex items-center justify-center gap-2.5 transition-all shadow-sm">
+                                <i class="fa-brands fa-linkedin text-base"></i>
+                                <span>Connect on LinkedIn</span>
+                            </a>
+
+                            <!-- Copy Email Interaction -->
+                            <button type="button" onclick="copyEmailAddress()" class="w-full py-3 px-4 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-mono text-xs sm:text-sm flex items-center justify-between gap-2 transition-all cursor-pointer">
+                                <span class="truncate">huongnguyen1258@gmail.com</span>
+                                <span class="inline-flex items-center gap
