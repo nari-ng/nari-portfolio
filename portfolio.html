@@ -1,0 +1,1616 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hường Nguyễn (Nari Nguyen) · Business Analyst Portfolio</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans, Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Plus Jakarta Sans', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        ink: {
+                            950: '#09090B',
+                            900: '#111827',
+                            800: '#1F2937',
+                            700: '#374151',
+                            500: '#6B7280',
+                            400: '#9CA3AF',
+                        },
+                        emerald: {
+                            500: '#10B981',
+                            600: '#059669',
+                            700: '#047857',
+                        }
+                    },
+                    animation: {
+                        'marquee': 'marquee 32s linear infinite',
+                        'pulse-slow': 'pulse 3.5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        marquee: {
+                            '0%': { transform: 'translateX(0%)' },
+                            '100%': { transform: 'translateX(-50%)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Editorial Surface & Subtle Grid Pattern (cuongmeai.com inspired) */
+        .bg-editorial-grid {
+            background-size: 36px 36px;
+            background-image: 
+                linear-gradient(to right, rgba(15, 23, 42, 0.045) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(15, 23, 42, 0.045) 1px, transparent 1px);
+        }
+        .dark .bg-editorial-grid {
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+        }
+
+        /* Marquee pause on hover */
+        .marquee-wrapper:hover .animate-marquee {
+            animation-play-state: paused;
+        }
+
+        /* Rotating keyword smooth transition */
+        .keyword-fade {
+            transition: opacity 0.28s ease, transform 0.28s ease;
+        }
+        .keyword-hidden {
+            opacity: 0;
+            transform: translateY(6px);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 7px;
+            height: 7px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(100, 116, 139, 0.35);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(100, 116, 139, 0.6);
+        }
+
+        @media print {
+            .no-print { display: none !important; }
+            body { background: #fff !important; color: #000 !important; }
+        }
+    </style>
+</head>
+<body class="bg-[#FAFAFA] dark:bg-[#09090B] text-ink-900 dark:text-zinc-100 font-sans antialiased transition-colors duration-300 selection:bg-emerald-600 selection:text-white">
+
+    <!-- Sticky Glassmorphic Header -->
+    <header class="sticky top-0 z-40 bg-white/85 dark:bg-[#09090B]/85 backdrop-blur-md border-b border-zinc-200/80 dark:border-zinc-800/80 transition-colors no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-[72px]">
+                <!-- Brand Monogram & Title -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-9 h-9 rounded-xl bg-ink-950 dark:bg-white text-white dark:text-ink-950 flex items-center justify-center font-heading font-extrabold text-sm tracking-tight shadow-sm group-hover:bg-emerald-600 dark:group-hover:bg-emerald-500 dark:group-hover:text-white transition-colors">
+                        HN
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-heading font-bold text-sm sm:text-base tracking-tight text-ink-950 dark:text-white leading-none">
+                            Hường Nguyễn <span class="text-zinc-400 dark:text-zinc-500 font-medium">· BA Portfolio</span>
+                        </span>
+                        <span class="font-mono text-[11px] text-emerald-700 dark:text-emerald-400 mt-1" data-i18n="navTagline">
+                            Nari Nguyen · Banking & FinTech
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Desktop Section Links -->
+                <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-zinc-600 dark:text-zinc-400">
+                    <a href="#about" class="hover:text-ink-950 dark:hover:text-white transition-colors" data-i18n="navAbout">Về mình</a>
+                    <a href="#skills" class="hover:text-ink-950 dark:hover:text-white transition-colors" data-i18n="navSkills">Kỹ năng</a>
+                    <a href="#projects" class="hover:text-ink-950 dark:hover:text-white transition-colors" data-i18n="navProjects">Dự án</a>
+                    <a href="#credentials" class="hover:text-ink-950 dark:hover:text-white transition-colors" data-i18n="navCredentials">Chứng chỉ</a>
+                </nav>
+
+                <!-- Right Controls: Dark/Light Switch, VIE/ENG Pill, Primary CTA -->
+                <div class="flex items-center gap-2 sm:gap-2.5">
+                    <!-- Dark / Light Mode Toggle (cuongmeai.com inspired) -->
+                    <button id="theme-toggle" onclick="toggleTheme()" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-100/70 dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 hover:border-zinc-300 dark:hover:border-zinc-700 text-xs font-medium transition-all" aria-label="Toggle Dark Mode">
+                        <i id="theme-icon" class="fa-solid fa-moon text-zinc-600 dark:text-amber-400"></i>
+                        <span id="theme-label" class="hidden md:inline" data-i18n="themeDark">Giao diện tối</span>
+                    </button>
+
+                    <!-- Language Switcher Pill (VIE / ENG) -->
+                    <div class="inline-flex items-center p-0.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-100/80 dark:bg-zinc-900" role="group" aria-label="Language Switcher">
+                        <button id="btn-lang-vi" onclick="setLanguage('vi')" class="px-2.5 py-1 rounded-[10px] text-xs font-mono font-semibold transition-all bg-ink-950 text-white dark:bg-white dark:text-ink-950 shadow-sm">
+                            VIE
+                        </button>
+                        <button id="btn-lang-en" onclick="setLanguage('en')" class="px-2.5 py-1 rounded-[10px] text-xs font-mono font-semibold transition-all text-zinc-500 dark:text-zinc-400 hover:text-ink-950 dark:hover:text-white">
+                            ENG
+                        </button>
+                    </div>
+
+                    <!-- Primary Header CTA -->
+                    <a href="#contact" class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-ink-950 hover:bg-emerald-600 dark:bg-white dark:hover:bg-emerald-500 text-white dark:text-ink-950 dark:hover:text-white text-xs sm:text-sm font-semibold transition-all shadow-sm">
+                        <span data-i18n="navHire">Liên hệ</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                    </a>
+
+                    <!-- Mobile Menu Button -->
+                    <button onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-xl border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-900" aria-label="Open Navigation">
+                        <i class="fa-solid fa-bars text-base"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Drawer -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white dark:bg-[#09090B] border-b border-zinc-200 dark:border-zinc-800 px-4 pt-2 pb-5 space-y-1.5 shadow-xl">
+            <a href="#about" onclick="toggleMobileMenu()" class="block px-3.5 py-2.5 rounded-xl text-sm font-medium text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-900" data-i18n="navAbout">Về mình</a>
+            <a href="#skills" onclick="toggleMobileMenu()" class="block px-3.5 py-2.5 rounded-xl text-sm font-medium text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-900" data-i18n="navSkills">Kỹ năng</a>
+            <a href="#projects" onclick="toggleMobileMenu()" class="block px-3.5 py-2.5 rounded-xl text-sm font-medium text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-900" data-i18n="navProjects">Dự án</a>
+            <a href="#credentials" onclick="toggleMobileMenu()" class="block px-3.5 py-2.5 rounded-xl text-sm font-medium text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-900" data-i18n="navCredentials">Chứng chỉ</a>
+            <div class="pt-2">
+                <a href="#contact" onclick="toggleMobileMenu()" class="block w-full text-center py-2.5 rounded-xl bg-ink-950 dark:bg-white text-white dark:text-ink-950 text-sm font-semibold" data-i18n="navHire">Liên hệ ngay</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section (cuongmeai.com Split Editorial Layout + Interactive Ecosystem Network) -->
+    <section class="relative overflow-hidden bg-editorial-grid border-b border-zinc-200/80 dark:border-zinc-800/80 pt-10 pb-16 md:pt-16 md:pb-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                
+                <!-- Left Column: Editorial Headline, Rotating Focus Keyword & Proof -->
+                <div class="lg:col-span-6 space-y-6">
+                    <!-- Eyebrow Badge -->
+                    <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-xs">
+                        <span class="relative flex h-2 w-2">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-600"></span>
+                        </span>
+                        <span class="font-mono text-xs font-medium text-zinc-700 dark:text-zinc-300" data-i18n="heroEyebrow">
+                            Hường Nguyễn (Nari Nguyen) · Ex-SET to Business Analyst
+                        </span>
+                    </div>
+
+                    <!-- Bold Editorial Headline with Rotating Focus Keyword -->
+                    <div class="space-y-2">
+                        <h1 class="font-heading text-3xl sm:text-4xl lg:text-[44px] font-extrabold tracking-tight text-ink-950 dark:text-white leading-[1.15]">
+                            <span data-i18n="heroTitlePrefix">Kiến tạo giải pháp số chuẩn xác qua</span>
+                            <span class="block mt-1.5 text-emerald-700 dark:text-emerald-400">
+                                <span id="rotating-keyword" class="keyword-fade inline-block">Phân tích nghiệp vụ</span><span class="animate-pulse font-mono font-normal text-zinc-400">_</span>
+                            </span>
+                        </h1>
+                    </div>
+
+                    <!-- Value Proposition -->
+                    <p class="text-zinc-600 dark:text-zinc-400 text-base sm:text-lg leading-relaxed max-w-xl" data-i18n="heroSubtitle">
+                        Hơn 11 năm kinh nghiệm Kỹ sư Kiểm thử Phần mềm (từ 2015, từng làm việc tại National Australia Bank - NAB) chuyển đổi sang Business Analyst. Tôi giúp đội ngũ loại bỏ sự mơ hồ của yêu cầu và ngăn chặn rủi ro edge-case ngay trước khi dòng code đầu tiên được viết.
+                    </p>
+
+                    <!-- Primary & Secondary CTAs -->
+                    <div class="flex flex-wrap items-center gap-3.5 pt-1 no-print">
+                        <a href="#projects" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-ink-950 hover:bg-emerald-600 dark:bg-white dark:hover:bg-emerald-500 text-white dark:text-ink-950 dark:hover:text-white font-semibold text-sm sm:text-base shadow-sm transition-all">
+                            <span data-i18n="heroPrimaryCta">Xem 3 Dự Án Tiêu Biểu</span>
+                            <span>→</span>
+                        </a>
+                        <button onclick="openArtifactModal('loan-ekyc')" class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-white dark:bg-zinc-900 hover:bg-zinc-50 dark:hover:bg-zinc-800 text-ink-900 dark:text-zinc-100 border border-zinc-300 dark:border-zinc-700 font-semibold text-sm sm:text-base transition-all">
+                            <i class="fa-regular fa-file-lines text-emerald-600 dark:text-emerald-400"></i>
+                            <span data-i18n="heroSecondaryCta">Tài Liệu BA Mẫu</span>
+                        </button>
+                    </div>
+
+                    <!-- Social Proof Micro-Row with Stacked Badges -->
+                    <div class="pt-4 border-t border-zinc-200/80 dark:border-zinc-800/80 flex items-center gap-3.5">
+                        <div class="flex -space-x-2 shrink-0">
+                            <span class="w-8 h-8 rounded-full bg-ink-950 dark:bg-zinc-800 text-white text-[10px] font-mono font-bold flex items-center justify-center ring-2 ring-white dark:ring-[#09090B]">NAB</span>
+                            <span class="w-8 h-8 rounded-full bg-emerald-700 text-white text-[10px] font-mono font-bold flex items-center justify-center ring-2 ring-white dark:ring-[#09090B]">IIBA</span>
+                            <span class="w-8 h-8 rounded-full bg-zinc-700 text-white text-[10px] font-mono font-bold flex items-center justify-center ring-2 ring-white dark:ring-[#09090B]">11Y+</span>
+                        </div>
+                        <p class="text-xs sm:text-sm font-medium text-zinc-600 dark:text-zinc-400" data-i18n="heroProof">
+                            11+ năm kinh nghiệm SDLC & Banking Domain · Chuẩn BABOK v3 · Sẵn sàng Q1/2027
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Right Column: Interactive BA & Quality Ecosystem Node Network (cuongmeai.com inspired) -->
+                <div class="lg:col-span-6">
+                    <div class="rounded-2xl bg-white dark:bg-zinc-900/90 border border-zinc-200 dark:border-zinc-800 shadow-lg overflow-hidden">
+                        <!-- Top Window Chrome Bar -->
+                        <div class="px-4 py-3 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50/80 dark:bg-zinc-950/60 flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-zinc-300 dark:bg-zinc-700"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-zinc-300 dark:bg-zinc-700"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                                <span class="ml-2 font-mono text-[11px] font-semibold text-zinc-600 dark:text-zinc-400" data-i18n="networkHeader">
+                                    BA & Quality Ecosystem · Interactive Map
+                                </span>
+                            </div>
+                            <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800/60" data-i18n="networkHint">
+                                Chạm / Di chuột vào nút
+                            </span>
+                        </div>
+
+                        <!-- Interactive SVG Network Graph -->
+                        <div class="relative p-4 sm:p-6 bg-gradient-to-b from-zinc-50/50 to-white dark:from-zinc-900 dark:to-zinc-950">
+                            <svg id="ecosystem-svg" viewBox="0 0 560 320" class="w-full h-auto select-none" role="img" aria-label="Interactive BA and Quality Ecosystem Network">
+                                <!-- Connection Lines (Highlighted dynamically when a node is selected) -->
+                                <g id="network-edges" stroke-width="1.75" stroke-linecap="round">
+                                    <!-- Center Hub to Outer Nodes -->
+                                    <line id="edge-babok" x1="280" y1="160" x2="115" y2="68" class="stroke-zinc-300 dark:stroke-zinc-700 transition-colors duration-200" />
+                                    <line id="edge-stories" x1="280" y1="160" x2="445" y2="68" class="stroke-zinc-300 dark:stroke-zinc-700 transition-colors duration-200" />
+                                    <line id="edge-bpmn" x1="280" y1="160" x2="88" y2="175" class="stroke-zinc-300 dark:stroke-zinc-700 transition-colors duration-200" />
+                                    <line id="edge-api" x1="280" y1="160" x2="472" y2="175" class="stroke-zinc-300 dark:stroke-zinc-700 transition-colors duration-200" />
+                                    <line id="edge-edgecase" x1="280" y1="160" x2="145" y2="268" class="stroke-zinc-300 dark:stroke-zinc-700 transition-colors duration-200" />
+                                    <line id="edge-rtm" x1="280" y1="160" x2="415" y2="268" class="stroke-zinc-300 dark:stroke-zinc-700 transition-colors duration-200" />
+                                    <!-- Subtle Cross-Links -->
+                                    <line x1="115" y1="68" x2="88" y2="175" stroke-dasharray="4 4" class="stroke-zinc-200 dark:stroke-zinc-800" />
+                                    <line x1="445" y1="68" x2="472" y2="175" stroke-dasharray="4 4" class="stroke-zinc-200 dark:stroke-zinc-800" />
+                                    <line x1="145" y1="268" x2="415" y2="268" stroke-dasharray="4 4" class="stroke-zinc-200 dark:stroke-zinc-800" />
+                                </g>
+
+                                <!-- Central Core Node: Hường Nguyễn (BA + QA Bridge) -->
+                                <g class="cursor-pointer" onclick="selectNetworkNode('hub')" onmouseenter="selectNetworkNode('hub')">
+                                    <circle cx="280" cy="160" r="46" class="fill-emerald-500/10 dark:fill-emerald-400/10 animate-pulse-slow" />
+                                    <circle cx="280" cy="160" r="35" class="fill-ink-950 dark:fill-white stroke-emerald-500" stroke-width="2.5" />
+                                    <text x="280" y="156" text-anchor="middle" class="fill-white dark:fill-ink-950 font-heading font-bold text-[12px]">Nari BA</text>
+                                    <text x="280" y="171" text-anchor="middle" class="fill-emerald-400 dark:fill-emerald-700 font-mono text-[9px] font-semibold">11Y+ QA/BA</text>
+                                </g>
+
+                                <!-- Node 1: BABOK v3 -->
+                                <g id="node-babok" class="cursor-pointer group" onclick="selectNetworkNode('babok')" onmouseenter="selectNetworkNode('babok')">
+                                    <rect x="45" y="46" width="140" height="42" rx="12" class="node-box fill-white dark:fill-zinc-900 stroke-zinc-300 dark:stroke-zinc-700 transition-all" stroke-width="1.5" />
+                                    <circle cx="65" cy="67" r="5" class="fill-emerald-600" />
+                                    <text x="78" y="71" class="fill-ink-900 dark:fill-zinc-100 font-mono text-[11px] font-semibold">BABOK v3 & ECBA</text>
+                                </g>
+
+                                <!-- Node 2: User Stories & Gherkin -->
+                                <g id="node-stories" class="cursor-pointer group" onclick="selectNetworkNode('stories')" onmouseenter="selectNetworkNode('stories')">
+                                    <rect x="370" y="46" width="150" height="42" rx="12" class="node-box fill-white dark:fill-zinc-900 stroke-zinc-300 dark:stroke-zinc-700 transition-all" stroke-width="1.5" />
+                                    <circle cx="390" cy="67" r="5" class="fill-emerald-600" />
+                                    <text x="403" y="71" class="fill-ink-900 dark:fill-zinc-100 font-mono text-[11px] font-semibold">User Stories & BDD</text>
+                                </g>
+
+                                <!-- Node 3: BPMN 2.0 -->
+                                <g id="node-bpmn" class="cursor-pointer group" onclick="selectNetworkNode('bpmn')" onmouseenter="selectNetworkNode('bpmn')">
+                                    <rect x="18" y="154" width="136" height="42" rx="12" class="node-box fill-white dark:fill-zinc-900 stroke-zinc-300 dark:stroke-zinc-700 transition-all" stroke-width="1.5" />
+                                    <circle cx="38" cy="175" r="5" class="fill-emerald-600" />
+                                    <text x="51" y="179" class="fill-ink-900 dark:fill-zinc-100 font-mono text-[11px] font-semibold">BPMN 2.0 Flows</text>
+                                </g>
+
+                                <!-- Node 4: API & Data Mapping -->
+                                <g id="node-api" class="cursor-pointer group" onclick="selectNetworkNode('api')" onmouseenter="selectNetworkNode('api')">
+                                    <rect x="400" y="154" width="144" height="42" rx="12" class="node-box fill-white dark:fill-zinc-900 stroke-zinc-300 dark:stroke-zinc-700 transition-all" stroke-width="1.5" />
+                                    <circle cx="420" cy="175" r="5" class="fill-emerald-600" />
+                                    <text x="433" y="179" class="fill-ink-900 dark:fill-zinc-100 font-mono text-[11px] font-semibold">API & SQL Mapping</text>
+                                </g>
+
+                                <!-- Node 5: Edge-Case Discovery -->
+                                <g id="node-edgecase" class="cursor-pointer group" onclick="selectNetworkNode('edgecase')" onmouseenter="selectNetworkNode('edgecase')">
+                                    <rect x="65" y="246" width="160" height="42" rx="12" class="node-box fill-white dark:fill-zinc-900 stroke-zinc-300 dark:stroke-zinc-700 transition-all" stroke-width="1.5" />
+                                    <circle cx="85" cy="267" r="5" class="fill-emerald-600" />
+                                    <text x="98" y="271" class="fill-ink-900 dark:fill-zinc-100 font-mono text-[11px] font-semibold">Edge-Case Discovery</text>
+                                </g>
+
+                                <!-- Node 6: UAT & RTM -->
+                                <g id="node-rtm" class="cursor-pointer group" onclick="selectNetworkNode('rtm')" onmouseenter="selectNetworkNode('rtm')">
+                                    <rect x="345" y="246" width="145" height="42" rx="12" class="node-box fill-white dark:fill-zinc-900 stroke-zinc-300 dark:stroke-zinc-700 transition-all" stroke-width="1.5" />
+                                    <circle cx="365" cy="267" r="5" class="fill-emerald-600" />
+                                    <text x="378" y="271" class="fill-ink-900 dark:fill-zinc-100 font-mono text-[11px] font-semibold">UAT & Traceability</text>
+                                </g>
+                            </svg>
+
+                            <!-- Live Node Preview Card -->
+                            <div id="network-preview-card" class="mt-3 p-4 rounded-xl bg-zinc-100/90 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 transition-all">
+                                <div class="flex items-center justify-between gap-2 mb-1">
+                                    <span id="preview-node-title" class="font-heading font-bold text-xs sm:text-sm text-ink-950 dark:text-white">
+                                        Edge-Case Discovery (Lợi thế 11+ năm SET)
+                                    </span>
+                                    <span id="preview-node-tag" class="font-mono text-[10px] px-2 py-0.5 rounded bg-emerald-600 text-white font-semibold">
+                                        Shift-Left BA
+                                    </span>
+                                </div>
+                                <p id="preview-node-desc" class="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                                    Chủ động phát hiện các kịch bản ngoại lệ (timeout API, trùng lặp giao dịch, giới hạn biên) ngay từ lúc viết User Story, giúp giảm tới 42% khối lượng sửa lại (rework).
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Domain & Ecosystem Marquee Ticker ("Môi trường & Tiêu chuẩn thực chiến") -->
+    <section class="py-6 bg-white dark:bg-zinc-950 border-b border-zinc-200/80 dark:border-zinc-800/80 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-3">
+            <p class="font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 text-center" data-i18n="marqueeLabel">
+                Môi trường & Tiêu chuẩn thực chiến · Domain & Standards
+            </p>
+        </div>
+        <div class="marquee-wrapper relative flex overflow-x-hidden">
+            <div class="animate-marquee flex whitespace-nowrap items-center gap-4 py-1">
+                <!-- Set 1 -->
+                <span class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 font-mono text-xs font-semibold text-ink-900 dark:text-zinc-200">
+                    <i class="fa-solid fa-building-columns text-emerald-600"></i> National Australia Bank (NAB)
+                </span>
+                <span class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 font-mono text-xs font-semibold text-ink-900 dark:text-zinc-200">
+                    <i class="fa-solid fa-award text-emerald-600"></i> IIBA BABOK® v3
+                </span>
+                <span class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 font-mono text-xs font-semibold text-ink-900 dark:text-zinc-200">
+                    <i class="fa-solid fa-arrows-spin text-emerald-600"></i> Agile / Scrum Delivery
+                </span>
+                <span class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 font-mono text-xs font-semibold text-ink-900 dark:text-zinc-200">
+                    <i class="fa-solid fa-diagram-project text-emerald-600"></i> BPMN 2.0 Modeling
+                </span>
+                <span class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 font-mono text-xs font-semibold text-ink-900 dark:text-zinc-200">
+                    <i class="fa-brands fa-jira text-emerald-600"></i> Jira & Confluence
+                </span>
+                <span class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 font-mono text-xs font-semibold text-ink-900 dark:text-zinc-200">
+                    <i class="fa-solid fa-database text-emerald-600"></i> SQL & REST APIs
+                </span>
+                <span class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 font-mono text-xs font-semibold text-ink-900 dark:text-zinc-200">
+                    <i class="fa-solid fa-code-branch text-emerald-600"></i> Gherkin BDD (Given-When-Then)
+                </span>
+                <span class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 font-mono text-xs font-semibold text-ink-900 dark:text-zinc-200">
+                    <i class="fa-brands fa-figma text-emerald-600"></i> Figma Wireframing
+                </span>
+
+                <!-- Set 2 (Seamless Loop Duplicate) -->
+                <span class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 font-mono text-xs font-semibold text-ink-900 dark:text-zinc-200">
+                    <i class="fa-solid fa-building-columns text-emerald-600"></i> National Australia Bank (NAB)
+                </span>
+                <span class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 font-mono text-xs font-semibold text-ink-900 dark:text-zinc-200">
+                    <i class="fa-solid fa-award text-emerald-600"></i> IIBA BABOK® v3
+                </span>
+                <span class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 font-mono text-xs font-semibold text-ink-900 dark:text-zinc-200">
+                    <i class="fa-solid fa-arrows-spin text-emerald-600"></i> Agile / Scrum Delivery
+                </span>
+                <span class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 font-mono text-xs font-semibold text-ink-900 dark:text-zinc-200">
+                    <i class="fa-solid fa-diagram-project text-emerald-600"></i> BPMN 2.0 Modeling
+                </span>
+                <span class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 font-mono text-xs font-semibold text-ink-900 dark:text-zinc-200">
+                    <i class="fa-brands fa-jira text-emerald-600"></i> Jira & Confluence
+                </span>
+                <span class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 font-mono text-xs font-semibold text-ink-900 dark:text-zinc-200">
+                    <i class="fa-solid fa-database text-emerald-600"></i> SQL & REST APIs
+                </span>
+                <span class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 font-mono text-xs font-semibold text-ink-900 dark:text-zinc-200">
+                    <i class="fa-solid fa-code-branch text-emerald-600"></i> Gherkin BDD (Given-When-Then)
+                </span>
+                <span class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 font-mono text-xs font-semibold text-ink-900 dark:text-zinc-200">
+                    <i class="fa-brands fa-figma text-emerald-600"></i> Figma Wireframing
+                </span>
+            </div>
+        </div>
+    </section>
+
+    <!-- About & 3 Core Skill Pillars ("Về mình & Kỹ năng chính") -->
+    <section id="about" class="py-16 md:py-24 bg-[#FAFAFA] dark:bg-[#09090B] border-b border-zinc-200/80 dark:border-zinc-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header + Editorial Bio Summary -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-14">
+                <div class="lg:col-span-7 space-y-3">
+                    <span class="font-mono text-xs font-semibold uppercase tracking-widest text-emerald-700 dark:text-emerald-400" data-i18n="aboutEyebrow">
+                        01 · Về mình & Năng lực cốt lõi
+                    </span>
+                    <h2 class="font-heading text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-ink-950 dark:text-white" data-i18n="aboutTitle">
+                        Tư duy Phân tích Nghiệp vụ được rèn giũa từ 11+ năm Kỹ thuật Chất lượng.
+                    </h2>
+                </div>
+                <div class="lg:col-span-5">
+                    <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed" data-i18n="aboutLead">
+                        Từ năm 2015, tôi đã làm việc sâu trong vòng đời phát triển phần mềm (SDLC) và hệ thống ngân hàng tại National Australia Bank (NAB). Bước chuyển sang Business Analyst giúp tôi biến kinh nghiệm "bắt lỗi hệ thống" thành năng lực "thiết kế yêu cầu không kẽ hở" ngay từ đầu.
+                    </p>
+                </div>
+            </div>
+
+            <!-- 3 Architectural Skill Pillar Cards -->
+            <div id="skills" class="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8">
+                <!-- Pillar 1: Elicitation & Requirements Engineering -->
+                <div class="group rounded-2xl bg-white dark:bg-zinc-900/80 border border-zinc-200 dark:border-zinc-800 p-7 hover:border-emerald-600 dark:hover:border-emerald-500 hover:-translate-y-1 transition-all shadow-xs hover:shadow-md flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="w-11 h-11 rounded-xl bg-zinc-100 dark:bg-zinc-800 text-ink-950 dark:text-white group-hover:bg-emerald-600 group-hover:text-white flex items-center justify-center text-lg transition-colors">
+                                <i class="fa-solid fa-pen-ruler"></i>
+                            </div>
+                            <span class="font-mono text-xs text-zinc-400">PILLAR 01</span>
+                        </div>
+                        <h3 class="font-heading text-lg sm:text-xl font-bold text-ink-950 dark:text-white mb-3" data-i18n="pillar1Title">
+                            Khơi gợi & Đặc tả Yêu cầu (Requirements Engineering)
+                        </h3>
+                        <p class="text-sm text-zinc-600 dark:text-zinc-400 mb-5 leading-relaxed" data-i18n="pillar1Desc">
+                            Chuyển hóa nhu cầu kinh doanh phức tạp thành tài liệu đặc tả rõ ràng, có thể kiểm chứng và truy xuất 100%.
+                        </p>
+                        <ul class="space-y-2.5 text-sm text-zinc-700 dark:text-zinc-300">
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check text-emerald-600 dark:text-emerald-400 mt-1 text-xs"></i>
+                                <span data-i18n="pillar1Item1">Viết User Stories & Acceptance Criteria chuẩn Gherkin (Given-When-Then)</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check text-emerald-600 dark:text-emerald-400 mt-1 text-xs"></i>
+                                <span data-i18n="pillar1Item2">Đặc tả Use Cases, Business Rules & Luồng tương tác hệ thống</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check text-emerald-600 dark:text-emerald-400 mt-1 text-xs"></i>
+                                <span data-i18n="pillar1Item3">Quản trị Ma trận Truy xuất Yêu cầu (RTM) xuyên suốt dự án</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check text-emerald-600 dark:text-emerald-400 mt-1 text-xs"></i>
+                                <span data-i18n="pillar1Item4">Điều phối Stakeholder Workshop & Backlog Refinement</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-zinc-100 dark:border-zinc-800 flex flex-wrap gap-1.5">
+                        <span class="px-2.5 py-1 rounded-md bg-zinc-100 dark:bg-zinc-800 font-mono text-[11px] text-zinc-700 dark:text-zinc-300">BABOK v3</span>
+                        <span class="px-2.5 py-1 rounded-md bg-zinc-100 dark:bg-zinc-800 font-mono text-[11px] text-zinc-700 dark:text-zinc-300">User Stories</span>
+                        <span class="px-2.5 py-1 rounded-md bg-zinc-100 dark:bg-zinc-800 font-mono text-[11px] text-zinc-700 dark:text-zinc-300">RTM</span>
+                    </div>
+                </div>
+
+                <!-- Pillar 2: Process Modeling & Data Analysis -->
+                <div class="group rounded-2xl bg-white dark:bg-zinc-900/80 border border-zinc-200 dark:border-zinc-800 p-7 hover:border-emerald-600 dark:hover:border-emerald-500 hover:-translate-y-1 transition-all shadow-xs hover:shadow-md flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="w-11 h-11 rounded-xl bg-zinc-100 dark:bg-zinc-800 text-ink-950 dark:text-white group-hover:bg-emerald-600 group-hover:text-white flex items-center justify-center text-lg transition-colors">
+                                <i class="fa-solid fa-diagram-project"></i>
+                            </div>
+                            <span class="font-mono text-xs text-zinc-400">PILLAR 02</span>
+                        </div>
+                        <h3 class="font-heading text-lg sm:text-xl font-bold text-ink-950 dark:text-white mb-3" data-i18n="pillar2Title">
+                            Mô hình hóa Quy trình & Phân tích Dữ liệu
+                        </h3>
+                        <p class="text-sm text-zinc-600 dark:text-zinc-400 mb-5 leading-relaxed" data-i18n="pillar2Desc">
+                            Trực quan hóa điểm nghẽn vận hành và đối chiếu cấu trúc dữ liệu ở tầng API lẫn cơ sở dữ liệu.
+                        </p>
+                        <ul class="space-y-2.5 text-sm text-zinc-700 dark:text-zinc-300">
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check text-emerald-600 dark:text-emerald-400 mt-1 text-xs"></i>
+                                <span data-i18n="pillar2Item1">Vẽ sơ đồ quy trình BPMN 2.0 (As-Is & To-Be) & Sequence Diagram</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check text-emerald-600 dark:text-emerald-400 mt-1 text-xs"></i>
+                                <span data-i18n="pillar2Item2">Phân tích khoảng cách (Gap Analysis) & tối ưu hóa luồng nghiệp vụ</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check text-emerald-600 dark:text-emerald-400 mt-1 text-xs"></i>
+                                <span data-i18n="pillar2Item3">Truy vấn SQL xác thực dữ liệu & đối soát quy tắc nghiệp vụ</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check text-emerald-600 dark:text-emerald-400 mt-1 text-xs"></i>
+                                <span data-i18n="pillar2Item4">Đọc hiểu & ánh xạ REST API Payload (JSON/Swagger)</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-zinc-100 dark:border-zinc-800 flex flex-wrap gap-1.5">
+                        <span class="px-2.5 py-1 rounded-md bg-zinc-100 dark:bg-zinc-800 font-mono text-[11px] text-zinc-700 dark:text-zinc-300">BPMN 2.0</span>
+                        <span class="px-2.5 py-1 rounded-md bg-zinc-100 dark:bg-zinc-800 font-mono text-[11px] text-zinc-700 dark:text-zinc-300">SQL</span>
+                        <span class="px-2.5 py-1 rounded-md bg-zinc-100 dark:bg-zinc-800 font-mono text-[11px] text-zinc-700 dark:text-zinc-300">REST API</span>
+                    </div>
+                </div>
+
+                <!-- Pillar 3: Quality-First BA Mindset -->
+                <div class="group rounded-2xl bg-white dark:bg-zinc-900/80 border border-zinc-200 dark:border-zinc-800 p-7 hover:border-emerald-600 dark:hover:border-emerald-500 hover:-translate-y-1 transition-all shadow-xs hover:shadow-md flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="w-11 h-11 rounded-xl bg-zinc-100 dark:bg-zinc-800 text-ink-950 dark:text-white group-hover:bg-emerald-600 group-hover:text-white flex items-center justify-center text-lg transition-colors">
+                                <i class="fa-solid fa-shield-halved"></i>
+                            </div>
+                            <span class="font-mono text-xs text-zinc-400">PILLAR 03</span>
+                        </div>
+                        <h3 class="font-heading text-lg sm:text-xl font-bold text-ink-950 dark:text-white mb-3" data-i18n="pillar3Title">
+                            Tư duy BA Ưu tiên Chất lượng (Quality-First Mindset)
+                        </h3>
+                        <p class="text-sm text-zinc-600 dark:text-zinc-400 mb-5 leading-relaxed" data-i18n="pillar3Desc">
+                            Tận dụng 11+ năm kinh nghiệm SET để lấp đầy mọi kịch bản biên trước khi đội ngũ phát triển bắt tay vào code.
+                        </p>
+                        <ul class="space-y-2.5 text-sm text-zinc-700 dark:text-zinc-300">
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check text-emerald-600 dark:text-emerald-400 mt-1 text-xs"></i>
+                                <span data-i18n="pillar3Item1">Phát hiện sớm Edge-cases & Negative Flows (Shift-Left Quality)</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check text-emerald-600 dark:text-emerald-400 mt-1 text-xs"></i>
+                                <span data-i18n="pillar3Item2">Xây dựng chiến lược UAT & kịch bản nghiệm thu cùng Business</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check text-emerald-600 dark:text-emerald-400 mt-1 text-xs"></i>
+                                <span data-i18n="pillar3Item3">Dẫn dắt phiên Three Amigos (BA – Dev – QA) đồng bộ nhận thức</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check text-emerald-600 dark:text-emerald-400 mt-1 text-xs"></i>
+                                <span data-i18n="pillar3Item4">Am hiểu quy chuẩn bảo mật, tuân thủ & kiểm toán Ngân hàng</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-zinc-100 dark:border-zinc-800 flex flex-wrap gap-1.5">
+                        <span class="px-2.5 py-1 rounded-md bg-zinc-100 dark:bg-zinc-800 font-mono text-[11px] text-zinc-700 dark:text-zinc-300">Edge-Cases</span>
+                        <span class="px-2.5 py-1 rounded-md bg-zinc-100 dark:bg-zinc-800 font-mono text-[11px] text-zinc-700 dark:text-zinc-300">UAT Strategy</span>
+                        <span class="px-2.5 py-1 rounded-md bg-zinc-100 dark:bg-zinc-800 font-mono text-[11px] text-zinc-700 dark:text-zinc-300">Three Amigos</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3 Featured Case Studies ("3 Dự Án Tiêu Biểu") -->
+    <section id="projects" class="py-16 md:py-24 bg-white dark:bg-zinc-950 border-b border-zinc-200/80 dark:border-zinc-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mb-12 space-y-3">
+                <span class="font-mono text-xs font-semibold uppercase tracking-widest text-emerald-700 dark:text-emerald-400" data-i18n="projectsEyebrow">
+                    02 · Hồ sơ Dự án Thực chiến
+                </span>
+                <h2 class="font-heading text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-ink-950 dark:text-white" data-i18n="projectsTitle">
+                    3 Dự Án Tiêu Biểu (Featured Case Studies)
+                </h2>
+                <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed" data-i18n="projectsSubtitle">
+                    Mỗi dự án được cấu trúc minh bạch theo: Bối cảnh — Việc tôi làm — Kết quả & Số liệu. Nhấn "Xem Tài Liệu BA Mẫu" để kiểm tra User Story, Given-When-Then AC, Ma trận RTM và Ma trận Edge-Case thực tế.
+                </p>
+            </div>
+
+            <!-- Dynamic 3-Column Project Grid -->
+            <div id="projects-grid" class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Certifications & Milestones ("Chứng chỉ & Thành tựu") -->
+    <section id="credentials" class="py-16 md:py-24 bg-[#FAFAFA] dark:bg-[#09090B] border-b border-zinc-200/80 dark:border-zinc-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mb-12 space-y-3">
+                <span class="font-mono text-xs font-semibold uppercase tracking-widest text-emerald-700 dark:text-emerald-400" data-i18n="credEyebrow">
+                    03 · Chứng chỉ & Cột mốc Sự nghiệp
+                </span>
+                <h2 class="font-heading text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-ink-950 dark:text-white" data-i18n="credTitle">
+                    Chứng chỉ & Thành tựu Nổi bật
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Card 1: IIBA ECBA -->
+                <div class="rounded-2xl bg-ink-950 dark:bg-zinc-900 text-white border border-zinc-800 p-6 flex flex-col justify-between shadow-sm">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-emerald-600 text-white font-semibold">IIBA® ECBA</span>
+                            <i class="fa-solid fa-certificate text-emerald-400 text-lg"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-base sm:text-lg leading-snug" data-i18n="cred1Title">
+                            Entry Certificate in Business Analysis™
+                        </h3>
+                        <p class="font-mono text-xs text-emerald-400 mt-1">BABOK® Guide v3 · Target Q1 2027</p>
+                        <p class="text-xs sm:text-sm text-zinc-300 mt-3 leading-relaxed" data-i18n="cred1Desc">
+                            Nắm vững 6 vùng kiến thức cốt lõi của BABOK v3: lập kế hoạch BA, khơi gợi yêu cầu, quản lý vòng đời yêu cầu (RTM) và đánh giá giải pháp.
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-3 border-t border-zinc-800 font-mono text-[11px] text-zinc-400" data-i18n="cred1Footer">
+                        Trạng thái: Đang hoàn thiện lộ trình thi
+                    </div>
+                </div>
+
+                <!-- Card 2: 11+ Years Senior SET & NAB -->
+                <div class="rounded-2xl bg-white dark:bg-zinc-900/80 border border-zinc-200 dark:border-zinc-800 p-6 flex flex-col justify-between shadow-xs">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-zinc-100 dark:bg-zinc-800 text-ink-900 dark:text-zinc-200 font-semibold">2015 – 2026</span>
+                            <i class="fa-solid fa-building-columns text-emerald-600 dark:text-emerald-400 text-lg"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-base sm:text-lg text-ink-950 dark:text-white leading-snug" data-i18n="cred2Title">
+                            11+ Năm Senior Software Engineer in Test
+                        </h3>
+                        <p class="font-mono text-xs text-emerald-700 dark:text-emerald-400 mt-1">National Australia Bank (NAB)</p>
+                        <p class="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 mt-3 leading-relaxed" data-i18n="cred2Desc">
+                            Kinh nghiệm thực chiến trong môi trường ngân hàng quốc tế quy mô lớn, làm chủ quy trình Agile/Scrum, kiểm thử API/Core Banking và tuân thủ nghiêm ngặt.
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-3 border-t border-zinc-100 dark:border-zinc-800 font-mono text-[11px] text-zinc-500" data-i18n="cred2Footer">
+                        Domain: Enterprise Banking & FinTech
+                    </div>
+                </div>
+
+                <!-- Card 3: ISTQB Foundation & Agile Tester Mindset -->
+                <div class="rounded-2xl bg-white dark:bg-zinc-900/80 border border-zinc-200 dark:border-zinc-800 p-6 flex flex-col justify-between shadow-xs">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-zinc-100 dark:bg-zinc-800 text-ink-900 dark:text-zinc-200 font-semibold">ISTQB®</span>
+                            <i class="fa-solid fa-vial-circle-check text-emerald-600 dark:text-emerald-400 text-lg"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-base sm:text-lg text-ink-950 dark:text-white leading-snug" data-i18n="cred3Title">
+                            ISTQB Foundation & Agile Tester Mindset
+                        </h3>
+                        <p class="font-mono text-xs text-emerald-700 dark:text-emerald-400 mt-1">Quality Engineering & BDD</p>
+                        <p class="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 mt-3 leading-relaxed" data-i18n="cred3Desc">
+                            Chuyển hóa tư duy phân tích điều kiện biên, bảng quyết định (Decision Tables) và chuyển đổi trạng thái (State Transition) vào đặc tả BA.
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-3 border-t border-zinc-100 dark:border-zinc-800 font-mono text-[11px] text-zinc-500" data-i18n="cred3Footer">
+                        Kỹ thuật: Decision Table & State Diagram
+                    </div>
+                </div>
+
+                <!-- Card 4: Key Career Recognition -->
+                <div class="rounded-2xl bg-white dark:bg-zinc-900/80 border border-zinc-200 dark:border-zinc-800 p-6 flex flex-col justify-between shadow-xs">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800 font-semibold" data-i18n="cred4Badge">Dấu ấn</span>
+                            <i class="fa-solid fa-trophy text-emerald-600 dark:text-emerald-400 text-lg"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-base sm:text-lg text-ink-950 dark:text-white leading-snug" data-i18n="cred4Title">
+                            Sáng kiến Shift-Left Quality & Zero-Defect Release
+                        </h3>
+                        <p class="font-mono text-xs text-emerald-700 dark:text-emerald-400 mt-1">Cross-Functional Squad Leadership</p>
+                        <p class="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 mt-3 leading-relaxed" data-i18n="cred4Desc">
+                            Được ghi nhận nhờ chuẩn hóa quy trình rà soát tiêu chí nghiệm thu trước Sprint, giúp giảm hơn 40% lỗi nghiệm thu UAT trên các luồng giao dịch trọng yếu.
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-3 border-t border-zinc-100 dark:border-zinc-800 font-mono text-[11px] text-zinc-500" data-i18n="cred4Footer">
+                        Tác động: 0 Critical UAT Defects
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section (cuongmeai.com Focused Conversion Card) -->
+    <section id="contact" class="py-16 md:py-24 bg-white dark:bg-zinc-950">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="rounded-3xl bg-ink-950 dark:bg-zinc-900 border border-zinc-800 p-8 sm:p-12 text-white shadow-xl relative overflow-hidden">
+                <!-- Subtle Ambient Glow -->
+                <div class="absolute -top-24 -right-24 w-72 h-72 bg-emerald-500/15 rounded-full blur-3xl pointer-events-none"></div>
+
+                <div class="relative grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <!-- Left Editorial Pitch -->
+                    <div class="lg:col-span-7 space-y-5">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 font-mono text-xs">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                            <span data-i18n="contactAvailability">Sẵn sàng cho vị trí Business Analyst từ đầu năm 2027</span>
+                        </div>
+
+                        <h2 class="font-heading text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight leading-tight" data-i18n="contactHeadline">
+                            Sẵn sàng đồng hành cùng đội ngũ Product & Engineering của bạn.
+                        </h2>
+
+                        <p class="text-zinc-300 text-sm sm:text-base leading-relaxed" data-i18n="contactDesc">
+                            Nếu bạn đang tìm kiếm một Business Analyst am hiểu sâu nghiệp vụ Ngân hàng, viết User Story sắc bén và có tư duy phòng ngừa rủi ro kỹ thuật từ gốc, hãy kết nối với tôi.
+                        </p>
+
+                        <!-- Metadata Pills -->
+                        <div class="flex flex-wrap gap-3 pt-1 text-xs font-mono text-zinc-300">
+                            <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10">
+                                <i class="fa-solid fa-location-dot text-emerald-400"></i>
+                                <span data-i18n="contactLoc">TP. Hồ Chí Minh / Remote</span>
+                            </span>
+                            <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10">
+                                <i class="fa-solid fa-calendar-check text-emerald-400"></i>
+                                <span data-i18n="contactStart">Bắt đầu: Q1 / 2027</span>
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Right Conversion Action Card -->
+                    <div class="lg:col-span-5">
+                        <div class="rounded-2xl bg-white/5 border border-white/10 p-6 space-y-4 backdrop-blur-xs">
+                            <div class="flex items-center gap-3 pb-3 border-b border-white/10">
+                                <div class="w-11 h-11 rounded-xl bg-emerald-600 text-white font-heading font-bold flex items-center justify-center text-base">
+                                    HN
+                                </div>
+                                <div>
+                                    <div class="font-heading font-bold text-white text-base">Hường Nguyễn (Nari Nguyen)</div>
+                                    <div class="font-mono text-xs text-zinc-400">Business Analyst · Ex-NAB SET</div>
+                                </div>
+                            </div>
+
+                            <!-- Primary LinkedIn CTA -->
+                            <a href="https://www.linkedin.com/in/h%C6%B0%E1%BB%9Dng-nari-nguyen-02504771/" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 px-4 rounded-xl bg-white hover:bg-emerald-500 text-ink-950 hover:text-white font-semibold text-sm flex items-center justify-center gap-2.5 transition-all shadow-sm">
+                                <i class="fa-brands fa-linkedin text-base"></i>
+                                <span data-i18n="contactLinkedinBtn">Kết nối qua LinkedIn</span>
+                            </a>
+
+                            <!-- Copy Email Interaction -->
+                            <button onclick="copyEmailAddress()" class="w-full py-3 px-4 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-mono text-xs sm:text-sm flex items-center justify-between gap-2 transition-all">
+                                <span class="truncate">huong.nari.ba@gmail.com</span>
+                                <span class="inline-flex items-center gap-1.5 text-emerald-400 font-sans font-semibold text-xs shrink-0">
+                                    <i class="fa-regular fa-copy"></i>
+                                    <span data-i18n="copyBtn">Sao chép</span>
+                                </span>
+                            </button>
+
+                            <p id="copy-toast" class="text-center font-mono text-xs text-emerald-400 h-4 opacity-0 transition-opacity"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Minimal Editorial Footer -->
+    <footer class="bg-[#FAFAFA] dark:bg-[#09090B] border-t border-zinc-200/80 dark:border-zinc-800/80 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500 dark:text-zinc-400">
+            <p>© 2026–2027 <strong class="text-ink-900 dark:text-zinc-200">Hường Nguyễn (Nari Nguyen)</strong>. <span data-i18n="footerNote">Business Analyst Portfolio · Built for Clarity & Precision.</span></p>
+            <div class="flex items-center gap-4 font-mono">
+                <a href="https://www.linkedin.com/in/h%C6%B0%E1%BB%9Dng-nari-nguyen-02504771/" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">
+                    LinkedIn ↗
+                </a>
+                <span>·</span>
+                <span>BABOK® v3</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive BA Artifacts Modal (User Story + Gherkin AC + Mini RTM + Edge-Case Matrix) -->
+    <div id="artifact-modal" class="fixed inset-0 z-50 hidden bg-ink-950/80 backdrop-blur-sm p-3 sm:p-6 flex items-center justify-center overflow-y-auto" role="dialog" aria-modal="true">
+        <div class="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
+            <!-- Sticky Modal Header -->
+            <div class="sticky top-0 z-10 bg-white/95 dark:bg-zinc-900/95 backdrop-blur-md border-b border-zinc-200 dark:border-zinc-800 px-5 sm:px-6 py-4 flex items-center justify-between gap-4">
+                <div>
+                    <span id="modal-badge" class="font-mono text-[11px] font-semibold px-2.5 py-0.5 rounded bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800">
+                        BA Artifact
+                    </span>
+                    <h3 id="modal-project-title" class="font-heading font-bold text-base sm:text-xl text-ink-950 dark:text-white mt-1">
+                        Project Title
+                    </h3>
+                </div>
+                <button onclick="closeArtifactModal()" class="w-9 h-9 rounded-xl bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 text-zinc-700 dark:text-zinc-200 flex items-center justify-center shrink-0 transition-colors" aria-label="Close Modal">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Modal Content Container -->
+            <div id="modal-content" class="p-5 sm:p-7 space-y-6">
+                <!-- Dynamically injected -->
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="bg-zinc-50 dark:bg-zinc-950 border-t border-zinc-200 dark:border-zinc-800 px-6 py-4 flex justify-end">
+                <button onclick="closeArtifactModal()" class="px-5 py-2.5 rounded-xl bg-ink-950 dark:bg-white text-white dark:text-ink-950 hover:bg-emerald-600 dark:hover:bg-emerald-500 dark:hover:text-white text-xs sm:text-sm font-semibold transition-colors" data-i18n="modalClose">
+                    Đóng Tài Liệu Mẫu
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Application State, Bilingual Dictionary, Interactive Network & BA Artifacts -->
+    <script>
+        let currentLang = 'vi';
+        let keywordIndex = 0;
+        let activeNodeKey = 'edgecase';
+
+        // Rotating Keywords for Hero Headline
+        const rotatingKeywords = {
+            vi: [
+                "Phân tích nghiệp vụ",
+                "Đặc tả yêu cầu",
+                "Tối ưu quy trình"
+            ],
+            en: [
+                "Business Analysis",
+                "Requirements Engineering",
+                "Process Modeling"
+            ]
+        };
+
+        // Interactive Node Network Data (VIE & ENG)
+        const networkNodesData = {
+            hub: {
+                vi: {
+                    title: "Hường Nguyễn (Nari BA · Cầu nối Business & Engineering)",
+                    tag: "Core Bridge",
+                    desc: "Kết hợp tư duy phân tích chuẩn BABOK v3 với 11+ năm kinh nghiệm kỹ thuật tại NAB để chuyển đổi mục tiêu kinh doanh thành đặc tả phần mềm không kẽ hở."
+                },
+                en: {
+                    title: "Huong Nguyen (Nari BA · Business & Engineering Bridge)",
+                    tag: "Core Bridge",
+                    desc: "Combines BABOK v3 analysis rigor with 11+ years of engineering experience at NAB to translate business goals into unambiguous software specifications."
+                }
+            },
+            babok: {
+                vi: {
+                    title: "BABOK® v3 & Lộ trình IIBA ECBA",
+                    tag: "BA Standards",
+                    desc: "Áp dụng bài bản quy trình khơi gợi yêu cầu (Elicitation), phân tích khoảng cách (Gap Analysis) và quản trị vòng đời yêu cầu theo chuẩn quốc tế."
+                },
+                en: {
+                    title: "BABOK® v3 & IIBA ECBA Track",
+                    tag: "BA Standards",
+                    desc: "Applies structured requirements elicitation, Gap Analysis, and requirements lifecycle governance aligned with international IIBA standards."
+                }
+            },
+            stories: {
+                vi: {
+                    title: "User Stories & Acceptance Criteria (Gherkin BDD)",
+                    tag: "Specifications",
+                    desc: "Viết User Story mạch lạc kèm tiêu chí nghiệm thu Given-When-Then giúp Developer và QA hiểu thống nhất 100% hành vi hệ thống."
+                },
+                en: {
+                    title: "User Stories & Acceptance Criteria (Gherkin BDD)",
+                    tag: "Specifications",
+                    desc: "Authors crisp User Stories paired with Given-When-Then acceptance criteria so Developers and QA share 100% alignment on expected behavior."
+                }
+            },
+            bpmn: {
+                vi: {
+                    title: "BPMN 2.0 Process Modeling (As-Is & To-Be)",
+                    tag: "Workflows",
+                    desc: "Mô hình hóa luồng nghiệp vụ đa phòng ban, làm rõ điểm nghẽn thủ công và thiết kế quy trình số hóa tối ưu trải nghiệm khách hàng."
+                },
+                en: {
+                    title: "BPMN 2.0 Process Modeling (As-Is & To-Be)",
+                    tag: "Workflows",
+                    desc: "Maps cross-functional workflows to pinpoint manual bottlenecks and design streamlined digital processes that elevate customer journeys."
+                }
+            },
+            api: {
+                vi: {
+                    title: "API Payload & SQL Data Mapping",
+                    tag: "Technical BA",
+                    desc: "Trực tiếp đọc hiểu tài liệu REST API, kiểm tra ràng buộc dữ liệu trên SQL để đảm bảo tính toàn vẹn giữa giao diện và Core Banking."
+                },
+                en: {
+                    title: "API Payload & SQL Data Mapping",
+                    tag: "Technical BA",
+                    desc: "Inspects REST API contracts and validates database constraints via SQL to guarantee data integrity between front-end channels and Core Banking."
+                }
+            },
+            edgecase: {
+                vi: {
+                    title: "Edge-Case Discovery (Lợi thế 11+ năm SET)",
+                    tag: "Shift-Left BA",
+                    desc: "Chủ động phát hiện các kịch bản ngoại lệ (timeout API, trùng lặp giao dịch, giới hạn biên) ngay từ lúc viết User Story, giảm tới 42% rework."
+                },
+                en: {
+                    title: "Edge-Case Discovery (11+ Years SET Advantage)",
+                    tag: "Shift-Left BA",
+                    desc: "Proactively uncovers boundary conditions (API timeouts, duplicate submissions, invalid states) during story authoring—cutting rework by up to 42%."
+                }
+            },
+            rtm: {
+                vi: {
+                    title: "UAT Strategy & Requirements Traceability (RTM)",
+                    tag: "Governance",
+                    desc: "Liên kết chặt chẽ từ Business Rule -> User Story -> API -> Kịch bản UAT, đảm bảo không bỏ sót phạm vi khi bàn giao sản phẩm."
+                },
+                en: {
+                    title: "UAT Strategy & Requirements Traceability (RTM)",
+                    tag: "Governance",
+                    desc: "Links Business Rules -> User Stories -> APIs -> UAT scenarios end-to-end, ensuring zero scope leakage at release sign-off."
+                }
+            }
+        };
+
+        // Bilingual UI Dictionary
+        const i18n = {
+            vi: {
+                navTagline: "Nari Nguyen · Banking & FinTech",
+                navAbout: "Về mình",
+                navSkills: "Kỹ năng",
+                navProjects: "Dự án",
+                navCredentials: "Chứng chỉ",
+                navHire: "Liên hệ",
+                themeDark: "Giao diện tối",
+                themeLight: "Giao diện sáng",
+                heroEyebrow: "Hường Nguyễn (Nari Nguyen) · Ex-SET to Business Analyst",
+                heroTitlePrefix: "Kiến tạo giải pháp số chuẩn xác qua",
+                heroSubtitle: "Hơn 11 năm kinh nghiệm Kỹ sư Kiểm thử Phần mềm (từ 2015, từng làm việc tại National Australia Bank - NAB) chuyển đổi sang Business Analyst. Tôi giúp đội ngũ loại bỏ sự mơ hồ của yêu cầu và ngăn chặn rủi ro edge-case ngay trước khi dòng code đầu tiên được viết.",
+                heroPrimaryCta: "Xem 3 Dự Án Tiêu Biểu",
+                heroSecondaryCta: "Tài Liệu BA Mẫu",
+                heroProof: "11+ năm kinh nghiệm SDLC & Banking Domain · Chuẩn BABOK v3 · Sẵn sàng Q1/2027",
+                networkHeader: "BA & Quality Ecosystem · Interactive Map",
+                networkHint: "Chạm / Di chuột vào nút",
+                marqueeLabel: "Môi trường & Tiêu chuẩn thực chiến · Domain & Standards",
+                aboutEyebrow: "01 · Về mình & Năng lực cốt lõi",
+                aboutTitle: "Tư duy Phân tích Nghiệp vụ được rèn giũa từ 11+ năm Kỹ thuật Chất lượng.",
+                aboutLead: "Từ năm 2015, tôi đã làm việc sâu trong vòng đời phát triển phần mềm (SDLC) và hệ thống ngân hàng tại National Australia Bank (NAB). Bước chuyển sang Business Analyst giúp tôi biến kinh nghiệm 'bắt lỗi hệ thống' thành năng lực 'thiết kế yêu cầu không kẽ hở' ngay từ đầu.",
+                pillar1Title: "Khơi gợi & Đặc tả Yêu cầu (Requirements Engineering)",
+                pillar1Desc: "Chuyển hóa nhu cầu kinh doanh phức tạp thành tài liệu đặc tả rõ ràng, có thể kiểm chứng và truy xuất 100%.",
+                pillar1Item1: "Viết User Stories & Acceptance Criteria chuẩn Gherkin (Given-When-Then)",
+                pillar1Item2: "Đặc tả Use Cases, Business Rules & Luồng tương tác hệ thống",
+                pillar1Item3: "Quản trị Ma trận Truy xuất Yêu cầu (RTM) xuyên suốt dự án",
+                pillar1Item4: "Điều phối Stakeholder Workshop & Backlog Refinement",
+                pillar2Title: "Mô hình hóa Quy trình & Phân tích Dữ liệu",
+                pillar2Desc: "Trực quan hóa điểm nghẽn vận hành và đối chiếu cấu trúc dữ liệu ở tầng API lẫn cơ sở dữ liệu.",
+                pillar2Item1: "Vẽ sơ đồ quy trình BPMN 2.0 (As-Is & To-Be) & Sequence Diagram",
+                pillar2Item2: "Phân tích khoảng cách (Gap Analysis) & tối ưu hóa luồng nghiệp vụ",
+                pillar2Item3: "Truy vấn SQL xác thực dữ liệu & đối soát quy tắc nghiệp vụ",
+                pillar2Item4: "Đọc hiểu & ánh xạ REST API Payload (JSON/Swagger)",
+                pillar3Title: "Tư duy BA Ưu tiên Chất lượng (Quality-First Mindset)",
+                pillar3Desc: "Tận dụng 11+ năm kinh nghiệm SET để lấp đầy mọi kịch bản biên trước khi đội ngũ phát triển bắt tay vào code.",
+                pillar3Item1: "Phát hiện sớm Edge-cases & Negative Flows (Shift-Left Quality)",
+                pillar3Item2: "Xây dựng chiến lược UAT & kịch bản nghiệm thu cùng Business",
+                pillar3Item3: "Dẫn dắt phiên Three Amigos (BA – Dev – QA) đồng bộ nhận thức",
+                pillar3Item4: "Am hiểu quy chuẩn bảo mật, tuân thủ & kiểm toán Ngân hàng",
+                projectsEyebrow: "02 · Hồ sơ Dự án Thực chiến",
+                projectsTitle: "3 Dự Án Tiêu Biểu (Featured Case Studies)",
+                projectsSubtitle: "Mỗi dự án được cấu trúc minh bạch theo: Bối cảnh — Việc tôi làm — Kết quả & Số liệu. Nhấn \"Xem Tài Liệu BA Mẫu\" để kiểm tra User Story, Given-When-Then AC, Ma trận RTM và Ma trận Edge-Case thực tế.",
+                credEyebrow: "03 · Chứng chỉ & Cột mốc Sự nghiệp",
+                credTitle: "Chứng chỉ & Thành tựu Nổi bật",
+                cred1Title: "Entry Certificate in Business Analysis™",
+                cred1Desc: "Nắm vững 6 vùng kiến thức cốt lõi của BABOK v3: lập kế hoạch BA, khơi gợi yêu cầu, quản lý vòng đời yêu cầu (RTM) và đánh giá giải pháp.",
+                cred1Footer: "Trạng thái: Đang hoàn thiện lộ trình thi",
+                cred2Title: "11+ Năm Senior Software Engineer in Test",
+                cred2Desc: "Kinh nghiệm thực chiến trong môi trường ngân hàng quốc tế quy mô lớn, làm chủ quy trình Agile/Scrum, kiểm thử API/Core Banking và tuân thủ nghiêm ngặt.",
+                cred2Footer: "Domain: Enterprise Banking & FinTech",
+                cred3Title: "ISTQB Foundation & Agile Tester Mindset",
+                cred3Desc: "Chuyển hóa tư duy phân tích điều kiện biên, bảng quyết định (Decision Tables) và chuyển đổi trạng thái (State Transition) vào đặc tả BA.",
+                cred3Footer: "Kỹ thuật: Decision Table & State Diagram",
+                cred4Badge: "Dấu ấn",
+                cred4Title: "Sáng kiến Shift-Left Quality & Zero-Defect Release",
+                cred4Desc: "Được ghi nhận nhờ chuẩn hóa quy trình rà soát tiêu chí nghiệm thu trước Sprint, giúp giảm hơn 40% lỗi nghiệm thu UAT trên các luồng giao dịch trọng yếu.",
+                cred4Footer: "Tác động: 0 Critical UAT Defects",
+                contactAvailability: "Sẵn sàng cho vị trí Business Analyst từ đầu năm 2027",
+                contactHeadline: "Sẵn sàng đồng hành cùng đội ngũ Product & Engineering của bạn.",
+                contactDesc: "Nếu bạn đang tìm kiếm một Business Analyst am hiểu sâu nghiệp vụ Ngân hàng, viết User Story sắc bén và có tư duy phòng ngừa rủi ro kỹ thuật từ gốc, hãy kết nối với tôi.",
+                contactLoc: "TP. Hồ Chí Minh / Remote",
+                contactStart: "Bắt đầu: Q1 / 2027",
+                contactLinkedinBtn: "Kết nối qua LinkedIn",
+                copyBtn: "Sao chép",
+                footerNote: "Business Analyst Portfolio · Built for Clarity & Precision.",
+                modalClose: "Đóng Tài Liệu Mẫu",
+                contextHeader: "Bối cảnh (Context)",
+                actionsHeader: "Việc tôi làm (My Actions)",
+                metricsHeader: "Kết quả & Số liệu (Results & Metrics)",
+                inspectBtn: "Xem Tài Liệu BA Mẫu"
+            },
+            en: {
+                navTagline: "Nari Nguyen · Banking & FinTech",
+                navAbout: "About",
+                navSkills: "Skills",
+                navProjects: "Projects",
+                navCredentials: "Credentials",
+                navHire: "Hire Me",
+                themeDark: "Dark Mode",
+                themeLight: "Light Mode",
+                heroEyebrow: "Huong Nguyen (Nari Nguyen) · Ex-SET to Business Analyst",
+                heroTitlePrefix: "Delivering precision digital products via",
+                heroSubtitle: "11+ years as a Senior Software Engineer in Test (since 2015, formerly at National Australia Bank - NAB) transitioning to Business Analyst. I help squads eliminate requirement ambiguity and prevent edge-case defects before a single line of code is written.",
+                heroPrimaryCta: "Explore 3 Case Studies",
+                heroSecondaryCta: "Sample BA Artifacts",
+                heroProof: "11+ yrs SDLC & Banking Domain · BABOK v3 Aligned · Available Q1/2027",
+                networkHeader: "BA & Quality Ecosystem · Interactive Map",
+                networkHint: "Hover / Tap any node",
+                marqueeLabel: "Domain & Standards · Practical Ecosystem",
+                aboutEyebrow: "01 · About & Core Capabilities",
+                aboutTitle: "Business Analysis rigor forged from 11+ years in Quality Engineering.",
+                aboutLead: "Since 2015, I have worked deep inside enterprise SDLC and banking platforms at National Australia Bank (NAB). Transitioning into Business Analysis turns my system defect-hunting background into designing airtight requirements from day one.",
+                pillar1Title: "Elicitation & Requirements Engineering",
+                pillar1Desc: "Translating complex stakeholder needs into unambiguous, testable, and 100% traceable specifications.",
+                pillar1Item1: "Authoring User Stories & Gherkin Acceptance Criteria (Given-When-Then)",
+                pillar1Item2: "Specifying Use Cases, Business Rules & end-to-end system interactions",
+                pillar1Item3: "Maintaining Requirements Traceability Matrices (RTM) across releases",
+                pillar1Item4: "Facilitating Stakeholder Workshops & Agile Backlog Refinement",
+                pillar2Title: "Process Modeling & Data Analysis",
+                pillar2Desc: "Visualizing operational bottlenecks and validating data structures across APIs and databases.",
+                pillar2Item1: "Modeling BPMN 2.0 (As-Is & To-Be) workflows & Sequence Diagrams",
+                pillar2Item2: "Conducting Gap Analysis to streamline manual operational steps",
+                pillar2Item3: "Querying SQL databases to verify data rules & edge conditions",
+                pillar2Item4: "Inspecting & mapping REST API payloads (JSON / Swagger)",
+                pillar3Title: "Quality-First BA Mindset",
+                pillar3Desc: "Leveraging 11+ years of SET leadership to close edge-case gaps before development starts.",
+                pillar3Item1: "Early Edge-Case & Negative Flow prevention (Shift-Left Quality)",
+                pillar3Item2: "Designing UAT strategies & business sign-off test scenarios",
+                pillar3Item3: "Leading Three Amigos (BA – Dev – QA) alignment sessions",
+                pillar3Item4: "Fluency in banking compliance, audit trails & security controls",
+                projectsEyebrow: "02 · Applied BA Portfolio",
+                projectsTitle: "3 Featured Case Studies",
+                projectsSubtitle: "Each case study is structured by Context — My Actions — Results & Metrics. Click \"Inspect BA Artifacts\" on any project to examine real User Stories, Given-When-Then AC, Mini RTM, and Edge-Case Matrices.",
+                credEyebrow: "03 · Certifications & Career Milestones",
+                credTitle: "Credentials & Key Achievements",
+                cred1Title: "Entry Certificate in Business Analysis™",
+                cred1Desc: "Mastery of all 6 BABOK v3 knowledge areas: BA planning, requirements elicitation, requirements lifecycle management (RTM), and solution evaluation.",
+                cred1Footer: "Status: Candidate · Target Q1 2027",
+                cred2Title: "11+ Years Senior Software Engineer in Test",
+                cred2Desc: "Hands-on delivery in large-scale international banking at National Australia Bank (NAB), mastering Agile/Scrum, API/Core Banking validation, and strict compliance.",
+                cred2Footer: "Domain: Enterprise Banking & FinTech",
+                cred3Title: "ISTQB Foundation & Agile Tester Mindset",
+                cred3Desc: "Applying boundary value analysis, Decision Tables, and State Transition modeling directly into unambiguous BA specifications.",
+                cred3Footer: "Techniques: Decision Tables & State Models",
+                cred4Badge: "Recognition",
+                cred4Title: "Shift-Left Quality & Zero-Defect Release Initiative",
+                cred4Desc: "Recognized for standardizing pre-sprint acceptance criteria reviews, cutting UAT defects by over 40% across mission-critical banking flows.",
+                cred4Footer: "Impact: 0 Critical UAT Defects",
+                contactAvailability: "Open for Business Analyst roles starting Q1 2027",
+                contactHeadline: "Ready to partner with your Product & Engineering squads.",
+                contactDesc: "Looking for a Business Analyst with deep banking domain fluency, crisp User Stories, and a shift-left mindset that prevents technical rework? Let’s connect.",
+                contactLoc: "Ho Chi Minh City / Remote",
+                contactStart: "Target Start: Q1 / 2027",
+                contactLinkedinBtn: "Connect on LinkedIn",
+                copyBtn: "Copy",
+                footerNote: "Business Analyst Portfolio · Built for Clarity & Precision.",
+                modalClose: "Close Artifacts",
+                contextHeader: "Context",
+                actionsHeader: "My Actions",
+                metricsHeader: "Results & Metrics",
+                inspectBtn: "Inspect BA Artifacts"
+            }
+        };
+
+        // 3 Featured Projects Data + Rich BA Artifacts (User Story + Gherkin AC + Mini RTM + Edge-Case Matrix)
+        const projectsData = [
+            {
+                id: 'loan-ekyc',
+                domainVi: 'Dự án 01 · Ngân hàng Số (Banking Domain)',
+                domainEn: 'Project 01 · Digital Banking Domain',
+                titleVi: 'Khởi tạo Khoản vay Số & Xác thực eKYC',
+                titleEn: 'Digital Loan Origination & eKYC Onboarding',
+                contextVi: 'Quy trình đăng ký vay cá nhân trên kênh số có tỷ lệ bỏ dở cao do bước xác thực giấy tờ/sinh trắc học phức tạp và thường xuyên phát sinh lỗi làm lại yêu cầu (rework) giữa Business và Dev.',
+                contextEn: 'The digital personal loan onboarding flow suffered high applicant drop-off due to complex document/biometric verification and frequent requirement rework between Business and Engineering.',
+                actionsVi: 'Khơi gợi yêu cầu từ khối Tín dụng & Tuân thủ, vẽ quy trình BPMN 2.0 As-Is/To-Be, viết User Stories kèm tiêu chí Gherkin và chủ trì rà soát 30+ tình huống ngoại lệ (edge-cases) trước Sprint.',
+                actionsEn: 'Elicited requirements from Credit & Compliance stakeholders, modeled BPMN 2.0 As-Is/To-Be workflows, authored Gherkin User Stories, and led pre-sprint reviews covering 30+ edge-case flows.',
+                metricsVi: [
+                    '-42% khối lượng sửa lại yêu cầu (requirement rework)',
+                    '+28% tỷ lệ khách hàng hoàn tất đăng ký vay',
+                    '0 lỗi nghiêm trọng (0 critical UAT defects)'
+                ],
+                metricsEn: [
+                    '-42% requirement rework across sprints',
+                    '+28% digital onboarding completion rate',
+                    '0 critical UAT defects at release sign-off'
+                ],
+                tags: ['BPMN 2.0', 'eKYC', 'Gherkin BDD', '30+ Edge-Cases'],
+                artifacts: {
+                    vi: {
+                        storyId: 'US-LOAN-104',
+                        storyTitle: 'Tự động Lưu nháp & Phục hồi Phiên eKYC khi Gián đoạn Kết nối',
+                        storyBody: 'Là khách hàng cá nhân đăng ký khoản vay trực tuyến, tôi muốn hệ thống tự động lưu trạng thái hồ sơ và hướng dẫn cụ thể khi ảnh CCCD/khuôn mặt chưa đạt chuẩn để tôi không phải nhập lại thông tin từ đầu.',
+                        acList: [
+                            'GIVEN khách hàng đang ở bước xác thực eKYC, WHEN ảnh chụp CCCD bị lóa sáng hoặc mất góc (mã lỗi EKYC_OCR_422), THEN hệ thống hiển thị hướng dẫn khắc phục trực quan và cho phép chụp lại tối đa 5 lần mà không hủy phiên.',
+                            'GIVEN hệ thống đang gọi API thẩm định tín dụng và xảy ra timeout (> 15 giây), WHEN vượt ngưỡng chờ, THEN dữ liệu đã nhập được lưu nháp an toàn (Draft State) và hiển thị nút "Tiếp tục hồ sơ" khi khách hàng mở lại ứng dụng.',
+                            'GIVEN khách hàng nhập thu nhập hàng tháng nằm ngoài khung sản phẩm vay, WHEN nhấn Tiếp tục, THEN hệ thống cảnh báo ngay tại trường nhập liệu (inline validation) trước khi gửi sang Core Banking.'
+                        ],
+                        rtm: [
+                            { reqId: 'BR-KYC-01', rule: 'Lưu nháp tự động khi gián đoạn phiên eKYC', story: 'US-LOAN-104', api: 'POST /v2/loan/draft', uat: 'Pass (0 Defect)' },
+                            { reqId: 'BR-KYC-09', rule: 'Xử lý 30+ mã lỗi OCR & Liveness Detection', story: 'US-LOAN-104', api: 'POST /v2/ekyc/verify', uat: 'Pass (0 Defect)' }
+                        ],
+                        edgeCases: [
+                            { scenario: 'Mất kết nối mạng giữa chừng khi đang tải ảnh CCCD', expected: 'Lưu nháp cục bộ + Retry tự động khi có mạng, không tạo hồ sơ trùng', risk: 'High' },
+                            { scenario: 'Khách hàng chụp ảnh sai định dạng hoặc vượt quá 10MB', expected: 'Nén ảnh tự động phía client hoặc báo lỗi rõ ràng trước khi gọi API', risk: 'Medium' },
+                            { scenario: 'CCCD hết hạn trong vòng 30 ngày tới', expected: 'Chặn luồng tự động & điều hướng sang hỗ trợ tại quầy theo quy định KYC', risk: 'High' }
+                        ]
+                    },
+                    en: {
+                        storyId: 'US-LOAN-104',
+                        storyTitle: 'Auto-Save Draft & eKYC Session Recovery on Network Timeout',
+                        storyBody: 'As a retail loan applicant, I want the system to auto-save my progress and display actionable guidance when ID/selfie capture fails quality checks so that I never have to re-enter my application from scratch.',
+                        acList: [
+                            'GIVEN an applicant is on the eKYC step, WHEN ID card capture fails glare/cropping validation (EKYC_OCR_422), THEN the UI displays specific corrective tips and allows up to 5 retries within the active session.',
+                            'GIVEN a credit check API call exceeds the 15-second timeout threshold, WHEN the timeout triggers, THEN form data is persisted in Draft State and a "Resume Application" prompt appears on re-entry.',
+                            'GIVEN declared monthly income falls outside loan product eligibility rules, WHEN the user taps Next, THEN inline validation alerts the applicant prior to Core Banking submission.'
+                        ],
+                        rtm: [
+                            { reqId: 'BR-KYC-01', rule: 'Auto-save application draft on session interruption', story: 'US-LOAN-104', api: 'POST /v2/loan/draft', uat: 'Pass (0 Defect)' },
+                            { reqId: 'BR-KYC-09', rule: 'Handle 30+ OCR & Liveness Detection error codes', story: 'US-LOAN-104', api: 'POST /v2/ekyc/verify', uat: 'Pass (0 Defect)' }
+                        ],
+                        edgeCases: [
+                            { scenario: 'Network drop mid-upload during ID card submission', expected: 'Persist draft state + idempotent retry token to prevent duplicate loan IDs', risk: 'High' },
+                            { scenario: 'Image file exceeds 10MB or unsupported HEIC format', expected: 'Client-side compression or clear pre-upload validation message', risk: 'Medium' },
+                            { scenario: 'National ID expires within 30 days of application date', expected: 'Halt straight-through processing & route to branch compliance review', risk: 'High' }
+                        ]
+                    }
+                }
+            },
+            {
+                id: 'crossborder-recon',
+                domainVi: 'Dự án 02 · FinTech & Thanh toán Quốc tế',
+                domainEn: 'Project 02 · FinTech & Cross-Border Payments',
+                titleVi: 'Đối soát Thanh toán Xuyên biên giới & Xử lý Ngoại lệ',
+                titleEn: 'Cross-Border Payment Reconciliation & Exception Workflow',
+                contextVi: 'Bộ phận Vận hành phải đối soát thủ công hàng nghìn giao dịch thanh toán xuyên biên giới mỗi ngày giữa Core Ledger và đối tác chuyển tiền, tốn nhiều nhân lực và tiềm ẩn sai lệch tỷ giá/phí.',
+                contextEn: 'Operations teams manually reconciled thousands of daily cross-border payments between the Core Ledger and settlement partners, consuming heavy manual hours with FX/fee mismatch risks.',
+                actionsVi: 'Phân tích ánh xạ trường dữ liệu (API & SQL Data Mapping), xây dựng Ma trận Truy xuất Yêu cầu (RTM), và đặc tả quy tắc khớp lệnh tự động cùng luồng xử lý ngoại lệ Maker-Checker.',
+                actionsEn: 'Performed end-to-end API & SQL data mapping, authored the Requirements Traceability Matrix (RTM), and specified automated matching rules plus Maker-Checker exception workflows.',
+                metricsVi: [
+                    '-65% số giờ đối soát thủ công mỗi ngày',
+                    'Độ chính xác khớp lệnh tự động đạt 99.94%',
+                    'Minh bạch 100% dấu vết kiểm toán (Audit Trail)'
+                ],
+                metricsEn: [
+                    '-65% manual daily reconciliation hours',
+                    '99.94% automated transaction match accuracy',
+                    '100% end-to-end audit trail compliance'
+                ],
+                tags: ['API Mapping', 'SQL Analysis', 'RTM', 'Maker-Checker'],
+                artifacts: {
+                    vi: {
+                        storyId: 'US-XB-209',
+                        storyTitle: 'Khớp lệnh Đối soát Đa chiều & Cô lập Giao dịch Chênh lệch FX',
+                        storyBody: 'Là Chuyên viên Vận hành Thanh toán Quốc tế, tôi muốn hệ thống tự động đối chiếu giao dịch theo mã tham chiếu UETR, số tiền gốc và tỷ giá quy đổi để chỉ tập trung xử lý các giao dịch thực sự có sai lệch.',
+                        acList: [
+                            'GIVEN file sao kê đối tác thanh toán đã được nạp thành công, WHEN khớp 100% mã UETR, số tiền và loại tiền tệ với Core Ledger, THEN trạng thái giao dịch tự động chuyển sang "MATCHED".',
+                            'GIVEN giao dịch có chênh lệch nhỏ do làm tròn tỷ giá nằm trong ngưỡng dung sai (<= 0.50 USD), WHEN tiến trình đối soát chạy, THEN hệ thống tự động hạch toán vào tài khoản chênh lệch tỷ giá và đánh dấu "MATCHED_WITH_TOLERANCE".',
+                            'GIVEN giao dịch đã trừ tiền trên Core Ledger nhưng đối tác báo trạng thái "REJECTED", WHEN phát hiện sai lệch, THEN hệ thống đẩy bản ghi vào hàng đợi ngoại lệ kèm mã lý do để duyệt hoàn tiền Maker-Checker.'
+                        ],
+                        rtm: [
+                            { reqId: 'FIN-XB-03', rule: 'Khớp lệnh tự động theo UETR + Amount + Currency', story: 'US-XB-209', api: 'POST /v1/recon/sweep', uat: 'Pass' },
+                            { reqId: 'FIN-XB-07', rule: 'Quy tắc dung sai làm tròn tỷ giá <= 0.50 USD', story: 'US-XB-209', api: 'POST /v1/ledger/fx-adj', uat: 'Pass' }
+                        ],
+                        edgeCases: [
+                            { scenario: 'Đối tác gửi trùng file đối soát cuối ngày (Duplicate Batch)', expected: 'Kiểm tra checksum file & bỏ qua bản ghi trùng theo UETR', risk: 'High' },
+                            { scenario: 'Giao dịch treo trạng thái PENDING quá 48 giờ làm việc', expected: 'Tự động nâng mức cảnh báo SLA & tạo ticket tra soát SWIFT', risk: 'Medium' },
+                            { scenario: 'Chênh lệch phí ngân hàng trung gian (OUR vs SHA)', expected: 'Tách riêng trường phí trung gian khi đối chiếu số tiền thực nhận', risk: 'High' }
+                        ]
+                    },
+                    en: {
+                        storyId: 'US-XB-209',
+                        storyTitle: 'Multi-Key Cross-Border Matching & FX Variance Quarantining',
+                        storyBody: 'As a Cross-Border Payment Operations Specialist, I want the engine to automatically match transactions by UETR, principal amount, and FX rate so that my team only reviews true exceptions.',
+                        acList: [
+                            'GIVEN a partner settlement file is ingested, WHEN UETR, amount, and currency match Core Ledger 100%, THEN the transaction status transitions automatically to "MATCHED".',
+                            'GIVEN an FX rounding variance is within the configured tolerance threshold (<= 0.50 USD), WHEN the sweep runs, THEN the variance posts to the FX adjustment ledger and marks "MATCHED_WITH_TOLERANCE".',
+                            'GIVEN a transaction is debited in Core Ledger but marked "REJECTED" by the partner, WHEN detected, THEN the item routes to the Maker-Checker exception queue with a structured reason code.'
+                        ],
+                        rtm: [
+                            { reqId: 'FIN-XB-03', rule: 'Automated match on UETR + Amount + Currency', story: 'US-XB-209', api: 'POST /v1/recon/sweep', uat: 'Pass' },
+                            { reqId: 'FIN-XB-07', rule: 'FX rounding tolerance threshold <= 0.50 USD', story: 'US-XB-209', api: 'POST /v1/ledger/fx-adj', uat: 'Pass' }
+                        ],
+                        edgeCases: [
+                            { scenario: 'Partner transmits duplicate end-of-day settlement file', expected: 'Validate file hash & enforce UETR idempotency check', risk: 'High' },
+                            { scenario: 'Payment remains in PENDING status beyond 48 business hours', expected: 'Escalate SLA alert & trigger automated SWIFT tracer workflow', risk: 'Medium' },
+                            { scenario: 'Intermediary bank fee deduction mismatch (OUR vs SHA)', expected: 'Isolate fee component from principal amount during matching', risk: 'High' }
+                        ]
+                    }
+                }
+            },
+            {
+                id: 'card-dispute',
+                domainVi: 'Dự án 03 · Dịch vụ Thẻ & Trải nghiệm Số',
+                domainEn: 'Project 03 · Card Services & Digital CX',
+                titleVi: 'Cổng Tra soát & Khiếu nại Giao dịch Thẻ Tự phục vụ',
+                titleEn: 'Self-Service Card Dispute & Chargeback Portal',
+                contextVi: 'Tổng đài hỗ trợ khách hàng quá tải bởi hàng nghìn cuộc gọi yêu cầu tra soát giao dịch thẻ mỗi tháng, trong khi khách hàng không thể theo dõi tiến độ xử lý trên ứng dụng.',
+                contextEn: 'The customer support center was overwhelmed by thousands of monthly card dispute calls, while cardholders lacked real-time visibility into dispute resolution progress in-app.',
+                actionsVi: 'Thực hiện Story Mapping, thiết kế Wireframe luồng khiếu nại 3 bước trên mobile app, định nghĩa Business Rules theo chuẩn tổ chức thẻ và mô hình hóa vòng đời trạng thái.',
+                actionsEn: 'Led User Story Mapping, designed a 3-step self-service mobile wireframe flow, defined card-scheme Business Rules, and modeled end-to-end dispute lifecycle state transitions.',
+                metricsVi: [
+                    '-35% lượng ticket khiếu nại qua tổng đài',
+                    'Tốc độ xử lý SLA nhanh hơn gấp 2.4 lần',
+                    'Giảm thiểu rủi ro gian lận nhờ khóa thẻ tức thì'
+                ],
+                metricsEn: [
+                    '-35% call-center card dispute tickets',
+                    '2.4x faster dispute resolution SLA',
+                    'Immediate fraud containment via auto-card lock'
+                ],
+                tags: ['Story Mapping', 'Wireframing', 'Business Rules', 'State Model'],
+                artifacts: {
+                    vi: {
+                        storyId: 'US-CARD-312',
+                        storyTitle: 'Khởi tạo Tra soát Giao dịch Thẻ Tự phục vụ & Khóa thẻ Bảo vệ',
+                        storyBody: 'Là chủ thẻ ngân hàng, tôi muốn gửi yêu cầu tra soát giao dịch đáng ngờ ngay trên ứng dụng và theo dõi trạng thái xử lý theo thời gian thực mà không cần gọi tổng đài.',
+                        acList: [
+                            'GIVEN giao dịch thẻ đã quyết toán (POSTED) trong vòng 60 ngày gần nhất, WHEN khách hàng nhấn "Tra soát giao dịch", THEN ứng dụng hiển thị danh sách lý do khiếu nại chuẩn hóa theo quy định tổ chức thẻ.',
+                            'GIVEN khách hàng chọn lý do "Nghi ngờ gian lận / Không thực hiện giao dịch", WHEN xác nhận gửi tra soát, THEN hệ thống tự động khóa thẻ hiện tại ngay lập tức và cấp mã hồ sơ theo dõi.',
+                            'GIVEN hồ sơ tra soát được bộ phận vận hành cập nhật trạng thái (Đã tiếp nhận -> Đang xử lý -> Hoàn tất), WHEN trạng thái thay đổi, THEN khách hàng nhận thông báo tức thì trên ứng dụng.'
+                        ],
+                        rtm: [
+                            { reqId: 'BR-CRD-04', rule: 'Chỉ cho phép tra soát giao dịch POSTED <= 60 ngày', story: 'US-CARD-312', api: 'GET /v1/cards/txns', uat: 'Pass' },
+                            { reqId: 'BR-CRD-11', rule: 'Tự động khóa thẻ khi báo cáo giao dịch gian lận', story: 'US-CARD-312', api: 'POST /v1/cards/lock', uat: 'Pass' }
+                        ],
+                        edgeCases: [
+                            { scenario: 'Khách hàng bấm tra soát giao dịch đang ở trạng thái PENDING (chưa quyết toán)', expected: 'Hiển thị giải thích giao dịch tạm giữ & khóa nút gửi chargeback cho tới khi POSTED', risk: 'Medium' },
+                            { scenario: 'Khách hàng gửi trùng yêu cầu tra soát cho cùng một mã giao dịch', expected: 'Chặn tạo trùng & điều hướng thẳng tới màn hình chi tiết hồ sơ đang mở', risk: 'High' },
+                            { scenario: 'Khóa thẻ tự động khi khách hàng đang có thẻ phụ liên kết', expected: 'Chỉ khóa token thẻ bị xâm phạm, giữ nguyên hoạt động thẻ phụ hợp lệ', risk: 'High' }
+                        ]
+                    },
+                    en: {
+                        storyId: 'US-CARD-312',
+                        storyTitle: 'Self-Service Card Dispute Submission & Instant Card Lock',
+                        storyBody: 'As a cardholder, I want to raise a dispute for an unfamiliar card transaction directly in the mobile app and track resolution progress in real time without calling support.',
+                        acList: [
+                            'GIVEN a card transaction has status "POSTED" within the last 60 days, WHEN the user taps "Dispute Transaction", THEN the app presents standardized card-scheme dispute reason codes.',
+                            'GIVEN the user selects "Suspected Fraud / Unrecognized Transaction", WHEN submitting the claim, THEN the compromised card is automatically locked and a Dispute Case ID is generated.',
+                            'GIVEN operations updates the case lifecycle (Received -> Investigating -> Resolved), WHEN the state transitions, THEN the cardholder receives a real-time push notification and timeline update.'
+                        ],
+                        rtm: [
+                            { reqId: 'BR-CRD-04', rule: 'Restrict disputes to POSTED transactions <= 60 days', story: 'US-CARD-312', api: 'GET /v1/cards/txns', uat: 'Pass' },
+                            { reqId: 'BR-CRD-11', rule: 'Auto-lock compromised card on fraud claim', story: 'US-CARD-312', api: 'POST /v1/cards/lock', uat: 'Pass' }
+                        ],
+                        edgeCases: [
+                            { scenario: 'User attempts to dispute an authorization still in PENDING status', expected: 'Explain pre-authorization hold & disable chargeback until POSTED', risk: 'Medium' },
+                            { scenario: 'User submits duplicate dispute for the same transaction ID', expected: 'Enforce uniqueness check & redirect to existing open dispute tracker', risk: 'High' },
+                            { scenario: 'Auto-locking primary card when supplementary cards exist', expected: 'Lock only the compromised card PAN while keeping supplementary cards active', risk: 'High' }
+                        ]
+                    }
+                }
+            }
+        ];
+
+        // Render the 3 Featured Case Studies
+        function renderProjects() {
+            const grid = document.getElementById('projects-grid');
+            const dict = i18n[currentLang];
+
+            grid.innerHTML = projectsData.map(proj => {
+                const domain = currentLang === 'vi' ? proj.domainVi : proj.domainEn;
+                const title = currentLang === 'vi' ? proj.titleVi : proj.titleEn;
+                const context = currentLang === 'vi' ? proj.contextVi : proj.contextEn;
+                const actions = currentLang === 'vi' ? proj.actionsVi : proj.actionsEn;
+                const metrics = currentLang === 'vi' ? proj.metricsVi : proj.metricsEn;
+
+                return `
+                    <article class="rounded-2xl bg-[#FAFAFA] dark:bg-zinc-900/90 border border-zinc-200 dark:border-zinc-800 p-6 sm:p-7 flex flex-col justify-between hover:border-emerald-600 dark:hover:border-emerald-500 transition-all shadow-xs hover:shadow-lg group">
+                        <div>
+                            <!-- Domain Eyebrow -->
+                            <div class="mb-3">
+                                <span class="font-mono text-[11px] font-semibold px-2.5 py-1 rounded-md bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800/70">
+                                    ${domain}
+                                </span>
+                            </div>
+
+                            <!-- Project Title -->
+                            <h3 class="font-heading text-xl font-bold text-ink-950 dark:text-white group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition-colors mb-5 leading-snug">
+                                ${title}
+                            </h3>
+
+                            <!-- Strict 3-Part Structure: Context -> My Actions -> Results & Metrics -->
+                            <div class="space-y-3.5 text-sm">
+                                <!-- 1. Context -->
+                                <div class="p-3.5 rounded-xl bg-white dark:bg-zinc-950/70 border border-zinc-200/80 dark:border-zinc-800">
+                                    <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 block mb-1">
+                                        01 · ${dict.contextHeader}
+                                    </span>
+                                    <p class="text-zinc-700 dark:text-zinc-300 leading-relaxed">${context}</p>
+                                </div>
+
+                                <!-- 2. My Actions -->
+                                <div class="p-3.5 rounded-xl bg-white dark:bg-zinc-950/70 border border-zinc-200/80 dark:border-zinc-800">
+                                    <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-ink-900 dark:text-zinc-200 block mb-1">
+                                        02 · ${dict.actionsHeader}
+                                    </span>
+                                    <p class="text-zinc-700 dark:text-zinc-300 leading-relaxed">${actions}</p>
+                                </div>
+
+                                <!-- 3. Results & Metrics -->
+                                <div class="p-3.5 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200/80 dark:border-emerald-800/60">
+                                    <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-400 block mb-1.5">
+                                        03 · ${dict.metricsHeader}
+                                    </span>
+                                    <ul class="space-y-1.5">
+                                        ${metrics.map(m => `
+                                            <li class="flex items-start gap-2 text-ink-950 dark:text-zinc-100 font-semibold text-xs sm:text-sm">
+                                                <i class="fa-solid fa-arrow-trend-up text-emerald-600 dark:text-emerald-400 mt-1 text-xs shrink-0"></i>
+                                                <span>${m}</span>
+                                            </li>
+                                        `).join('')}
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Bottom Tags & Inspect Artifacts Button -->
+                        <div class="mt-6 pt-4 border-t border-zinc-200/80 dark:border-zinc-800 space-y-4">
+                            <div class="flex flex-wrap gap-1.5">
+                                ${proj.tags.map(t => `<span class="px-2.5 py-1 rounded-md bg-zinc-200/60 dark:bg-zinc-800 font-mono text-[11px] text-zinc-700 dark:text-zinc-300">${t}</span>`).join('')}
+                            </div>
+                            <button onclick="openArtifactModal('${proj.id}')" class="w-full py-3 px-4 rounded-xl bg-ink-950 hover:bg-emerald-600 dark:bg-white dark:hover:bg-emerald-500 text-white dark:text-ink-950 dark:hover:text-white font-semibold text-xs sm:text-sm transition-all flex items-center justify-center gap-2 shadow-xs">
+                                <i class="fa-regular fa-file-code"></i>
+                                <span>${dict.inspectBtn}</span>
+                            </button>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        // Open Interactive BA Artifacts Modal
+        function openArtifactModal(projectId) {
+            const proj = projectsData.find(p => p.id === projectId);
+            if (!proj) return;
+
+            const domain = currentLang === 'vi' ? proj.domainVi : proj.domainEn;
+            const title = currentLang === 'vi' ? proj.titleVi : proj.titleEn;
+            const art = proj.artifacts[currentLang];
+
+            document.getElementById('modal-badge').textContent = domain;
+            document.getElementById('modal-project-title').textContent = title;
+
+            const labels = currentLang === 'vi' ? {
+                usHeader: 'User Story & Acceptance Criteria (Gherkin BDD)',
+                acTitle: 'Tiêu chí Nghiệm thu (Given / When / Then)',
+                rtmHeader: 'Mini RTM (Ma trận Truy xuất Yêu cầu)',
+                colReq: 'Mã BR',
+                colRule: 'Quy tắc Nghiệp vụ',
+                colStory: 'Story',
+                colApi: 'API Endpoint',
+                colUat: 'UAT',
+                edgeHeader: 'Ma trận Edge-Case & Phòng ngừa Rủi ro (Shift-Left QA)',
+                colScenario: 'Tình huống Ngoại lệ (Edge-Case)',
+                colExpected: 'Hành vi Hệ thống Mong đợi',
+                colRisk: 'Mức rủi ro'
+            } : {
+                usHeader: 'User Story & Acceptance Criteria (Gherkin BDD)',
+                acTitle: 'Acceptance Criteria (Given / When / Then)',
+                rtmHeader: 'Mini RTM (Requirements Traceability Matrix)',
+                colReq: 'BR ID',
+                colRule: 'Business Rule',
+                colStory: 'Story',
+                colApi: 'API Endpoint',
+                colUat: 'UAT',
+                edgeHeader: 'Edge-Case & Risk Prevention Matrix (Shift-Left QA)',
+                colScenario: 'Edge-Case Scenario',
+                colExpected: 'Expected System Behavior',
+                colRisk: 'Risk'
+            };
+
+            document.getElementById('modal-content').innerHTML = `
+                <!-- Section 1: User Story + Gherkin AC -->
+                <div class="rounded-2xl border border-zinc-200 dark:border-zinc-800 overflow-hidden">
+                    <div class="bg-ink-950 dark:bg-zinc-950 text-white px-5 py-3.5 flex items-center justify-between gap-2">
+                        <span class="font-heading font-bold text-xs sm:text-sm flex items-center gap-2">
+                            <i class="fa-solid fa-bookmark text-emerald-400"></i> ${labels.usHeader}
+                        </span>
+                        <span class="font-mono text-xs px-2.5 py-0.5 rounded bg-emerald-600 text-white font-semibold">${art.storyId}</span>
+                    </div>
+                    <div class="p-5 space-y-4 bg-white dark:bg-zinc-900">
+                        <div>
+                            <h4 class="font-heading font-bold text-base text-ink-950 dark:text-white">${art.storyTitle}</h4>
+                            <p class="mt-2 p-3.5 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200/80 dark:border-emerald-800/60 text-sm text-ink-900 dark:text-zinc-200 italic leading-relaxed">
+                                "${art.storyBody}"
+                            </p>
+                        </div>
+                        <div>
+                            <h5 class="font-mono text-[11px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-2.5">${labels.acTitle}</h5>
+                            <ul class="space-y-2.5">
+                                ${art.acList.map(ac => `
+                                    <li class="p-3.5 rounded-xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200/80 dark:border-zinc-800 font-mono text-xs text-zinc-800 dark:text-zinc-200 leading-relaxed">
+                                        ${ac}
+                                    </li>
+                                `).join('')}
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 2: Mini RTM -->
+                <div class="rounded-2xl border border-zinc-200 dark:border-zinc-800 overflow-hidden">
+                    <div class="bg-zinc-100 dark:bg-zinc-950 px-5 py-3 border-b border-zinc-200 dark:border-zinc-800">
+                        <h4 class="font-heading font-bold text-xs sm:text-sm text-ink-950 dark:text-white flex items-center gap-2">
+                            <i class="fa-solid fa-table-cells text-emerald-600 dark:text-emerald-400"></i> ${labels.rtmHeader}
+                        </h4>
+                    </div>
+                    <div class="overflow-x-auto bg-white dark:bg-zinc-900">
+                        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                            <thead>
+                                <tr class="border-b border-zinc-200 dark:border-zinc-800 font-mono text-[11px] text-zinc-500 dark:text-zinc-400">
+                                    <th class="py-3 px-4">${labels.colReq}</th>
+                                    <th class="py-3 px-4">${labels.colRule}</th>
+                                    <th class="py-3 px-4">${labels.colStory}</th>
+                                    <th class="py-3 px-4">${labels.colApi}</th>
+                                    <th class="py-3 px-4">${labels.colUat}</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-zinc-100 dark:divide-zinc-800">
+                                ${art.rtm.map(row => `
+                                    <tr>
+                                        <td class="py-3 px-4 font-mono font-bold text-ink-950 dark:text-white">${row.reqId}</td>
+                                        <td class="py-3 px-4 text-zinc-700 dark:text-zinc-300">${row.rule}</td>
+                                        <td class="py-3 px-4 font-mono text-emerald-700 dark:text-emerald-400 font-semibold">${row.story}</td>
+                                        <td class="py-3 px-4 font-mono text-xs text-zinc-600 dark:text-zinc-400">${row.api}</td>
+                                        <td class="py-3 px-4">
+                                            <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-400 font-semibold">${row.uat}</span>
+                                        </td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Section 3: Edge-Case Matrix -->
+                <div class="rounded-2xl border border-zinc-200 dark:border-zinc-800 overflow-hidden">
+                    <div class="bg-zinc-100 dark:bg-zinc-950 px-5 py-3 border-b border-zinc-200 dark:border-zinc-800">
+                        <h4 class="font-heading font-bold text-xs sm:text-sm text-ink-950 dark:text-white flex items-center gap-2">
+                            <i class="fa-solid fa-shield-halved text-emerald-600 dark:text-emerald-400"></i> ${labels.edgeHeader}
+                        </h4>
+                    </div>
+                    <div class="overflow-x-auto bg-white dark:bg-zinc-900">
+                        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                            <thead>
+                                <tr class="border-b border-zinc-200 dark:border-zinc-800 font-mono text-[11px] text-zinc-500 dark:text-zinc-400">
+                                    <th class="py-3 px-4">${labels.colScenario}</th>
+                                    <th class="py-3 px-4">${labels.colExpected}</th>
+                                    <th class="py-3 px-4">${labels.colRisk}</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-zinc-100 dark:divide-zinc-800">
+                                ${art.edgeCases.map(ec => `
+                                    <tr>
+                                        <td class="py-3 px-4 font-medium text-ink-950 dark:text-zinc-100">${ec.scenario}</td>
+                                        <td class="py-3 px-4 text-zinc-700 dark:text-zinc-300">${ec.expected}</td>
+                                        <td class="py-3 px-4">
+                                            <span class="font-mono text-[11px] px-2 py-0.5 rounded ${ec.risk === 'High' ? 'bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-400 border border-amber-200 dark:border-amber-800' : 'bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300'} font-semibold">
+                                                ${ec.risk}
+                                            </span>
+                                        </td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('artifact-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeArtifactModal() {
+            document.getElementById('artifact-modal').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        // Interactive Hero Node Network Controller
+        function selectNetworkNode(nodeKey) {
+            activeNodeKey = nodeKey;
+            const nodeInfo = networkNodesData[nodeKey][currentLang];
+
+            document.getElementById('preview-node-title').textContent = nodeInfo.title;
+            document.getElementById('preview-node-tag').textContent = nodeInfo.tag;
+            document.getElementById('preview-node-desc').textContent = nodeInfo.desc;
+
+            // Reset & Highlight SVG Edges & Node Boxes
+            const keys = ['babok', 'stories', 'bpmn', 'api', 'edgecase', 'rtm'];
+            keys.forEach(k => {
+                const edge = document.getElementById(`edge-${k}`);
+                const nodeGroup = document.getElementById(`node-${k}`);
+                const box = nodeGroup ? nodeGroup.querySelector('.node-box') : null;
+
+                if (edge) {
+                    if (nodeKey === 'hub' || nodeKey === k) {
+                        edge.setAttribute('stroke', '#10B981');
+                        edge.setAttribute('stroke-width', '2.5');
+                    } else {
+                        edge.removeAttribute('stroke');
+                        edge.setAttribute('stroke-width', '1.75');
+                    }
+                }
+                if (box) {
+                    if (nodeKey === k) {
+                        box.setAttribute('stroke', '#10B981');
+                        box.setAttribute('stroke-width', '2.5');
+                    } else {
+                        box.removeAttribute('stroke');
+                        box.setAttribute('stroke-width', '1.5');
+                    }
+                }
+            });
+        }
+
+        // Language Switcher (VIE <-> ENG)
+        function setLanguage(lang) {
+            currentLang = lang;
+            document.documentElement.lang = lang;
+
+            const btnVi = document.getElementById('btn-lang-vi');
+            const btnEn = document.getElementById('btn-lang-en');
+
+            if (lang === 'vi') {
+                btnVi.className = 'px-2.5 py-1 rounded-[10px] text-xs font-mono font-semibold transition-all bg-ink-950 text-white dark:bg-white dark:text-ink-950 shadow-sm';
+                btnEn.className = 'px-2.5 py-1 rounded-[10px] text-xs font-mono font-semibold transition-all text-zinc-500 dark:text-zinc-400 hover:text-ink-950 dark:hover:text-white';
+            } else {
+                btnEn.className = 'px-2.5 py-1 rounded-[10px] text-xs font-mono font-semibold transition-all bg-ink-950 text-white dark:bg-white dark:text-ink-950 shadow-sm';
+                btnVi.className = 'px-2.5 py-1 rounded-[10px] text-xs font-mono font-semibold transition-all text-zinc-500 dark:text-zinc-400 hover:text-ink-950 dark:hover:text-white';
+            }
+
+            const dict = i18n[lang];
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key]) {
+                    el.textContent = dict[key];
+                }
+            });
+
+            // Sync Theme Button Label
+            updateThemeButtonUI();
+
+            // Sync Hero Rotating Keyword immediately
+            const kwEl = document.getElementById('rotating-keyword');
+            if (kwEl) {
+                kwEl.textContent = rotatingKeywords[currentLang][keywordIndex % rotatingKeywords[currentLang].length];
+            }
+
+            // Refresh Active Network Node Preview & Projects Grid
+            selectNetworkNode(activeNodeKey);
+            renderProjects();
+        }
+
+        // Dark / Light Mode Toggle
+        function toggleTheme() {
+            const htmlEl = document.documentElement;
+            htmlEl.classList.toggle('dark');
+            const isDark = htmlEl.classList.contains('dark');
+            localStorage.setItem('nari-portfolio-theme', isDark ? 'dark' : 'light');
+            updateThemeButtonUI();
+        }
+
+        function updateThemeButtonUI() {
+            const isDark = document.documentElement.classList.contains('dark');
+            const iconEl = document.getElementById('theme-icon');
+            const labelEl = document.getElementById('theme-label');
+            const dict = i18n[currentLang];
+
+            if (isDark) {
+                iconEl.className = 'fa-solid fa-sun text-amber-400';
+                labelEl.textContent = dict.themeLight;
+            } else {
+                iconEl.className = 'fa-solid fa-moon text-zinc-600';
+                labelEl.textContent = dict.themeDark;
+            }
+        }
+
+        // Mobile Drawer Toggle
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
+        // Copy Email to Clipboard (iFrame safe)
+        function copyEmailAddress() {
+            const email = 'huong.nari.ba@gmail.com';
+            const tempInput = document.createElement('input');
+            tempInput.value = email;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            const toast = document.getElementById('copy-toast');
+            toast.textContent = currentLang === 'vi'
+                ? '✓ Đã sao chép email vào bộ nhớ tạm!'
+                : '✓ Copied email address to clipboard!';
+            toast.classList.remove('opacity-0');
+            setTimeout(() => {
+                toast.classList.add('opacity-0');
+            }, 2800);
+        }
+
+        // Rotating Hero Keyword Interval
+        setInterval(() => {
+            const kwEl = document.getElementById('rotating-keyword');
+            if (!kwEl) return;
+            kwEl.classList.add('keyword-hidden');
+            setTimeout(() => {
+                keywordIndex = (keywordIndex + 1) % rotatingKeywords[currentLang].length;
+                kwEl.textContent = rotatingKeywords[currentLang][keywordIndex];
+                kwEl.classList.remove('keyword-hidden');
+            }, 280);
+        }, 3200);
+
+        // Close Modal on Escape or Backdrop Click
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeArtifactModal();
+        });
+        document.getElementById('artifact-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'artifact-modal') closeArtifactModal();
+        });
+
+        // Initialize on Load
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = localStorage.getItem('nari-portfolio-theme');
+            if (savedTheme === 'dark') {
+                document.documentElement.classList.add('dark');
+            }
+            setLanguage('vi');
+        });
+    </script>
+</body>
+</html>
