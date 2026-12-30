@@ -3,6 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Nari Nguyen, Business Analyst with 5 years of software testing experience and banking knowledge.">
+    <meta property="og:title" content="Nari Nguyen · Business Analyst Portfolio">
+    <meta property="og:image" content="https://nari-ng.github.io/nari-portfolio/og.png">
     <title>Huong (Nari) Nguyen · MBA · PSPO I · Business Analyst Portfolio</title>
 
     <!-- Tailwind CSS CDN -->
@@ -116,6 +119,7 @@
 
                 <!-- Desktop Section Links -->
                 <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-zinc-400">
+                    <a href="#experience" class="hover:text-white transition-colors">Experience</a>
                     <a href="#about" class="hover:text-white transition-colors">About</a>
                     <a href="#skills" class="hover:text-white transition-colors">Skills</a>
                     <a href="#projects" class="hover:text-white transition-colors">Projects</a>
@@ -139,7 +143,8 @@
 
         <!-- Mobile Drawer -->
         <div id="mobile-menu" class="hidden lg:hidden bg-[#09090B] border-b border-zinc-800 px-4 pt-2 pb-5 space-y-1.5 shadow-xl">
-            <a href="#about" onclick="toggleMobileMenu()" class="block px-3.5 py-2.5 rounded-xl text-sm font-medium text-zinc-300 hover:bg-zinc-900">About</a>
+            <a href="#experience" onclick="toggleMobileMenu()" class="block px-3.5 py-2.5 rounded-xl text-sm font-medium text-zinc-300 hover:bg-zinc-900">Experience</a>
+                    <a href="#about" onclick="toggleMobileMenu()" class="block px-3.5 py-2.5 rounded-xl text-sm font-medium text-zinc-300 hover:bg-zinc-900">About</a>
             <a href="#skills" onclick="toggleMobileMenu()" class="block px-3.5 py-2.5 rounded-xl text-sm font-medium text-zinc-300 hover:bg-zinc-900">Skills</a>
             <a href="#projects" onclick="toggleMobileMenu()" class="block px-3.5 py-2.5 rounded-xl text-sm font-medium text-zinc-300 hover:bg-zinc-900">Projects</a>
             <a href="#credentials" onclick="toggleMobileMenu()" class="block px-3.5 py-2.5 rounded-xl text-sm font-medium text-zinc-300 hover:bg-zinc-900">Education & Certs</a>
@@ -155,7 +160,7 @@
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
                 
                 <!-- Left Column: Editorial Headline, Rotating Focus Keyword & Proof -->
-                <div class="lg:col-span-6 space-y-6">
+                <div class="lg:col-span-12 max-w-3xl space-y-6">
                     <!-- Eyebrow Badge -->
                     <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-zinc-900 border border-zinc-800 shadow-xs">
                         <span class="relative flex h-2 w-2">
@@ -163,14 +168,14 @@
                             <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
                         </span>
                         <span class="font-mono text-xs font-medium text-zinc-300">
-                            Huong (Nari) Nguyen · MBA · PSPO I · Ex-SET to BA
+                            Huong (Nari) Nguyen · Software testing → Business Analysis
                         </span>
                     </div>
 
                     <!-- Bold Editorial Headline with Rotating Focus Keyword -->
                     <div class="space-y-2">
                         <h1 class="font-heading text-3xl sm:text-4xl lg:text-[44px] font-extrabold tracking-tight text-white leading-[1.15]">
-                            <span>Delivering precision digital products via</span>
+                            <span>Turning unclear requirements into testable ones via</span>
                             <span class="block mt-1.5 text-emerald-400">
                                 <span id="rotating-keyword" class="keyword-fade inline-block">Business Analysis</span><span class="animate-pulse font-mono font-normal text-zinc-500">_</span>
                             </span>
@@ -179,202 +184,44 @@
 
                     <!-- Value Proposition -->
                     <p class="text-zinc-400 text-base sm:text-lg leading-relaxed max-w-xl">
-                        Combining an MBA degree, PSPO I certification, and 11+ years as a Senior Software Engineer in Test (formerly at National Australia Bank - NAB). I help squads eliminate requirement ambiguity and prevent edge-case defects before a single line of code is written.
+                        Business Analyst with 5 years of hands-on software testing experience (formerly at National Australia Bank), plus an MBA and PSPO I. I help teams clarify requirements and catch edge cases before development starts.
                     </p>
 
                     <!-- Primary & Secondary CTAs -->
                     <div class="flex flex-wrap items-center gap-3.5 pt-1 no-print">
                         <a href="#projects" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-sm sm:text-base shadow-sm transition-all">
-                            <span>Explore 3 Case Studies</span>
+                            <span>View Case Study</span>
                             <span>→</span>
                         </a>
-                        <button type="button" onclick="openArtifactModal('loan-ekyc')" class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-100 border border-zinc-700 font-semibold text-sm sm:text-base transition-all cursor-pointer">
-                            <i class="fa-regular fa-file-lines text-emerald-400"></i>
-                            <span>Sample BA Artifacts</span>
-                        </button>
+                        
+                        <a href="https://nari-ng.github.io/nari-portfolio/Nari-Nguyen-CV.pdf" download class="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl border border-emerald-600 text-emerald-400 font-semibold">Download CV</a>
                     </div>
 
                     <!-- Social Proof Micro-Row with Stacked Badges -->
                     <div class="pt-4 border-t border-zinc-800/80 flex items-center gap-3.5">
-                        <div class="flex -space-x-2 shrink-0">
-                            <span class="w-8 h-8 rounded-full bg-zinc-800 text-white text-[10px] font-mono font-bold flex items-center justify-center ring-2 ring-[#09090B]">MBA</span>
-                            <span class="w-8 h-8 rounded-full bg-emerald-600 text-white text-[10px] font-mono font-bold flex items-center justify-center ring-2 ring-[#09090B]">PSPO</span>
-                            <span class="w-8 h-8 rounded-full bg-zinc-700 text-white text-[10px] font-mono font-bold flex items-center justify-center ring-2 ring-[#09090B]">AWS</span>
-                        </div>
                         <p class="text-xs sm:text-sm font-medium text-zinc-400">
-                            MBA · PSPO I · AWS Certified · CQIB · Available Q1/2027
+                            Available immediately
                         </p>
                     </div>
                 </div>
 
-                <!-- Right Column: Interactive BA & Quality Ecosystem Node Network -->
-                <div class="lg:col-span-6">
-                    <div class="rounded-2xl bg-zinc-900/90 border border-zinc-800 shadow-lg overflow-hidden">
-                        <!-- Top Window Chrome Bar -->
-                        <div class="px-4 py-3 border-b border-zinc-800 bg-zinc-950/60 flex items-center justify-between">
-                            <div class="flex items-center gap-2">
-                                <span class="w-2.5 h-2.5 rounded-full bg-zinc-700"></span>
-                                <span class="w-2.5 h-2.5 rounded-full bg-zinc-700"></span>
-                                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
-                                <span class="ml-2 font-mono text-[11px] font-semibold text-zinc-400">
-                                    BA & Quality Ecosystem · Interactive Map
-                                </span>
-                            </div>
-                            <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-emerald-950/70 text-emerald-400 border border-emerald-800/60">
-                                Hover / Tap any node
-                            </span>
-                        </div>
-
-                        <!-- Interactive SVG Network Graph -->
-                        <div class="relative p-4 sm:p-6 bg-gradient-to-b from-zinc-900 to-zinc-950">
-                            <svg id="ecosystem-svg" viewBox="0 0 560 320" class="w-full h-auto select-none" role="img" aria-label="Interactive BA and Quality Ecosystem Network">
-                                <!-- Connection Lines -->
-                                <g id="network-edges" stroke-width="1.75" stroke-linecap="round">
-                                    <line id="edge-babok" x1="280" y1="160" x2="115" y2="68" stroke="#3F3F46" />
-                                    <line id="edge-stories" x1="280" y1="160" x2="445" y2="68" stroke="#3F3F46" />
-                                    <line id="edge-bpmn" x1="280" y1="160" x2="88" y2="175" stroke="#3F3F46" />
-                                    <line id="edge-api" x1="280" y1="160" x2="472" y2="175" stroke="#3F3F46" />
-                                    <line id="edge-edgecase" x1="280" y1="160" x2="145" y2="268" stroke="#3F3F46" />
-                                    <line id="edge-rtm" x1="280" y1="160" x2="415" y2="268" stroke="#3F3F46" />
-                                    <!-- Subtle Cross-Links -->
-                                    <line x1="115" y1="68" x2="88" y2="175" stroke-dasharray="4 4" stroke="#27272A" />
-                                    <line x1="445" y1="68" x2="472" y2="175" stroke-dasharray="4 4" stroke="#27272A" />
-                                    <line x1="145" y1="268" x2="415" y2="268" stroke-dasharray="4 4" stroke="#27272A" />
-                                </g>
-
-                                <!-- Central Core Node: Huong (Nari) Nguyen -->
-                                <g class="cursor-pointer" onclick="selectNetworkNode('hub')" onmouseenter="selectNetworkNode('hub')">
-                                    <circle cx="280" cy="160" r="46" fill="rgba(16, 185, 129, 0.12)" class="animate-pulse-slow" />
-                                    <circle cx="280" cy="160" r="35" fill="#18181B" stroke="#10B981" stroke-width="2.5" />
-                                    <text x="280" y="156" text-anchor="middle" fill="#FFFFFF" class="font-heading font-bold text-[12px]">Nari BA</text>
-                                    <text x="280" y="171" text-anchor="middle" fill="#34D399" class="font-mono text-[9px] font-semibold">MBA · PSPO I</text>
-                                </g>
-
-                                <!-- Node 1: BABOK v3 & PSPO I -->
-                                <g id="node-babok" class="cursor-pointer" onclick="selectNetworkNode('babok')" onmouseenter="selectNetworkNode('babok')">
-                                    <rect x="45" y="46" width="140" height="42" rx="12" fill="#18181B" stroke="#3F3F46" class="node-box" stroke-width="1.5" />
-                                    <circle cx="65" cy="67" r="5" fill="#10B981" />
-                                    <text x="78" y="71" fill="#F4F4F5" class="font-mono text-[11px] font-semibold">BABOK v3 & PSPO</text>
-                                </g>
-
-                                <!-- Node 2: User Stories & Gherkin -->
-                                <g id="node-stories" class="cursor-pointer" onclick="selectNetworkNode('stories')" onmouseenter="selectNetworkNode('stories')">
-                                    <rect x="370" y="46" width="150" height="42" rx="12" fill="#18181B" stroke="#3F3F46" class="node-box" stroke-width="1.5" />
-                                    <circle cx="390" cy="67" r="5" fill="#10B981" />
-                                    <text x="403" y="71" fill="#F4F4F5" class="font-mono text-[11px] font-semibold">User Stories & BDD</text>
-                                </g>
-
-                                <!-- Node 3: BPMN 2.0 -->
-                                <g id="node-bpmn" class="cursor-pointer" onclick="selectNetworkNode('bpmn')" onmouseenter="selectNetworkNode('bpmn')">
-                                    <rect x="18" y="154" width="136" height="42" rx="12" fill="#18181B" stroke="#3F3F46" class="node-box" stroke-width="1.5" />
-                                    <circle cx="38" cy="175" r="5" fill="#10B981" />
-                                    <text x="51" y="179" fill="#F4F4F5" class="font-mono text-[11px] font-semibold">BPMN 2.0 Flows</text>
-                                </g>
-
-                                <!-- Node 4: API & Data Mapping -->
-                                <g id="node-api" class="cursor-pointer" onclick="selectNetworkNode('api')" onmouseenter="selectNetworkNode('api')">
-                                    <rect x="400" y="154" width="144" height="42" rx="12" fill="#18181B" stroke="#3F3F46" class="node-box" stroke-width="1.5" />
-                                    <circle cx="420" cy="175" r="5" fill="#10B981" />
-                                    <text x="433" y="179" fill="#F4F4F5" class="font-mono text-[11px] font-semibold">API & SQL Mapping</text>
-                                </g>
-
-                                <!-- Node 5: Edge-Case Discovery -->
-                                <g id="node-edgecase" class="cursor-pointer" onclick="selectNetworkNode('edgecase')" onmouseenter="selectNetworkNode('edgecase')">
-                                    <rect x="65" y="246" width="160" height="42" rx="12" fill="#18181B" stroke="#3F3F46" class="node-box" stroke-width="1.5" />
-                                    <circle cx="85" cy="267" r="5" fill="#10B981" />
-                                    <text x="98" y="271" fill="#F4F4F5" class="font-mono text-[11px] font-semibold">Edge-Case Discovery</text>
-                                </g>
-
-                                <!-- Node 6: UAT & RTM -->
-                                <g id="node-rtm" class="cursor-pointer" onclick="selectNetworkNode('rtm')" onmouseenter="selectNetworkNode('rtm')">
-                                    <rect x="345" y="246" width="145" height="42" rx="12" fill="#18181B" stroke="#3F3F46" class="node-box" stroke-width="1.5" />
-                                    <circle cx="365" cy="267" r="5" fill="#10B981" />
-                                    <text x="378" y="271" fill="#F4F4F5" class="font-mono text-[11px] font-semibold">UAT & Traceability</text>
-                                </g>
-                            </svg>
-
-                            <!-- Live Node Preview Card -->
-                            <div id="network-preview-card" class="mt-3 p-4 rounded-xl bg-zinc-950 border border-zinc-800 transition-all">
-                                <div class="flex items-center justify-between gap-2 mb-1">
-                                    <span id="preview-node-title" class="font-heading font-bold text-xs sm:text-sm text-white">
-                                        Edge-Case Discovery (11+ Years SET Advantage)
-                                    </span>
-                                    <span id="preview-node-tag" class="font-mono text-[10px] px-2 py-0.5 rounded bg-emerald-500 text-zinc-950 font-bold">
-                                        Shift-Left BA
-                                    </span>
-                                </div>
-                                <p id="preview-node-desc" class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
-                                    Proactively uncovers boundary conditions (API timeouts, duplicate submissions, invalid states) during story authoring—cutting rework by up to 42%.
-                                </p>
-                            </div>
-                        </div>
-                    </div>
                 </div>
-
-            </div>
         </div>
     </section>
 
-    <!-- Domain & Ecosystem Marquee Ticker -->
-    <section class="py-6 bg-zinc-950 border-b border-zinc-800/80 overflow-hidden">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-3">
-            <p class="font-mono text-[11px] uppercase tracking-widest text-zinc-400 text-center">
-                Domain & Standards · Practical Ecosystem
-            </p>
-        </div>
-        <div class="marquee-wrapper relative flex overflow-x-hidden">
-            <div class="animate-marquee flex whitespace-nowrap items-center gap-4 py-1">
-                <!-- Set 1 -->
-                <span class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-zinc-900 border border-zinc-800 font-mono text-xs font-semibold text-zinc-200">
-                    <i class="fa-solid fa-building-columns text-emerald-400"></i> National Australia Bank (NAB)
-                </span>
-                <span class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-zinc-900 border border-zinc-800 font-mono text-xs font-semibold text-zinc-200">
-                    <i class="fa-solid fa-graduation-cap text-emerald-400"></i> MBA · Business Management
-                </span>
-                <span class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-zinc-900 border border-zinc-800 font-mono text-xs font-semibold text-zinc-200">
-                    <i class="fa-solid fa-certificate text-emerald-400"></i> Scrum.org PSPO® I
-                </span>
-                <span class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-zinc-900 border border-zinc-800 font-mono text-xs font-semibold text-zinc-200">
-                    <i class="fa-brands fa-aws text-emerald-400"></i> AWS Certified Cloud Practitioner
-                </span>
-                <span class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-zinc-900 border border-zinc-800 font-mono text-xs font-semibold text-zinc-200">
-                    <i class="fa-solid fa-landmark text-emerald-400"></i> FINSIA CQIB
-                </span>
-                <span class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-zinc-900 border border-zinc-800 font-mono text-xs font-semibold text-zinc-200">
-                    <i class="fa-solid fa-award text-emerald-400"></i> IIBA BABOK® v3
-                </span>
-                <span class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-zinc-900 border border-zinc-800 font-mono text-xs font-semibold text-zinc-200">
-                    <i class="fa-solid fa-diagram-project text-emerald-400"></i> BPMN 2.0 Modeling
-                </span>
-                <span class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-zinc-900 border border-zinc-800 font-mono text-xs font-semibold text-zinc-200">
-                    <i class="fa-solid fa-database text-emerald-400"></i> SQL & REST APIs
-                </span>
-
-                <!-- Set 2 (Seamless Loop Duplicate) -->
-                <span class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-zinc-900 border border-zinc-800 font-mono text-xs font-semibold text-zinc-200">
-                    <i class="fa-solid fa-building-columns text-emerald-400"></i> National Australia Bank (NAB)
-                </span>
-                <span class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-zinc-900 border border-zinc-800 font-mono text-xs font-semibold text-zinc-200">
-                    <i class="fa-solid fa-graduation-cap text-emerald-400"></i> MBA · Business Management
-                </span>
-                <span class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-zinc-900 border border-zinc-800 font-mono text-xs font-semibold text-zinc-200">
-                    <i class="fa-solid fa-certificate text-emerald-400"></i> Scrum.org PSPO® I
-                </span>
-                <span class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-zinc-900 border border-zinc-800 font-mono text-xs font-semibold text-zinc-200">
-                    <i class="fa-brands fa-aws text-emerald-400"></i> AWS Certified Cloud Practitioner
-                </span>
-                <span class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-zinc-900 border border-zinc-800 font-mono text-xs font-semibold text-zinc-200">
-                    <i class="fa-solid fa-landmark text-emerald-400"></i> FINSIA CQIB
-                </span>
-                <span class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-zinc-900 border border-zinc-800 font-mono text-xs font-semibold text-zinc-200">
-                    <i class="fa-solid fa-award text-emerald-400"></i> IIBA BABOK® v3
-                </span>
-                <span class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-zinc-900 border border-zinc-800 font-mono text-xs font-semibold text-zinc-200">
-                    <i class="fa-solid fa-diagram-project text-emerald-400"></i> BPMN 2.0 Modeling
-                </span>
-                <span class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-zinc-900 border border-zinc-800 font-mono text-xs font-semibold text-zinc-200">
-                    <i class="fa-solid fa-database text-emerald-400"></i> SQL & REST APIs
-                </span>
+    <!-- Work Experience -->
+    <section id="experience" class="py-16 bg-zinc-950 border-b border-zinc-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+            <h2 class="font-heading text-2xl sm:text-3xl font-extrabold text-white">Work Experience</h2>
+            <div class="rounded-2xl border border-zinc-800 p-6 text-zinc-300">
+                <h3 class="font-bold text-white">[Job title] · National Australia Bank (NAB)</h3>
+                <p class="font-mono text-xs text-zinc-500 mt-1">[MMM YYYY] – [MMM YYYY]</p>
+                <p class="mt-3 text-sm">[2–3 things you actually did: testing scope, requirement clarification, work with PO/BA]</p>
+            </div>
+            <div class="rounded-2xl border border-zinc-800 p-6 text-zinc-300">
+                <h3 class="font-bold text-white">Career break / Study</h3>
+                <p class="font-mono text-xs text-zinc-500 mt-1">[MMM YYYY] – [MMM YYYY]</p>
+                <p class="mt-3 text-sm">[e.g. MBA, certifications]</p>
             </div>
         </div>
     </section>
@@ -389,12 +236,12 @@
                         01 · About & Core Capabilities
                     </span>
                     <h2 class="font-heading text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white">
-                        MBA business acumen combined with 11+ years in Quality Engineering.
+                        From software testing to business analysis.
                     </h2>
                 </div>
                 <div class="lg:col-span-5">
                     <p class="text-sm sm:text-base text-zinc-400 leading-relaxed">
-                        Since 2015, I have worked deep inside enterprise SDLC and banking platforms at National Australia Bank (NAB). Completing my MBA, PSPO I, AWS Cloud Practitioner, and FINSIA CQIB credentials bridges commercial banking value directly with airtight technical specifications.
+                        I have 5 years of hands-on software testing experience, including banking platforms at National Australia Bank. My MBA, PSPO I and CQIB studies add business and banking context.
                     </p>
                 </div>
             </div>
@@ -414,7 +261,7 @@
                             Requirements Elicitation & Product Value
                         </h3>
                         <p class="text-sm text-zinc-400 mb-5 leading-relaxed">
-                            Translating business goals into value-prioritized Product Backlogs and 100% verifiable specifications.
+                            Translating business goals into value-prioritized Product Backlogs and verifiable specifications.
                         </p>
                         <ul class="space-y-2.5 text-sm text-zinc-300">
                             <li class="flex items-start gap-2.5">
@@ -496,7 +343,7 @@
                             Quality-First BA Mindset
                         </h3>
                         <p class="text-sm text-zinc-400 mb-5 leading-relaxed">
-                            Leveraging 11+ years of SET leadership and banking domain certification to close gaps early.
+                            Using testing experience and banking knowledge to find gaps early.
                         </p>
                         <ul class="space-y-2.5 text-sm text-zinc-300">
                             <li class="flex items-start gap-2.5">
@@ -527,25 +374,11 @@
         </div>
     </section>
 
-    <!-- 3 Featured Case Studies -->
     <section id="projects" class="py-16 md:py-24 bg-zinc-950 border-b border-zinc-800/80">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="max-w-3xl mb-12 space-y-3">
-                <span class="font-mono text-xs font-semibold uppercase tracking-widest text-emerald-400">
-                    02 · Applied Portfolio
-                </span>
-                <h2 class="font-heading text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white">
-                    3 Featured Case Studies
-                </h2>
-                <p class="text-sm sm:text-base text-zinc-400 leading-relaxed">
-                    Each case study is structured by Context — My Actions — Results & Metrics. Click "Inspect BA Artifacts" on any project to examine real User Stories, Given-When-Then AC, Mini RTM, and Edge-Case Matrices.
-                </p>
-            </div>
-
-            <!-- Dynamic 3-Column Project Grid -->
-            <div id="projects-grid" class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-                <!-- Populated by JavaScript -->
-            </div>
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4 text-zinc-300">
+            <p class="font-mono text-xs text-emerald-400">Self-initiated concept case study · Banking</p>
+            <h2 class="font-heading text-2xl sm:text-3xl font-extrabold text-white">Dual-Control Payment for a Business Account</h2>
+            <h3 class="font-heading text-lg font-bold text-white pt-4">1. Context and goal</h3><p>Organization A holds a business bank account with two roles: a General user (payment team) who creates payments, and an Authorization user (senior of the payment or finance team) who authorizes them. Permissions are configurable per organization; this case uses the simple setup.</p><p><b>Goal:</b> no payment leaves the account without an explicit authorization step, and every status is visible in history.</p><h3 class="font-heading text-lg font-bold text-white pt-4">2. Scope</h3><p><b>In:</b> create, edit, cancel, authorize or reject a payment, expiry, history.<br><b>Out:</b> account opening, user and permission setup, payment creation by the Authorization user, scheduled, bulk and international payments, approval thresholds.</p><h3 class="font-heading text-lg font-bold text-white pt-4">3. Users and permissions</h3><div class="overflow-x-auto"><table class="w-full text-sm text-left border border-zinc-800"><tr><th class="p-3 bg-zinc-900 text-white">Action</th><th class="p-3 bg-zinc-900 text-white">General user</th><th class="p-3 bg-zinc-900 text-white">Authorization user</th></tr><tr class="border-t border-zinc-800"><td class="p-3 align-top">Create, edit, cancel (edit and cancel only while Pending Authorization)</td><td class="p-3 align-top">Yes</td><td class="p-3 align-top">No</td></tr><tr class="border-t border-zinc-800"><td class="p-3 align-top">Authorize or reject</td><td class="p-3 align-top">No</td><td class="p-3 align-top">Yes, every payment, no threshold</td></tr><tr class="border-t border-zinc-800"><td class="p-3 align-top">View history</td><td class="p-3 align-top">Yes</td><td class="p-3 align-top">Yes</td></tr></table></div><h3 class="font-heading text-lg font-bold text-white pt-4">4. Business rules</h3><ul class="list-disc pl-5 space-y-1 text-sm"><li>Only the General user can create a payment.</li><li>Every payment requires authorization, whatever the amount.</li><li>Only an Authorization user can authorize or reject.</li><li>A payment can be edited or cancelled only while Pending Authorization.</li><li>Funds are checked at creation, and again after an edit and at authorization (the last two are assumptions).</li><li>A rejection requires a reason (assumption).</li><li>A payment can be authorized only once.</li><li>A pending payment expires after 30 days.</li><li>No notifications for pending or rejected payments.</li></ul><h3 class="font-heading text-lg font-bold text-white pt-4">5. Main flow</h3><p class="text-sm">Preconditions: the account is active and each user is logged in with their own credentials.</p><ol class="list-decimal pl-5 space-y-1 text-sm"><li>General user selects Create payment.</li><li>Enters payee name, account number, amount and reference.</li><li>System validates and shows a review screen.</li><li>User submits; back end checks funds and saves as <i>Pending Authorization</i>.</li><li>Authorization user opens the pending list and checks details.</li><li>Authorization user authorizes.</li><li>Status becomes <i>Processing</i>; back end sends the payment to the receiving party.</li><li>Receiving party processes it successfully, returns 200 OK; status becomes <i>Processed</i>.</li></ol><h3 class="font-heading text-lg font-bold text-white pt-4">Exception flows</h3><div class="overflow-x-auto"><table class="w-full text-sm text-left border border-zinc-800"><tr><th class="p-3 bg-zinc-900 text-white">Condition</th><th class="p-3 bg-zinc-900 text-white">System response</th></tr><tr class="border-t border-zinc-800"><td class="p-3 align-top">Missing or invalid data</td><td class="p-3 align-top">Show field errors, do not submit.</td></tr><tr class="border-t border-zinc-800"><td class="p-3 align-top">Insufficient funds at creation</td><td class="p-3 align-top">Do not create the payment (assumption).</td></tr><tr class="border-t border-zinc-800"><td class="p-3 align-top">Creator edits</td><td class="p-3 align-top">Re-check funds, keep Pending Authorization.</td></tr><tr class="border-t border-zinc-800"><td class="p-3 align-top">Creator cancels</td><td class="p-3 align-top">Cancelled.</td></tr><tr class="border-t border-zinc-800"><td class="p-3 align-top">30 days pass</td><td class="p-3 align-top">Expired.</td></tr><tr class="border-t border-zinc-800"><td class="p-3 align-top">Authorizer rejects</td><td class="p-3 align-top">Rejected, reason recorded.</td></tr><tr class="border-t border-zinc-800"><td class="p-3 align-top">Edited after the authorizer opened it</td><td class="p-3 align-top">Block and show the latest version (assumption).</td></tr><tr class="border-t border-zinc-800"><td class="p-3 align-top">Insufficient funds at authorization</td><td class="p-3 align-top">Keep pending, show error (assumption).</td></tr><tr class="border-t border-zinc-800"><td class="p-3 align-top">Error response</td><td class="p-3 align-top">Failed (assumption).</td></tr><tr class="border-t border-zinc-800"><td class="p-3 align-top">Timeout</td><td class="p-3 align-top">Keep Processing, verify before any resend (assumption).</td></tr></table></div><p class="text-sm"><b>Status lifecycle:</b> Pending Authorization → Processing → Processed or Failed. A pending payment can also end as Rejected, Cancelled or Expired.</p><h3 class="font-heading text-lg font-bold text-white pt-4">6. User stories and acceptance criteria</h3><details class="rounded-xl border border-zinc-800 p-4"><summary class="cursor-pointer font-bold text-white">US-01 Create payment</summary><p class="my-3 text-sm italic">As a General user, I want to submit a payment for authorization so that a supplier can be paid under company controls.</p><ul class="list-disc pl-5 space-y-1 text-sm"><li><b>Given</b> valid details and enough funds, <b>when</b> I submit, <b>then</b> it is saved as Pending Authorization and is not yet sent.</li><li><b>Given</b> a zero, negative or unaffordable amount, <b>when</b> I submit, <b>then</b> I see an error and no payment is created.</li></ul></details><details class="rounded-xl border border-zinc-800 p-4"><summary class="cursor-pointer font-bold text-white">US-02 Authorize or reject</summary><p class="my-3 text-sm italic">As an Authorization user, I want to review each pending payment so that only correct payments leave our account.</p><ul class="list-disc pl-5 space-y-1 text-sm"><li><b>Given</b> a pending payment and enough funds, <b>when</b> I authorize it, <b>then</b> it becomes Processing and is sent to the receiving party.</li><li><b>Given</b> a Processing payment, <b>when</b> the receiving party returns 200 OK after successful processing, <b>then</b> it becomes Processed.</li><li><b>Given</b> a pending payment, <b>when</b> I reject it with a reason, <b>then</b> it becomes Rejected and nothing is sent.</li><li><b>Given</b> a payment that has already been authorized, <b>when</b> another authorize request is received (double click, retry or a second authorizer), <b>then</b> the system rejects the request, shows the current status and does not send the payment again.</li></ul></details><details class="rounded-xl border border-zinc-800 p-4"><summary class="cursor-pointer font-bold text-white">US-03 View history</summary><p class="my-3 text-sm italic">As a user of Organization A, I want to see payments and statuses so that I can follow up without calling the bank.</p><ul class="list-disc pl-5 space-y-1 text-sm"><li><b>Given</b> my organization has payments, <b>when</b> I open history, <b>then</b> I see payee, amount, status, creator, authorizer and date.</li><li><b>Given</b> I belong to Organization A, <b>when</b> I open history, <b>then</b> I never see another organization’s payments.</li></ul></details><details class="rounded-xl border border-zinc-800 p-4"><summary class="cursor-pointer font-bold text-white">US-04 Edit or cancel</summary><p class="my-3 text-sm italic">As a payment creator, I want to edit or cancel a pending payment so that mistakes are fixed before money is sent.</p><ul class="list-disc pl-5 space-y-1 text-sm"><li><b>Given</b> my payment is Pending Authorization, <b>when</b> I save a valid edit, <b>then</b> funds are re-checked and the status is unchanged.</li><li><b>Given</b> my payment is Pending Authorization, <b>when</b> I cancel it, <b>then</b> it becomes Cancelled.</li><li><b>Given</b> my payment is in any other status, <b>when</b> I open it, <b>then</b> edit and cancel are unavailable.</li></ul></details><h3 class="font-heading text-lg font-bold text-white pt-4">7. Decisions and access control</h3><ul class="list-disc pl-5 space-y-1 text-sm"><li>Each person has their own user ID; credentials are never shared, so the audit trail shows who did what.</li><li>An organization can have several Authorization users, so another can authorize when one is away.</li><li>Pending payments expire after 30 days; the General user can cancel them.</li><li>No notifications for pending or rejected payments.</li></ul>
         </div>
     </section>
 
@@ -676,7 +509,7 @@
                             <i class="fa-solid fa-book-open-reader text-emerald-400 text-lg"></i>
                         </div>
                         <h3 class="font-heading font-bold text-base sm:text-lg text-white leading-snug">
-                            IIBA® ECBA™ Candidate (BABOK v3)
+                            IIBA® ECBA™ – planned Feb 2027
                         </h3>
                         <p class="font-mono text-xs text-emerald-400 mt-1">International Institute of Business Analysis</p>
                         <p class="text-xs sm:text-sm text-zinc-400 mt-3 leading-relaxed">
@@ -684,7 +517,7 @@
                         </p>
                     </div>
                     <div class="mt-5 pt-3 border-t border-zinc-800 font-mono text-[11px] text-zinc-500">
-                        Target Completion: Q1 2027
+                        Planned exam: Feb 2027
                     </div>
                 </div>
 
@@ -724,7 +557,7 @@
                     <div class="lg:col-span-7 space-y-5">
                         <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 font-mono text-xs">
                             <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-                            <span>Open for Business Analyst roles starting Q1 2027</span>
+                            <span>Open for Business Analyst roles, available immediately</span>
                         </div>
 
                         <h2 class="font-heading text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight leading-tight text-white">
@@ -732,7 +565,7 @@
                         </h2>
 
                         <p class="text-zinc-300 text-sm sm:text-base leading-relaxed">
-                            Looking for a Business Analyst with an MBA, PSPO I certification, deep banking domain fluency, and a shift-left mindset that prevents technical rework? Let’s connect.
+                            Looking for a Business Analyst with a testing background and banking knowledge? Let’s connect.
                         </p>
 
                         <!-- Metadata Pills -->
@@ -743,7 +576,7 @@
                             </span>
                             <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-zinc-950 border border-zinc-800">
                                 <i class="fa-solid fa-calendar-check text-emerald-400"></i>
-                                <span>Target Start: Q1 / 2027</span>
+                                <span>Available immediately</span>
                             </span>
                         </div>
                     </div>
@@ -798,42 +631,10 @@
         </div>
     </footer>
 
-    <!-- Interactive BA Artifacts Modal -->
-    <div id="artifact-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm p-3 sm:p-6 flex items-center justify-center overflow-y-auto" role="dialog" aria-modal="true">
-        <div class="bg-zinc-900 border border-zinc-800 rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
-            <!-- Sticky Modal Header -->
-            <div class="sticky top-0 z-10 bg-zinc-900/95 backdrop-blur-md border-b border-zinc-800 px-5 sm:px-6 py-4 flex items-center justify-between gap-4">
-                <div>
-                    <span id="modal-badge" class="font-mono text-[11px] font-semibold px-2.5 py-0.5 rounded bg-emerald-950 text-emerald-400 border border-emerald-800">
-                        BA Artifact
-                    </span>
-                    <h3 id="modal-project-title" class="font-heading font-bold text-base sm:text-xl text-white mt-1">
-                        Project Title
-                    </h3>
-                </div>
-                <button type="button" onclick="closeArtifactModal()" class="w-9 h-9 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 flex items-center justify-center shrink-0 transition-colors cursor-pointer" aria-label="Close Modal">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
-
-            <!-- Modal Content Container -->
-            <div id="modal-content" class="p-5 sm:p-7 space-y-6">
-                <!-- Dynamically injected -->
-            </div>
-
-            <!-- Modal Footer -->
-            <div class="bg-zinc-950 border-t border-zinc-800 px-6 py-4 flex justify-end">
-                <button type="button" onclick="closeArtifactModal()" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 text-xs sm:text-sm font-bold transition-colors cursor-pointer">
-                    Close Artifacts
-                </button>
-            </div>
-        </div>
-    </div>
-
     <!-- JavaScript Application State, Interactive Network & BA Artifacts -->
     <script>
         let keywordIndex = 0;
-        let activeNodeKey = 'edgecase';
+        
 
         // Rotating Keywords for Hero Headline
         const rotatingKeywords = [
@@ -842,214 +643,6 @@
             "Process Modeling"
         ];
 
-        // Interactive Node Network Data
-        const networkNodesData = {
-            hub: {
-                title: "Huong (Nari) Nguyen · MBA · PSPO I · Business & Engineering Bridge",
-                tag: "Core Bridge",
-                desc: "Combines MBA business acumen, PSPO I, AWS Cloud, and FINSIA CQIB credentials with 11+ years of engineering experience at NAB to translate business goals into unambiguous specifications."
-            },
-            babok: {
-                title: "BABOK® v3 & Certified PSPO® I",
-                tag: "Standards & Value",
-                desc: "Combines BABOK v3 analysis rigor with Scrum Product Ownership principles to prioritize high-impact features and clear business outcomes."
-            },
-            stories: {
-                title: "User Stories & Acceptance Criteria (Gherkin BDD)",
-                tag: "Specifications",
-                desc: "Authors crisp User Stories paired with Given-When-Then acceptance criteria so Developers and QA share 100% alignment on expected behavior."
-            },
-            bpmn: {
-                title: "BPMN 2.0 Process Modeling (As-Is & To-Be)",
-                tag: "Workflows",
-                desc: "Maps cross-functional workflows to pinpoint manual bottlenecks and design streamlined digital processes that elevate customer journeys."
-            },
-            api: {
-                title: "API Payload, SQL & Cloud Mapping",
-                tag: "Technical BA",
-                desc: "Inspects REST API contracts, validates database constraints via SQL, and aligns with AWS cloud fundamentals to guarantee data integrity."
-            },
-            edgecase: {
-                title: "Edge-Case Discovery (11+ Years SET Advantage)",
-                tag: "Shift-Left BA",
-                desc: "Proactively uncovers boundary conditions (API timeouts, duplicate submissions, invalid states) during story authoring—cutting rework by up to 42%."
-            },
-            rtm: {
-                title: "UAT Strategy & Requirements Traceability (RTM)",
-                tag: "Governance",
-                desc: "Links Business Rules -> User Stories -> APIs -> UAT scenarios end-to-end, ensuring zero scope leakage at release sign-off."
-            }
-        };
-
-        // 3 Featured Projects Data + Rich BA Artifacts
-        const projectsData = [
-            {
-                id: 'loan-ekyc',
-                domain: 'Project 01 · Digital Banking Domain',
-                title: 'Digital Loan Origination & eKYC Onboarding',
-                context: 'The digital personal loan onboarding flow suffered high applicant drop-off due to complex document/biometric verification and frequent requirement rework between Business and Engineering.',
-                actions: 'Elicited requirements from Credit & Compliance stakeholders, modeled BPMN 2.0 As-Is/To-Be workflows, authored Gherkin User Stories, and led pre-sprint reviews covering 30+ edge-case flows.',
-                metrics: [
-                    '-42% requirement rework across sprints',
-                    '+28% digital onboarding completion rate',
-                    '0 critical UAT defects at release sign-off'
-                ],
-                tags: ['BPMN 2.0', 'eKYC', 'Gherkin BDD', '30+ Edge-Cases'],
-                artifacts: {
-                    storyId: 'US-LOAN-104',
-                    storyTitle: 'Auto-Save Draft & eKYC Session Recovery on Network Timeout',
-                    storyBody: 'As a retail loan applicant, I want the system to auto-save my progress and display actionable guidance when ID/selfie capture fails quality checks so that I never have to re-enter my application from scratch.',
-                    acList: [
-                        'GIVEN an applicant is on the eKYC step, WHEN ID card capture fails glare/cropping validation (EKYC_OCR_422), THEN the UI displays specific corrective tips and allows up to 5 retries within the active session.',
-                        'GIVEN a credit check API call exceeds the 15-second timeout threshold, WHEN the timeout triggers, THEN form data is persisted in Draft State and a "Resume Application" prompt appears on re-entry.',
-                        'GIVEN declared monthly income falls outside loan product eligibility rules, WHEN the user taps Next, THEN inline validation alerts the applicant prior to Core Banking submission.'
-                    ],
-                    rtm: [
-                        { reqId: 'BR-KYC-01', rule: 'Auto-save application draft on session interruption', story: 'US-LOAN-104', api: 'POST /v2/loan/draft', uat: 'Pass (0 Defect)' },
-                        { reqId: 'BR-KYC-09', rule: 'Handle 30+ OCR & Liveness Detection error codes', story: 'US-LOAN-104', api: 'POST /v2/ekyc/verify', uat: 'Pass (0 Defect)' }
-                    ],
-                    edgeCases: [
-                        { scenario: 'Network drop mid-upload during ID card submission', expected: 'Persist draft state + idempotent retry token to prevent duplicate loan IDs', risk: 'High' },
-                        { scenario: 'Image file exceeds 10MB or unsupported HEIC format', expected: 'Client-side compression or clear pre-upload validation message', risk: 'Medium' },
-                        { scenario: 'National ID expires within 30 days of application date', expected: 'Halt straight-through processing & route to branch compliance review', risk: 'High' }
-                    ]
-                }
-            },
-            {
-                id: 'crossborder-recon',
-                domain: 'Project 02 · FinTech & Cross-Border Payments',
-                title: 'Cross-Border Payment Reconciliation & Exception Workflow',
-                context: 'Operations teams manually reconciled thousands of daily cross-border payments between the Core Ledger and settlement partners, consuming heavy manual hours with FX/fee mismatch risks.',
-                actions: 'Performed end-to-end API & SQL data mapping, authored the Requirements Traceability Matrix (RTM), and specified automated matching rules plus Maker-Checker exception workflows.',
-                metrics: [
-                    '-65% manual daily reconciliation hours',
-                    '99.94% automated transaction match accuracy',
-                    '100% end-to-end audit trail compliance'
-                ],
-                tags: ['API Mapping', 'SQL Analysis', 'RTM', 'Maker-Checker'],
-                artifacts: {
-                    storyId: 'US-XB-209',
-                    storyTitle: 'Multi-Key Cross-Border Matching & FX Variance Quarantining',
-                    storyBody: 'As a Cross-Border Payment Operations Specialist, I want the engine to automatically match transactions by UETR, principal amount, and FX rate so that my team only reviews true exceptions.',
-                    acList: [
-                        'GIVEN a partner settlement file is ingested, WHEN UETR, amount, and currency match Core Ledger 100%, THEN the transaction status transitions automatically to "MATCHED".',
-                        'GIVEN an FX rounding variance is within the configured tolerance threshold (<= 0.50 USD), WHEN the sweep runs, THEN the variance posts to the FX adjustment ledger and marks "MATCHED_WITH_TOLERANCE".',
-                        'GIVEN a transaction is debited in Core Ledger but marked "REJECTED" by the partner, WHEN detected, THEN the item routes to the Maker-Checker exception queue with a structured reason code.'
-                    ],
-                    rtm: [
-                        { reqId: 'FIN-XB-03', rule: 'Automated match on UETR + Amount + Currency', story: 'US-XB-209', api: 'POST /v1/recon/sweep', uat: 'Pass' },
-                        { reqId: 'FIN-XB-07', rule: 'FX rounding tolerance threshold <= 0.50 USD', story: 'US-XB-209', api: 'POST /v1/ledger/fx-adj', uat: 'Pass' }
-                    ],
-                    edgeCases: [
-                        { scenario: 'Partner transmits duplicate end-of-day settlement file', expected: 'Validate file hash & enforce UETR idempotency check', risk: 'High' },
-                        { scenario: 'Payment remains in PENDING status beyond 48 business hours', expected: 'Escalate SLA alert & trigger automated SWIFT tracer workflow', risk: 'Medium' },
-                        { scenario: 'Intermediary bank fee deduction mismatch (OUR vs SHA)', expected: 'Isolate fee component from principal amount during matching', risk: 'High' }
-                    ]
-                }
-            },
-            {
-                id: 'card-dispute',
-                domain: 'Project 03 · Card Services & Digital CX',
-                title: 'Self-Service Card Dispute & Chargeback Portal',
-                context: 'The customer support center was overwhelmed by thousands of monthly card dispute calls, while cardholders lacked real-time visibility into dispute resolution progress in-app.',
-                actions: 'Led User Story Mapping, designed a 3-step self-service mobile wireframe flow, defined card-scheme Business Rules, and modeled end-to-end dispute lifecycle state transitions.',
-                metrics: [
-                    '-35% call-center card dispute tickets',
-                    '2.4x faster dispute resolution SLA',
-                    'Immediate fraud containment via auto-card lock'
-                ],
-                tags: ['Story Mapping', 'Wireframing', 'Business Rules', 'State Model'],
-                artifacts: {
-                    storyId: 'US-CARD-312',
-                    storyTitle: 'Self-Service Card Dispute Submission & Instant Card Lock',
-                    storyBody: 'As a cardholder, I want to raise a dispute for an unfamiliar card transaction directly in the mobile app and track resolution progress in real time without calling support.',
-                    acList: [
-                        'GIVEN a card transaction has status "POSTED" within the last 60 days, WHEN the user taps "Dispute Transaction", THEN the app presents standardized card-scheme dispute reason codes.',
-                        'GIVEN the user selects "Suspected Fraud / Unrecognized Transaction", WHEN submitting the claim, THEN the compromised card is automatically locked and a Dispute Case ID is generated.',
-                        'GIVEN operations updates the case lifecycle (Received -> Investigating -> Resolved), WHEN the state transitions, THEN the cardholder receives a real-time push notification and timeline update.'
-                    ],
-                    rtm: [
-                        { reqId: 'BR-CRD-04', rule: 'Restrict disputes to POSTED transactions <= 60 days', story: 'US-CARD-312', api: 'GET /v1/cards/txns', uat: 'Pass' },
-                        { reqId: 'BR-CRD-11', rule: 'Auto-lock compromised card on fraud claim', story: 'US-CARD-312', api: 'POST /v1/cards/lock', uat: 'Pass' }
-                    ],
-                    edgeCases: [
-                        { scenario: 'User attempts to dispute an authorization still in PENDING status', expected: 'Explain pre-authorization hold & disable chargeback until POSTED', risk: 'Medium' },
-                        { scenario: 'User submits duplicate dispute for the same transaction ID', expected: 'Enforce uniqueness check & redirect to existing open dispute tracker', risk: 'High' },
-                        { scenario: 'Auto-locking primary card when supplementary cards exist', expected: 'Lock only the compromised card PAN while keeping supplementary cards active', risk: 'High' }
-                    ]
-                }
-            }
-        ];
-
-        // Render the 3 Featured Case Studies
-        function renderProjects() {
-            const grid = document.getElementById('projects-grid');
-
-            grid.innerHTML = projectsData.map(proj => `
-                <article class="rounded-2xl bg-zinc-900/90 border border-zinc-800 p-6 sm:p-7 flex flex-col justify-between hover:border-emerald-500 transition-all shadow-xs hover:shadow-lg group">
-                    <div>
-                        <!-- Domain Eyebrow -->
-                        <div class="mb-3">
-                            <span class="font-mono text-[11px] font-semibold px-2.5 py-1 rounded-md bg-emerald-950/70 text-emerald-400 border border-emerald-800/70">
-                                ${proj.domain}
-                            </span>
-                        </div>
-
-                        <!-- Project Title -->
-                        <h3 class="font-heading text-xl font-bold text-white group-hover:text-emerald-400 transition-colors mb-5 leading-snug">
-                            ${proj.title}
-                        </h3>
-
-                        <!-- Strict 3-Part Structure: Context -> My Actions -> Results & Metrics -->
-                        <div class="space-y-3.5 text-sm">
-                            <!-- 1. Context -->
-                            <div class="p-3.5 rounded-xl bg-zinc-950/70 border border-zinc-800">
-                                <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-zinc-400 block mb-1">
-                                    01 · Context
-                                </span>
-                                <p class="text-zinc-300 leading-relaxed">${proj.context}</p>
-                            </div>
-
-                            <!-- 2. My Actions -->
-                            <div class="p-3.5 rounded-xl bg-zinc-950/70 border border-zinc-800">
-                                <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-zinc-200 block mb-1">
-                                    02 · My Actions
-                                </span>
-                                <p class="text-zinc-300 leading-relaxed">${proj.actions}</p>
-                            </div>
-
-                            <!-- 3. Results & Metrics -->
-                            <div class="p-3.5 rounded-xl bg-emerald-950/30 border border-emerald-800/60">
-                                <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-emerald-400 block mb-1.5">
-                                    03 · Results & Metrics
-                                </span>
-                                <ul class="space-y-1.5">
-                                    ${proj.metrics.map(m => `
-                                        <li class="flex items-start gap-2 text-zinc-100 font-semibold text-xs sm:text-sm">
-                                            <i class="fa-solid fa-arrow-trend-up text-emerald-400 mt-1 text-xs shrink-0"></i>
-                                            <span>${m}</span>
-                                        </li>
-                                    `).join('')}
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Bottom Tags & Inspect Artifacts Button -->
-                    <div class="mt-6 pt-4 border-t border-zinc-800 space-y-4">
-                        <div class="flex flex-wrap gap-1.5">
-                            ${proj.tags.map(t => `<span class="px-2.5 py-1 rounded-md bg-zinc-800 font-mono text-[11px] text-zinc-300">${t}</span>`).join('')}
-                        </div>
-                        <button type="button" onclick="openArtifactModal('${proj.id}')" class="w-full py-3 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-2 shadow-xs cursor-pointer">
-                            <i class="fa-regular fa-file-code"></i>
-                            <span>Inspect BA Artifacts</span>
-                        </button>
-                    </div>
-                </article>
-            `).join('');
-        }
-
-        // Scroll Horizontal Credentials Track Left/Right
         function scrollCredentials(direction) {
             const track = document.getElementById('credentials-track');
             if (!track) return;
@@ -1058,160 +651,6 @@
             track.scrollBy({ left: direction * step, behavior: 'smooth' });
         }
 
-        // Open Interactive BA Artifacts Modal
-        function openArtifactModal(projectId) {
-            const proj = projectsData.find(p => p.id === projectId);
-            if (!proj) return;
-
-            const art = proj.artifacts;
-            document.getElementById('modal-badge').textContent = proj.domain;
-            document.getElementById('modal-project-title').textContent = proj.title;
-
-            document.getElementById('modal-content').innerHTML = `
-                <!-- Section 1: User Story + Gherkin AC -->
-                <div class="rounded-2xl border border-zinc-800 overflow-hidden">
-                    <div class="bg-zinc-950 text-white px-5 py-3.5 flex items-center justify-between gap-2 border-b border-zinc-800">
-                        <span class="font-heading font-bold text-xs sm:text-sm flex items-center gap-2">
-                            <i class="fa-solid fa-bookmark text-emerald-400"></i> User Story & Acceptance Criteria (Gherkin BDD)
-                        </span>
-                        <span class="font-mono text-xs px-2.5 py-0.5 rounded bg-emerald-500 text-zinc-950 font-bold">${art.storyId}</span>
-                    </div>
-                    <div class="p-5 space-y-4 bg-zinc-900">
-                        <div>
-                            <h4 class="font-heading font-bold text-base text-white">${art.storyTitle}</h4>
-                            <p class="mt-2 p-3.5 rounded-xl bg-emerald-950/30 border border-emerald-800/60 text-sm text-zinc-200 italic leading-relaxed">
-                                "${art.storyBody}"
-                            </p>
-                        </div>
-                        <div>
-                            <h5 class="font-mono text-[11px] font-bold uppercase tracking-wider text-zinc-400 mb-2.5">Acceptance Criteria (Given / When / Then)</h5>
-                            <ul class="space-y-2.5">
-                                ${art.acList.map(ac => `
-                                    <li class="p-3.5 rounded-xl bg-zinc-950 border border-zinc-800 font-mono text-xs text-zinc-200 leading-relaxed">
-                                        ${ac}
-                                    </li>
-                                `).join('')}
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Section 2: Mini RTM -->
-                <div class="rounded-2xl border border-zinc-800 overflow-hidden">
-                    <div class="bg-zinc-950 px-5 py-3 border-b border-zinc-800">
-                        <h4 class="font-heading font-bold text-xs sm:text-sm text-white flex items-center gap-2">
-                            <i class="fa-solid fa-table-cells text-emerald-400"></i> Mini RTM (Requirements Traceability Matrix)
-                        </h4>
-                    </div>
-                    <div class="overflow-x-auto bg-zinc-900">
-                        <table class="w-full text-left border-collapse text-xs sm:text-sm">
-                            <thead>
-                                <tr class="border-b border-zinc-800 font-mono text-[11px] text-zinc-400">
-                                    <th class="py-3 px-4">BR ID</th>
-                                    <th class="py-3 px-4">Business Rule</th>
-                                    <th class="py-3 px-4">Story</th>
-                                    <th class="py-3 px-4">API Endpoint</th>
-                                    <th class="py-3 px-4">UAT</th>
-                                </tr>
-                            </thead>
-                            <tbody class="divide-y divide-zinc-800">
-                                ${art.rtm.map(row => `
-                                    <tr>
-                                        <td class="py-3 px-4 font-mono font-bold text-white">${row.reqId}</td>
-                                        <td class="py-3 px-4 text-zinc-300">${row.rule}</td>
-                                        <td class="py-3 px-4 font-mono text-emerald-400 font-semibold">${row.story}</td>
-                                        <td class="py-3 px-4 font-mono text-xs text-zinc-400">${row.api}</td>
-                                        <td class="py-3 px-4">
-                                            <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-emerald-950 text-emerald-400 font-semibold">${row.uat}</span>
-                                        </td>
-                                    </tr>
-                                `).join('')}
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-
-                <!-- Section 3: Edge-Case Matrix -->
-                <div class="rounded-2xl border border-zinc-800 overflow-hidden">
-                    <div class="bg-zinc-950 px-5 py-3 border-b border-zinc-800">
-                        <h4 class="font-heading font-bold text-xs sm:text-sm text-white flex items-center gap-2">
-                            <i class="fa-solid fa-shield-halved text-emerald-400"></i> Edge-Case & Risk Prevention Matrix (Shift-Left QA)
-                        </h4>
-                    </div>
-                    <div class="overflow-x-auto bg-zinc-900">
-                        <table class="w-full text-left border-collapse text-xs sm:text-sm">
-                            <thead>
-                                <tr class="border-b border-zinc-800 font-mono text-[11px] text-zinc-400">
-                                    <th class="py-3 px-4">Edge-Case Scenario</th>
-                                    <th class="py-3 px-4">Expected System Behavior</th>
-                                    <th class="py-3 px-4">Risk</th>
-                                </tr>
-                            </thead>
-                            <tbody class="divide-y divide-zinc-800">
-                                ${art.edgeCases.map(ec => `
-                                    <tr>
-                                        <td class="py-3 px-4 font-medium text-zinc-100">${ec.scenario}</td>
-                                        <td class="py-3 px-4 text-zinc-300">${ec.expected}</td>
-                                        <td class="py-3 px-4">
-                                            <span class="font-mono text-[11px] px-2 py-0.5 rounded ${ec.risk === 'High' ? 'bg-amber-950/60 text-amber-400 border border-amber-800' : 'bg-zinc-800 text-zinc-300'} font-semibold">
-                                                ${ec.risk}
-                                            </span>
-                                        </td>
-                                    </tr>
-                                `).join('')}
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            `;
-
-            document.getElementById('artifact-modal').classList.remove('hidden');
-            document.body.style.overflow = 'hidden';
-        }
-
-        function closeArtifactModal() {
-            document.getElementById('artifact-modal').classList.add('hidden');
-            document.body.style.overflow = '';
-        }
-
-        // Interactive Hero Node Network Controller
-        function selectNetworkNode(nodeKey) {
-            activeNodeKey = nodeKey;
-            const nodeInfo = networkNodesData[nodeKey];
-
-            document.getElementById('preview-node-title').textContent = nodeInfo.title;
-            document.getElementById('preview-node-tag').textContent = nodeInfo.tag;
-            document.getElementById('preview-node-desc').textContent = nodeInfo.desc;
-
-            // Reset & Highlight SVG Edges & Node Boxes
-            const keys = ['babok', 'stories', 'bpmn', 'api', 'edgecase', 'rtm'];
-            keys.forEach(k => {
-                const edge = document.getElementById(`edge-${k}`);
-                const nodeGroup = document.getElementById(`node-${k}`);
-                const box = nodeGroup ? nodeGroup.querySelector('.node-box') : null;
-
-                if (edge) {
-                    if (nodeKey === 'hub' || nodeKey === k) {
-                        edge.setAttribute('stroke', '#10B981');
-                        edge.setAttribute('stroke-width', '2.5');
-                    } else {
-                        edge.setAttribute('stroke', '#3F3F46');
-                        edge.setAttribute('stroke-width', '1.75');
-                    }
-                }
-                if (box) {
-                    if (nodeKey === k) {
-                        box.setAttribute('stroke', '#10B981');
-                        box.setAttribute('stroke-width', '2.5');
-                    } else {
-                        box.setAttribute('stroke', '#3F3F46');
-                        box.setAttribute('stroke-width', '1.5');
-                    }
-                }
-            });
-        }
-
-        // Mobile Drawer Toggle
         function toggleMobileMenu() {
             document.getElementById('mobile-menu').classList.toggle('hidden');
         }
@@ -1247,17 +686,9 @@
         }, 3200);
 
         // Close Modal on Escape or Backdrop Click
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') closeArtifactModal();
-        });
-        document.getElementById('artifact-modal').addEventListener('click', (e) => {
-            if (e.target.id === 'artifact-modal') closeArtifactModal();
-        });
-
-        // Initialize on Load
         window.addEventListener('DOMContentLoaded', () => {
-            selectNetworkNode(activeNodeKey);
-            renderProjects();
+            
+            
         });
     </script>
 </body>
