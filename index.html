@@ -119,10 +119,10 @@
 
                 <!-- Desktop Section Links -->
                 <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-zinc-400">
+                    <a href="#projects" class="hover:text-white transition-colors">Projects</a>
                     <a href="#experience" class="hover:text-white transition-colors">Experience</a>
                     <a href="#about" class="hover:text-white transition-colors">About</a>
                     <a href="#skills" class="hover:text-white transition-colors">Skills</a>
-                    <a href="#projects" class="hover:text-white transition-colors">Projects</a>
                     <a href="#credentials" class="hover:text-white transition-colors">Education & Certs</a>
                 </nav>
 
@@ -143,10 +143,10 @@
 
         <!-- Mobile Drawer -->
         <div id="mobile-menu" class="hidden lg:hidden bg-[#09090B] border-b border-zinc-800 px-4 pt-2 pb-5 space-y-1.5 shadow-xl">
+            <a href="#projects" onclick="toggleMobileMenu()" class="block px-3.5 py-2.5 rounded-xl text-sm font-medium text-zinc-300 hover:bg-zinc-900">Projects</a>
             <a href="#experience" onclick="toggleMobileMenu()" class="block px-3.5 py-2.5 rounded-xl text-sm font-medium text-zinc-300 hover:bg-zinc-900">Experience</a>
                     <a href="#about" onclick="toggleMobileMenu()" class="block px-3.5 py-2.5 rounded-xl text-sm font-medium text-zinc-300 hover:bg-zinc-900">About</a>
             <a href="#skills" onclick="toggleMobileMenu()" class="block px-3.5 py-2.5 rounded-xl text-sm font-medium text-zinc-300 hover:bg-zinc-900">Skills</a>
-            <a href="#projects" onclick="toggleMobileMenu()" class="block px-3.5 py-2.5 rounded-xl text-sm font-medium text-zinc-300 hover:bg-zinc-900">Projects</a>
             <a href="#credentials" onclick="toggleMobileMenu()" class="block px-3.5 py-2.5 rounded-xl text-sm font-medium text-zinc-300 hover:bg-zinc-900">Education & Certs</a>
             <div class="pt-2">
                 <a href="#contact" onclick="toggleMobileMenu()" class="block w-full text-center py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 text-sm font-bold">Hire Me</a>
@@ -210,6 +210,17 @@
     </section>
 
     <!-- Work Experience -->
+    
+
+    <!-- About & 3 Core Skill Pillars -->
+    <section id="projects" class="py-16 md:py-24 bg-zinc-950 border-b border-zinc-800/80">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4 text-zinc-300">
+            <p class="font-mono text-xs text-emerald-400">Self-initiated concept case study · Banking</p>
+            <h2 class="font-heading text-2xl sm:text-3xl font-extrabold text-white">Dual-Control Payment for a Business Account</h2>
+            <h3 class="font-heading text-lg font-bold text-white pt-4">1. Context and goal</h3><p>Organization A holds a business bank account with two roles: a General user (payment team) who creates payments, and an Authorization user (senior of the payment or finance team) who authorizes them. Permissions are configurable per organization; this case uses the simple setup.</p><p><b>Goal:</b> no payment leaves the account without an explicit authorization step, and every status is visible in history.</p><h3 class="font-heading text-lg font-bold text-white pt-4">2. Scope</h3><p><b>In:</b> create, edit, cancel, authorize or reject a payment, expiry, history.<br><b>Out:</b> account opening, user and permission setup, payment creation by the Authorization user, scheduled, bulk and international payments, approval thresholds.</p><h3 class="font-heading text-lg font-bold text-white pt-4">3. Users and permissions</h3><div class="overflow-x-auto"><table class="w-full text-sm text-left border border-zinc-800"><tr><th class="p-3 bg-zinc-900 text-white">Action</th><th class="p-3 bg-zinc-900 text-white">General user</th><th class="p-3 bg-zinc-900 text-white">Authorization user</th></tr><tr class="border-t border-zinc-800"><td class="p-3 align-top">Create, edit, cancel (edit and cancel only while Pending Authorization)</td><td class="p-3 align-top">Yes</td><td class="p-3 align-top">No</td></tr><tr class="border-t border-zinc-800"><td class="p-3 align-top">Authorize or reject</td><td class="p-3 align-top">No</td><td class="p-3 align-top">Yes, every payment, no threshold</td></tr><tr class="border-t border-zinc-800"><td class="p-3 align-top">View history</td><td class="p-3 align-top">Yes</td><td class="p-3 align-top">Yes</td></tr></table></div><h3 class="font-heading text-lg font-bold text-white pt-4">4. Business rules</h3><ul class="list-disc pl-5 space-y-1 text-sm"><li>Only the General user can create a payment.</li><li>Every payment requires authorization, whatever the amount.</li><li>Only an Authorization user can authorize or reject.</li><li>A payment can be edited or cancelled only while Pending Authorization.</li><li>Funds are checked at creation, and again after an edit and at authorization (the last two are assumptions).</li><li>A rejection requires a reason (assumption).</li><li>A payment can be authorized only once.</li><li>A pending payment expires after 30 days.</li><li>No notifications for pending or rejected payments.</li><li>Timeout: retry once at 30 seconds with the same payment ID (assumption). With no response at 60 seconds, set Pending confirmation and reconcile; no response does not prove failure.</li></ul><h3 class="font-heading text-lg font-bold text-white pt-4">5. Main flow</h3><p class="text-sm">Preconditions: the account is active and each user is logged in with their own credentials.</p><ol class="list-decimal pl-5 space-y-1 text-sm"><li>General user selects Create payment.</li><li>Enters payee name, account number, amount and reference.</li><li>System validates and shows a review screen.</li><li>User submits; back end checks funds and saves as <i>Pending Authorization</i>.</li><li>Authorization user opens the pending list and checks details.</li><li>Authorization user authorizes.</li><li>Status becomes <i>Processing</i>; back end sends the payment to the receiving party.</li><li>Receiving party processes it successfully, returns 200 OK; status becomes <i>Processed</i>.</li></ol><h3 class="font-heading text-lg font-bold text-white pt-4">Exception flows</h3><div class="overflow-x-auto"><table class="w-full text-sm text-left border border-zinc-800"><tr><th class="p-3 bg-zinc-900 text-white">Condition</th><th class="p-3 bg-zinc-900 text-white">System response</th></tr><tr class="border-t border-zinc-800"><td class="p-3 align-top">Missing or invalid data</td><td class="p-3 align-top">Show field errors, do not submit.</td></tr><tr class="border-t border-zinc-800"><td class="p-3 align-top">Insufficient funds at creation</td><td class="p-3 align-top">Do not create the payment (assumption).</td></tr><tr class="border-t border-zinc-800"><td class="p-3 align-top">Creator edits</td><td class="p-3 align-top">Re-check funds, keep Pending Authorization.</td></tr><tr class="border-t border-zinc-800"><td class="p-3 align-top">Creator cancels</td><td class="p-3 align-top">Cancelled.</td></tr><tr class="border-t border-zinc-800"><td class="p-3 align-top">30 days pass</td><td class="p-3 align-top">Expired.</td></tr><tr class="border-t border-zinc-800"><td class="p-3 align-top">Authorizer rejects</td><td class="p-3 align-top">Rejected, reason recorded.</td></tr><tr class="border-t border-zinc-800"><td class="p-3 align-top">Edited after the authorizer opened it</td><td class="p-3 align-top">Block and show the latest version (assumption).</td></tr><tr class="border-t border-zinc-800"><td class="p-3 align-top">Insufficient funds at authorization</td><td class="p-3 align-top">Keep pending, show error (assumption).</td></tr><tr class="border-t border-zinc-800"><td class="p-3 align-top">Error response</td><td class="p-3 align-top">Failed (assumption).</td></tr><tr class="border-t border-zinc-800"><td class="p-3 align-top">Timeout</td><td class="p-3 align-top">Retry at 30 seconds; with no response at 60 seconds, set Pending confirmation and reconcile.</td></tr></table></div><p class="text-sm"><b>Status lifecycle:</b> Pending Authorization → Processing → Processed, Failed or Pending confirmation (until reconciled). A pending payment can also end as Rejected, Cancelled or Expired.</p><h3 class="font-heading text-lg font-bold text-white pt-4">Process diagram (BPMN)</h3><a href="payment-flow.svg" target="_blank" rel="noopener" class="block rounded-xl bg-white p-2 overflow-x-auto"><img src="payment-flow.svg" alt="BPMN diagram: create, authorize and send a business payment" style="width:100%;min-width:640px"></a><p class="text-xs text-zinc-500">Click the diagram to open it full size.</p><h3 class="font-heading text-lg font-bold text-white pt-4">6. User stories and acceptance criteria</h3><details class="rounded-xl border border-zinc-800 p-4"><summary class="cursor-pointer font-bold text-white">US-01 Create payment</summary><p class="my-3 text-sm italic">As a General user, I want to submit a payment for authorization so that a supplier can be paid under company controls.</p><ul class="list-disc pl-5 space-y-1 text-sm"><li><b>Given</b> valid details and enough funds, <b>when</b> I submit, <b>then</b> it is saved as Pending Authorization and is not yet sent.</li><li><b>Given</b> a zero, negative or unaffordable amount, <b>when</b> I submit, <b>then</b> I see an error and no payment is created.</li></ul></details><details class="rounded-xl border border-zinc-800 p-4"><summary class="cursor-pointer font-bold text-white">US-02 Authorize or reject</summary><p class="my-3 text-sm italic">As an Authorization user, I want to review each pending payment so that only correct payments leave our account.</p><ul class="list-disc pl-5 space-y-1 text-sm"><li><b>Given</b> a pending payment and enough funds, <b>when</b> I authorize it, <b>then</b> it becomes Processing and is sent to the receiving party.</li><li><b>Given</b> a Processing payment, <b>when</b> the receiving party returns 200 OK after successful processing, <b>then</b> it becomes Processed.</li><li><b>Given</b> a pending payment, <b>when</b> I reject it with a reason, <b>then</b> it becomes Rejected and nothing is sent.</li><li><b>Given</b> a payment that has already been authorized, <b>when</b> another authorize request is received (double click, retry or a second authorizer), <b>then</b> the system rejects the request, shows the current status and does not send the payment again.</li></ul></details><details class="rounded-xl border border-zinc-800 p-4"><summary class="cursor-pointer font-bold text-white">US-03 View history</summary><p class="my-3 text-sm italic">As a user of Organization A, I want to see payments and statuses so that I can follow up without calling the bank.</p><ul class="list-disc pl-5 space-y-1 text-sm"><li><b>Given</b> my organization has payments, <b>when</b> I open history, <b>then</b> I see payee, amount, status, creator, authorizer and date.</li><li><b>Given</b> I belong to Organization A, <b>when</b> I open history, <b>then</b> I never see another organization’s payments.</li></ul></details><details class="rounded-xl border border-zinc-800 p-4"><summary class="cursor-pointer font-bold text-white">US-04 Edit or cancel</summary><p class="my-3 text-sm italic">As a payment creator, I want to edit or cancel a pending payment so that mistakes are fixed before money is sent.</p><ul class="list-disc pl-5 space-y-1 text-sm"><li><b>Given</b> my payment is Pending Authorization, <b>when</b> I save a valid edit, <b>then</b> funds are re-checked and the status is unchanged.</li><li><b>Given</b> my payment is Pending Authorization, <b>when</b> I cancel it, <b>then</b> it becomes Cancelled.</li><li><b>Given</b> my payment is in any other status, <b>when</b> I open it, <b>then</b> edit and cancel are unavailable.</li></ul></details><h3 class="font-heading text-lg font-bold text-white pt-4">7. Decisions and access control</h3><ul class="list-disc pl-5 space-y-1 text-sm"><li>Each person has their own user ID; credentials are never shared, so the audit trail shows who did what.</li><li>An organization can have several Authorization users, so another can authorize when one is away.</li><li>Pending payments expire after 30 days; the General user can cancel them.</li><li>No notifications for pending or rejected payments.</li></ul>
+        </div>
+    </section>
+
     <section id="experience" class="py-16 bg-zinc-950 border-b border-zinc-800/80">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
             <h2 class="font-heading text-2xl sm:text-3xl font-extrabold text-white">Work Experience</h2>
@@ -226,161 +237,21 @@
         </div>
     </section>
 
-    <!-- About & 3 Core Skill Pillars -->
-    <section id="about" class="py-16 md:py-24 bg-[#09090B] border-b border-zinc-800/80">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <!-- Section Header + Editorial Bio Summary -->
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-14">
-                <div class="lg:col-span-7 space-y-3">
-                    <span class="font-mono text-xs font-semibold uppercase tracking-widest text-emerald-400">
-                        01 · About & Core Capabilities
-                    </span>
-                    <h2 class="font-heading text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white">
-                        From software testing to business analysis.
-                    </h2>
-                </div>
-                <div class="lg:col-span-5">
-                    <p class="text-sm sm:text-base text-zinc-400 leading-relaxed">
-                        I have 5 years of hands-on software testing experience, including banking platforms at National Australia Bank. My MBA, PSPO I and CQIB studies add business and banking context.
-                    </p>
-                </div>
-            </div>
-
-            <!-- 3 Architectural Skill Pillar Cards -->
-            <div id="skills" class="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8">
-                <!-- Pillar 1: Elicitation & Product Value -->
-                <div class="group rounded-2xl bg-zinc-900/80 border border-zinc-800 p-7 hover:border-emerald-500 hover:-translate-y-1 transition-all shadow-xs hover:shadow-md flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center justify-between mb-6">
-                            <div class="w-11 h-11 rounded-xl bg-zinc-800 text-emerald-400 group-hover:bg-emerald-500 group-hover:text-zinc-950 flex items-center justify-center text-lg transition-colors">
-                                <i class="fa-solid fa-pen-ruler"></i>
-                            </div>
-                            <span class="font-mono text-xs text-zinc-500">PILLAR 01</span>
-                        </div>
-                        <h3 class="font-heading text-lg sm:text-xl font-bold text-white mb-3">
-                            Requirements Elicitation & Product Value
-                        </h3>
-                        <p class="text-sm text-zinc-400 mb-5 leading-relaxed">
-                            Translating business goals into value-prioritized Product Backlogs and verifiable specifications.
-                        </p>
-                        <ul class="space-y-2.5 text-sm text-zinc-300">
-                            <li class="flex items-start gap-2.5">
-                                <i class="fa-solid fa-check text-emerald-400 mt-1 text-xs"></i>
-                                <span>Authoring User Stories & Gherkin Acceptance Criteria (Given-When-Then)</span>
-                            </li>
-                            <li class="flex items-start gap-2.5">
-                                <i class="fa-solid fa-check text-emerald-400 mt-1 text-xs"></i>
-                                <span>Prioritizing Product Backlogs for maximum business value (PSPO I)</span>
-                            </li>
-                            <li class="flex items-start gap-2.5">
-                                <i class="fa-solid fa-check text-emerald-400 mt-1 text-xs"></i>
-                                <span>Maintaining Requirements Traceability Matrices (RTM) across releases</span>
-                            </li>
-                            <li class="flex items-start gap-2.5">
-                                <i class="fa-solid fa-check text-emerald-400 mt-1 text-xs"></i>
-                                <span>Facilitating Stakeholder Workshops & Agile Sprint Refinement</span>
-                            </li>
-                        </ul>
-                    </div>
-                    <div class="mt-6 pt-4 border-t border-zinc-800 flex flex-wrap gap-1.5">
-                        <span class="px-2.5 py-1 rounded-md bg-zinc-800 font-mono text-[11px] text-zinc-300">PSPO I</span>
-                        <span class="px-2.5 py-1 rounded-md bg-zinc-800 font-mono text-[11px] text-zinc-300">BABOK v3</span>
-                        <span class="px-2.5 py-1 rounded-md bg-zinc-800 font-mono text-[11px] text-zinc-300">RTM</span>
-                    </div>
-                </div>
-
-                <!-- Pillar 2: Process Modeling & Data Analysis -->
-                <div class="group rounded-2xl bg-zinc-900/80 border border-zinc-800 p-7 hover:border-emerald-500 hover:-translate-y-1 transition-all shadow-xs hover:shadow-md flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center justify-between mb-6">
-                            <div class="w-11 h-11 rounded-xl bg-zinc-800 text-emerald-400 group-hover:bg-emerald-500 group-hover:text-zinc-950 flex items-center justify-center text-lg transition-colors">
-                                <i class="fa-solid fa-diagram-project"></i>
-                            </div>
-                            <span class="font-mono text-xs text-zinc-500">PILLAR 02</span>
-                        </div>
-                        <h3 class="font-heading text-lg sm:text-xl font-bold text-white mb-3">
-                            Process Modeling & Data Analysis
-                        </h3>
-                        <p class="text-sm text-zinc-400 mb-5 leading-relaxed">
-                            Visualizing operational bottlenecks and validating data structures across cloud APIs and databases.
-                        </p>
-                        <ul class="space-y-2.5 text-sm text-zinc-300">
-                            <li class="flex items-start gap-2.5">
-                                <i class="fa-solid fa-check text-emerald-400 mt-1 text-xs"></i>
-                                <span>Modeling BPMN 2.0 (As-Is & To-Be) workflows & Sequence Diagrams</span>
-                            </li>
-                            <li class="flex items-start gap-2.5">
-                                <i class="fa-solid fa-check text-emerald-400 mt-1 text-xs"></i>
-                                <span>Conducting Gap Analysis to streamline manual operational steps</span>
-                            </li>
-                            <li class="flex items-start gap-2.5">
-                                <i class="fa-solid fa-check text-emerald-400 mt-1 text-xs"></i>
-                                <span>Querying SQL databases to verify data rules & edge conditions</span>
-                            </li>
-                            <li class="flex items-start gap-2.5">
-                                <i class="fa-solid fa-check text-emerald-400 mt-1 text-xs"></i>
-                                <span>Inspecting REST API payloads & AWS cloud architecture fundamentals</span>
-                            </li>
-                        </ul>
-                    </div>
-                    <div class="mt-6 pt-4 border-t border-zinc-800 flex flex-wrap gap-1.5">
-                        <span class="px-2.5 py-1 rounded-md bg-zinc-800 font-mono text-[11px] text-zinc-300">BPMN 2.0</span>
-                        <span class="px-2.5 py-1 rounded-md bg-zinc-800 font-mono text-[11px] text-zinc-300">SQL & API</span>
-                        <span class="px-2.5 py-1 rounded-md bg-zinc-800 font-mono text-[11px] text-zinc-300">AWS Cloud</span>
-                    </div>
-                </div>
-
-                <!-- Pillar 3: Quality-First BA Mindset -->
-                <div class="group rounded-2xl bg-zinc-900/80 border border-zinc-800 p-7 hover:border-emerald-500 hover:-translate-y-1 transition-all shadow-xs hover:shadow-md flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center justify-between mb-6">
-                            <div class="w-11 h-11 rounded-xl bg-zinc-800 text-emerald-400 group-hover:bg-emerald-500 group-hover:text-zinc-950 flex items-center justify-center text-lg transition-colors">
-                                <i class="fa-solid fa-shield-halved"></i>
-                            </div>
-                            <span class="font-mono text-xs text-zinc-500">PILLAR 03</span>
-                        </div>
-                        <h3 class="font-heading text-lg sm:text-xl font-bold text-white mb-3">
-                            Quality-First BA Mindset
-                        </h3>
-                        <p class="text-sm text-zinc-400 mb-5 leading-relaxed">
-                            Using testing experience and banking knowledge to find gaps early.
-                        </p>
-                        <ul class="space-y-2.5 text-sm text-zinc-300">
-                            <li class="flex items-start gap-2.5">
-                                <i class="fa-solid fa-check text-emerald-400 mt-1 text-xs"></i>
-                                <span>Early Edge-Case & Negative Flow prevention (Shift-Left Quality)</span>
-                            </li>
-                            <li class="flex items-start gap-2.5">
-                                <i class="fa-solid fa-check text-emerald-400 mt-1 text-xs"></i>
-                                <span>Designing UAT strategies & business sign-off test scenarios</span>
-                            </li>
-                            <li class="flex items-start gap-2.5">
-                                <i class="fa-solid fa-check text-emerald-400 mt-1 text-xs"></i>
-                                <span>Leading Three Amigos (BA – Dev – QA) alignment sessions</span>
-                            </li>
-                            <li class="flex items-start gap-2.5">
-                                <i class="fa-solid fa-check text-emerald-400 mt-1 text-xs"></i>
-                                <span>Banking operations, risk & compliance fluency (FINSIA CQIB)</span>
-                            </li>
-                        </ul>
-                    </div>
-                    <div class="mt-6 pt-4 border-t border-zinc-800 flex flex-wrap gap-1.5">
-                        <span class="px-2.5 py-1 rounded-md bg-zinc-800 font-mono text-[11px] text-zinc-300">Edge-Cases</span>
-                        <span class="px-2.5 py-1 rounded-md bg-zinc-800 font-mono text-[11px] text-zinc-300">UAT Strategy</span>
-                        <span class="px-2.5 py-1 rounded-md bg-zinc-800 font-mono text-[11px] text-zinc-300">FINSIA CQIB</span>
-                    </div>
-                </div>
-            </div>
+    <section id="about" class="py-16 bg-zinc-950 border-b border-zinc-800/80">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
+            <h2 class="font-heading text-2xl sm:text-3xl font-extrabold text-white">About</h2>
+            <p class="text-zinc-300 leading-relaxed">I spent 5 years testing software, including banking platforms. I’m moving into business analysis to fix problems earlier, at the requirement stage. I also enjoy analysing how a business works and working directly with users and stakeholders. My case study shows how I define rules, flows and acceptance criteria.</p>
         </div>
     </section>
 
-    <section id="projects" class="py-16 md:py-24 bg-zinc-950 border-b border-zinc-800/80">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4 text-zinc-300">
-            <p class="font-mono text-xs text-emerald-400">Self-initiated concept case study · Banking</p>
-            <h2 class="font-heading text-2xl sm:text-3xl font-extrabold text-white">Dual-Control Payment for a Business Account</h2>
-            <h3 class="font-heading text-lg font-bold text-white pt-4">1. Context and goal</h3><p>Organization A holds a business bank account with two roles: a General user (payment team) who creates payments, and an Authorization user (senior of the payment or finance team) who authorizes them. Permissions are configurable per organization; this case uses the simple setup.</p><p><b>Goal:</b> no payment leaves the account without an explicit authorization step, and every status is visible in history.</p><h3 class="font-heading text-lg font-bold text-white pt-4">2. Scope</h3><p><b>In:</b> create, edit, cancel, authorize or reject a payment, expiry, history.<br><b>Out:</b> account opening, user and permission setup, payment creation by the Authorization user, scheduled, bulk and international payments, approval thresholds.</p><h3 class="font-heading text-lg font-bold text-white pt-4">3. Users and permissions</h3><div class="overflow-x-auto"><table class="w-full text-sm text-left border border-zinc-800"><tr><th class="p-3 bg-zinc-900 text-white">Action</th><th class="p-3 bg-zinc-900 text-white">General user</th><th class="p-3 bg-zinc-900 text-white">Authorization user</th></tr><tr class="border-t border-zinc-800"><td class="p-3 align-top">Create, edit, cancel (edit and cancel only while Pending Authorization)</td><td class="p-3 align-top">Yes</td><td class="p-3 align-top">No</td></tr><tr class="border-t border-zinc-800"><td class="p-3 align-top">Authorize or reject</td><td class="p-3 align-top">No</td><td class="p-3 align-top">Yes, every payment, no threshold</td></tr><tr class="border-t border-zinc-800"><td class="p-3 align-top">View history</td><td class="p-3 align-top">Yes</td><td class="p-3 align-top">Yes</td></tr></table></div><h3 class="font-heading text-lg font-bold text-white pt-4">4. Business rules</h3><ul class="list-disc pl-5 space-y-1 text-sm"><li>Only the General user can create a payment.</li><li>Every payment requires authorization, whatever the amount.</li><li>Only an Authorization user can authorize or reject.</li><li>A payment can be edited or cancelled only while Pending Authorization.</li><li>Funds are checked at creation, and again after an edit and at authorization (the last two are assumptions).</li><li>A rejection requires a reason (assumption).</li><li>A payment can be authorized only once.</li><li>A pending payment expires after 30 days.</li><li>No notifications for pending or rejected payments.</li><li>Timeout: retry once at 30 seconds with the same payment ID (assumption). With no response at 60 seconds, set Pending confirmation and reconcile; no response does not prove failure.</li></ul><h3 class="font-heading text-lg font-bold text-white pt-4">5. Main flow</h3><p class="text-sm">Preconditions: the account is active and each user is logged in with their own credentials.</p><ol class="list-decimal pl-5 space-y-1 text-sm"><li>General user selects Create payment.</li><li>Enters payee name, account number, amount and reference.</li><li>System validates and shows a review screen.</li><li>User submits; back end checks funds and saves as <i>Pending Authorization</i>.</li><li>Authorization user opens the pending list and checks details.</li><li>Authorization user authorizes.</li><li>Status becomes <i>Processing</i>; back end sends the payment to the receiving party.</li><li>Receiving party processes it successfully, returns 200 OK; status becomes <i>Processed</i>.</li></ol><h3 class="font-heading text-lg font-bold text-white pt-4">Exception flows</h3><div class="overflow-x-auto"><table class="w-full text-sm text-left border border-zinc-800"><tr><th class="p-3 bg-zinc-900 text-white">Condition</th><th class="p-3 bg-zinc-900 text-white">System response</th></tr><tr class="border-t border-zinc-800"><td class="p-3 align-top">Missing or invalid data</td><td class="p-3 align-top">Show field errors, do not submit.</td></tr><tr class="border-t border-zinc-800"><td class="p-3 align-top">Insufficient funds at creation</td><td class="p-3 align-top">Do not create the payment (assumption).</td></tr><tr class="border-t border-zinc-800"><td class="p-3 align-top">Creator edits</td><td class="p-3 align-top">Re-check funds, keep Pending Authorization.</td></tr><tr class="border-t border-zinc-800"><td class="p-3 align-top">Creator cancels</td><td class="p-3 align-top">Cancelled.</td></tr><tr class="border-t border-zinc-800"><td class="p-3 align-top">30 days pass</td><td class="p-3 align-top">Expired.</td></tr><tr class="border-t border-zinc-800"><td class="p-3 align-top">Authorizer rejects</td><td class="p-3 align-top">Rejected, reason recorded.</td></tr><tr class="border-t border-zinc-800"><td class="p-3 align-top">Edited after the authorizer opened it</td><td class="p-3 align-top">Block and show the latest version (assumption).</td></tr><tr class="border-t border-zinc-800"><td class="p-3 align-top">Insufficient funds at authorization</td><td class="p-3 align-top">Keep pending, show error (assumption).</td></tr><tr class="border-t border-zinc-800"><td class="p-3 align-top">Error response</td><td class="p-3 align-top">Failed (assumption).</td></tr><tr class="border-t border-zinc-800"><td class="p-3 align-top">Timeout</td><td class="p-3 align-top">Retry at 30 seconds; with no response at 60 seconds, set Pending confirmation and reconcile.</td></tr></table></div><p class="text-sm"><b>Status lifecycle:</b> Pending Authorization → Processing → Processed, Failed or Pending confirmation (until reconciled). A pending payment can also end as Rejected, Cancelled or Expired.</p><h3 class="font-heading text-lg font-bold text-white pt-4">Process diagram (BPMN)</h3><a href="payment-flow.svg" target="_blank" rel="noopener" class="block rounded-xl bg-white p-2 overflow-x-auto"><img src="payment-flow.svg" alt="BPMN diagram: create, authorize and send a business payment" style="width:100%;min-width:640px"></a><p class="text-xs text-zinc-500">Click the diagram to open it full size.</p><h3 class="font-heading text-lg font-bold text-white pt-4">6. User stories and acceptance criteria</h3><details class="rounded-xl border border-zinc-800 p-4"><summary class="cursor-pointer font-bold text-white">US-01 Create payment</summary><p class="my-3 text-sm italic">As a General user, I want to submit a payment for authorization so that a supplier can be paid under company controls.</p><ul class="list-disc pl-5 space-y-1 text-sm"><li><b>Given</b> valid details and enough funds, <b>when</b> I submit, <b>then</b> it is saved as Pending Authorization and is not yet sent.</li><li><b>Given</b> a zero, negative or unaffordable amount, <b>when</b> I submit, <b>then</b> I see an error and no payment is created.</li></ul></details><details class="rounded-xl border border-zinc-800 p-4"><summary class="cursor-pointer font-bold text-white">US-02 Authorize or reject</summary><p class="my-3 text-sm italic">As an Authorization user, I want to review each pending payment so that only correct payments leave our account.</p><ul class="list-disc pl-5 space-y-1 text-sm"><li><b>Given</b> a pending payment and enough funds, <b>when</b> I authorize it, <b>then</b> it becomes Processing and is sent to the receiving party.</li><li><b>Given</b> a Processing payment, <b>when</b> the receiving party returns 200 OK after successful processing, <b>then</b> it becomes Processed.</li><li><b>Given</b> a pending payment, <b>when</b> I reject it with a reason, <b>then</b> it becomes Rejected and nothing is sent.</li><li><b>Given</b> a payment that has already been authorized, <b>when</b> another authorize request is received (double click, retry or a second authorizer), <b>then</b> the system rejects the request, shows the current status and does not send the payment again.</li></ul></details><details class="rounded-xl border border-zinc-800 p-4"><summary class="cursor-pointer font-bold text-white">US-03 View history</summary><p class="my-3 text-sm italic">As a user of Organization A, I want to see payments and statuses so that I can follow up without calling the bank.</p><ul class="list-disc pl-5 space-y-1 text-sm"><li><b>Given</b> my organization has payments, <b>when</b> I open history, <b>then</b> I see payee, amount, status, creator, authorizer and date.</li><li><b>Given</b> I belong to Organization A, <b>when</b> I open history, <b>then</b> I never see another organization’s payments.</li></ul></details><details class="rounded-xl border border-zinc-800 p-4"><summary class="cursor-pointer font-bold text-white">US-04 Edit or cancel</summary><p class="my-3 text-sm italic">As a payment creator, I want to edit or cancel a pending payment so that mistakes are fixed before money is sent.</p><ul class="list-disc pl-5 space-y-1 text-sm"><li><b>Given</b> my payment is Pending Authorization, <b>when</b> I save a valid edit, <b>then</b> funds are re-checked and the status is unchanged.</li><li><b>Given</b> my payment is Pending Authorization, <b>when</b> I cancel it, <b>then</b> it becomes Cancelled.</li><li><b>Given</b> my payment is in any other status, <b>when</b> I open it, <b>then</b> edit and cancel are unavailable.</li></ul></details><h3 class="font-heading text-lg font-bold text-white pt-4">7. Decisions and access control</h3><ul class="list-disc pl-5 space-y-1 text-sm"><li>Each person has their own user ID; credentials are never shared, so the audit trail shows who did what.</li><li>An organization can have several Authorization users, so another can authorize when one is away.</li><li>Pending payments expire after 30 days; the General user can cancel them.</li><li>No notifications for pending or rejected payments.</li></ul>
+    <section id="skills" class="py-16 bg-zinc-950 border-b border-zinc-800/80">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
+            <h2 class="font-heading text-2xl sm:text-3xl font-extrabold text-white">Skills</h2>
+            <ul class="space-y-2 text-zinc-300"><li><b class="text-white">Requirements:</b> User stories, Given/When/Then acceptance criteria, business rules</li><li><b class="text-white">Process modelling:</b> BPMN with swimlanes, decisions and exception paths</li><li><b class="text-white">Testing:</b> Software testing, edge cases, state transitions</li></ul>
         </div>
     </section>
+
+    
 
     <!-- Education, Certifications & Milestones (Single-Row Horizontal Carousel) -->
     <section id="credentials" class="py-16 md:py-24 bg-[#09090B] border-b border-zinc-800/80">
@@ -388,7 +259,7 @@
             <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10">
                 <div class="space-y-3">
                     <span class="font-mono text-xs font-semibold uppercase tracking-widest text-emerald-400">
-                        03 · Education, Certifications & Milestones
+                        Education, Certifications & Milestones
                     </span>
                     <h2 class="font-heading text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white">
                         Education & Professional Credentials
